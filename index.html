@@ -96,9 +96,32 @@
 #today .filter-options .controls{justify-content:flex-start;gap:6px}
 #today .filter-options .controls button{flex:none;text-align:left}
 .source-archive{white-space:pre-wrap;overflow:auto;max-height:55vh;font-size:12px;overflow-wrap:anywhere}
+
+/* V1.6 compact roadmap and safe rich-text runs */
+#roadmap{padding:4px;--road-font:11px;--road-line:1.25;--road-pad:4px}
+#road-panel .panel-head{min-height:32px;padding:5px 8px}
+.road-archive{font-size:10px;padding:1px 5px;background:transparent;color:#fff;border-color:#8397a3}
+.road-archive:hover{background:#526c7c}
+#roadmap .goalgrid{gap:1px}
+#roadmap .grouphead{font-size:var(--road-font);padding:3px 2px;line-height:var(--road-line);white-space:pre-wrap;overflow-wrap:anywhere}
+#roadmap .goal{min-height:0;padding:var(--road-pad) 3px;gap:1px;line-height:var(--road-line);cursor:text}
+#roadmap .goal strong{font-size:calc(var(--road-font) + .5px)}
+#roadmap .goal div,#roadmap .vision,#roadmap .vision .roadfield{font-size:var(--road-font);line-height:var(--road-line)}
+#roadmap .roadfield{min-height:0;white-space:pre-wrap}
+#roadmap .visions{margin-top:3px}
+#roadmap .vision{min-height:0;padding:var(--road-pad) 4px}
+#roadmap .vision b{margin-bottom:2px;line-height:var(--road-line);white-space:pre-wrap}
+#roadmap .road-edit{font-size:12px;line-height:1.4;min-height:22px;color:var(--ink)}
+#roadmap .grouphead .road-edit{color:var(--ink);font-weight:700}
+.recgroup,.rechead,.catlabel{white-space:pre-wrap}
+.recgroup .formatted-text,.rechead .formatted-text{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere;text-align:center}
+.format-toolbar{position:fixed;z-index:50;display:flex;align-items:center;gap:4px;padding:5px;background:#fff;border:1px solid #aabdc7;border-radius:5px;box-shadow:0 3px 12px #0003;color:var(--ink);font-size:11px;max-width:calc(100vw - 12px)}
+.format-toolbar button{padding:3px 6px;font-size:11px}
+.format-toolbar input[type=color]{width:25px;height:25px;border:0;padding:0;background:none;cursor:pointer}
+.format-toolbar .format-sample{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style></head><body>
-<header class="topbar"><span class="brand">LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.5 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원 / 시트 이전</button><button id="import-tsv">시트 기록 가져오기</button><button id="help">사용 안내</button></header><div class="warn" id="warn"></div>
-<main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head">ROADMAP <small>삶의 방향</small></header><div class="panel-body" id="roadmap"></div></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head">TODAY <small>오늘의 실행 · 결과물 · 할 일</small></header><div class="panel-body" id="today"></div></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head">TASK BANK <small>누적 할 일</small></header><div class="panel-body" id="bank"></div></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record"><header class="panel-head">DAILY RECORD <small>날짜별 직접 입력 · # 메모</small><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev">이전 기간</button><button id="record-next">다음 기간</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select></header><div class="record-body" id="record"></div></section></main>
+<header class="topbar"><span class="brand" id="brand">2027 LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.6 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원 / 시트 이전</button><button id="import-tsv">시트 기록 가져오기</button><button id="help">사용 안내</button></header><div class="warn" id="warn"></div>
+<main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head">ROADMAP <small>삶의 방향</small><span class="spacer"></span><button id="sheet-archive" class="road-archive" hidden title="이전한 시트의 원본 보기">원본</button></header><div class="panel-body" id="roadmap"></div></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head">TODAY <small>오늘의 실행 · 결과물 · 할 일</small></header><div class="panel-body" id="today"></div></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head">TASK BANK <small>누적 할 일</small></header><div class="panel-body" id="bank"></div></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record"><header class="panel-head">DAILY RECORD <small>날짜별 직접 입력 · # 메모</small><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev">이전 기간</button><button id="record-next">다음 기간</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select></header><div class="record-body" id="record"></div></section></main>
 <dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
   const schemaVersion=1;
@@ -187,7 +210,7 @@ function installModel(M){
     const i=d.tasks.findIndex(t=>t.id===from),j=d.tasks.findIndex(t=>t.id===to);
     d.tasks.splice(i,1);d.tasks.splice(j,0,a);
   };
-  M.snapshot=d=>structuredClone({roadmap:d.roadmap,tasks:d.tasks,executions:d.executions,notes:d.notes,categories:d.categories,sheetArchive:d.sheetArchive||null,sheetImports:d.sheetImports||[]});
+  M.snapshot=d=>structuredClone({roadmap:d.roadmap,tasks:d.tasks,executions:d.executions,notes:d.notes,categories:d.categories,sheetArchive:d.sheetArchive||null,sheetImports:d.sheetImports||[],textStyles:d.textStyles||{}});
   M.restoreSnapshot=(d,snap)=>Object.assign(d,structuredClone(snap));
   M.carryYesterday=(d,today)=>{
     const yesterday=M.shift(today,-1), pending=M.list(d,yesterday).filter(e=>!e.doneAt);
@@ -198,8 +221,8 @@ function installModel(M){
     }
     return {moved,skipped};
   };
-  M.renameCategory=(d,id,name)=>{const c=d.categories.find(c=>c.id===id);name=name.trim();if(!c||!name)throw Error('항목 이름을 입력하세요.');c.name=name};
-  M.renameGroup=(d,ids,name)=>{name=name.trim();if(!name)throw Error('그룹 이름을 입력하세요.');for(const c of d.categories)if(ids.includes(c.id))c.group=name};
+  M.renameCategory=(d,id,name)=>{const c=d.categories.find(c=>c.id===id);if(!c||!name.trim())throw Error('항목 이름을 입력하세요.');c.name=name};
+  M.renameGroup=(d,ids,name)=>{if(!name.trim())throw Error('그룹 이름을 입력하세요.');for(const c of d.categories)if(ids.includes(c.id))c.group=name};
   M.todayList=(d,date)=>{const a=M.list(d,date);if(d.settings.todaySort==='daily'){const pos=new Map(d.categories.map((c,i)=>[c.id,i]));a.sort((x,y)=>(pos.get(M.task(d,x.taskId)?.category)??999)-(pos.get(M.task(d,y.taskId)?.category)??999)||x.order-y.order)}return a};
   M.setCategories=(d,next)=>{
     if(!Array.isArray(next)||next.length<1||next.length>50)throw Error('분류는 1~50개까지 관리할 수 있습니다.');
@@ -222,7 +245,30 @@ function installModel(M){
     d.sheetImports=[...(d.sheetImports||[]),source.importId];
     M.ensure(d);return {duplicate:false,cells,goals};
   };
-  M.ensureRange=d=>{if(!['manual','daily'].includes(d.settings.todaySort))d.settings.todaySort='manual';if(!Array.isArray(d.settings.bankCollapsed))d.settings.bankCollapsed=[];if(!Array.isArray(d.settings.todayFilter))d.settings.todayFilter=null;else d.settings.todayFilter=d.settings.todayFilter.filter(id=>d.categories.some(c=>c.id===id));for(const k of ['todayMaxLines','bankMaxLines'])if(![0,1,2,3,5,10].includes(d.settings[k]))d.settings[k]=1;for(const k of ['recordPast','recordFuture'])if(![0,1,3,7,14,30,90].includes(d.settings[k]))d.settings[k]=3;if(d.settings.bankStatus==='archived')d.settings.bankStatus='waiting';return d};
+  M.cleanRuns=(runs,text)=>{
+    if(!Array.isArray(runs))return [];
+    const result=[];for(const r of runs){if(!r||!Number.isInteger(r.start)||!Number.isInteger(r.end))continue;const start=Math.max(0,Math.min(text.length,r.start)),end=Math.max(start,Math.min(text.length,r.end));if(end<=start)continue;const style={};if(r.bold===true||r.bold===false)style.bold=r.bold;if(/^#[0-9a-f]{6}$/i.test(r.color||''))style.color=r.color.toLowerCase();if(Object.keys(style).length)result.push({start,end,...style})}return result;
+  };
+  M.rebaseRuns=(runs,oldText,newText)=>{
+    if(oldText===newText)return M.cleanRuns(runs,newText);
+    let a=0,b=0;while(a<oldText.length&&a<newText.length&&oldText[a]===newText[a])a++;
+    while(b<oldText.length-a&&b<newText.length-a&&oldText[oldText.length-1-b]===newText[newText.length-1-b])b++;
+    const oldEnd=oldText.length-b,newEnd=newText.length-b,delta=newText.length-oldText.length,out=[];
+    for(const r of M.cleanRuns(runs,oldText)){const style={...r};delete style.start;delete style.end;
+      if(r.start<a)out.push({start:r.start,end:Math.min(r.end,a),...style});
+      if(r.start<=a&&r.end>=oldEnd&&newEnd>a)out.push({start:a,end:newEnd,...style});
+      if(r.end>oldEnd)out.push({start:Math.max(r.start,oldEnd)+delta,end:r.end+delta,...style});
+    }return M.cleanRuns(out,newText);
+  };
+  M.styleRange=(runs,text,start,end,patch)=>{
+    if(start===end){start=0;end=text.length}start=Math.max(0,start);end=Math.min(text.length,end);if(end<=start)return M.cleanRuns(runs,text);
+    const old=M.cleanRuns(runs,text),points=[...new Set([0,text.length,start,end,...old.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b),out=[];
+    for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];let style={};for(const r of old)if(r.start<=a&&r.end>=b){if(r.bold!==undefined)style.bold=r.bold;if(r.color)style.color=r.color}
+      if(a>=start&&b<=end){if(patch.reset)style={};else Object.assign(style,patch)}
+      if(Object.keys(style).length){const last=out.at(-1);if(last&&last.end===a&&last.bold===style.bold&&last.color===style.color)last.end=b;else out.push({start:a,end:b,...style})}
+    }return M.cleanRuns(out,text);
+  };
+  M.ensureRange=d=>{if(!d.textStyles||typeof d.textStyles!=='object'||Array.isArray(d.textStyles))d.textStyles={};if(!Array.isArray(d.roadmap.groupLabels)||d.roadmap.groupLabels.length!==4||d.roadmap.groupLabels.some(x=>typeof x!=='string'||!x.trim()))d.roadmap.groupLabels=['생계와 경제적 자립','사랑과 관계','재미와 행복','내가 원하는 삶을 뒷받침하는 공통 기반'];if(!d.roadmap.visionLabels||typeof d.roadmap.visionLabels!=='object')d.roadmap.visionLabels={vision:'내가 살고 있는 삶',idealDay:'내가 원하는 평범한 하루'};if(!['manual','daily'].includes(d.settings.todaySort))d.settings.todaySort='manual';if(!Array.isArray(d.settings.bankCollapsed))d.settings.bankCollapsed=[];if(!Array.isArray(d.settings.todayFilter))d.settings.todayFilter=null;else d.settings.todayFilter=d.settings.todayFilter.filter(id=>d.categories.some(c=>c.id===id));for(const k of ['todayMaxLines','bankMaxLines'])if(![0,1,2,3,5,10].includes(d.settings[k]))d.settings[k]=1;for(const k of ['recordPast','recordFuture'])if(![0,1,3,7,14,30,90].includes(d.settings[k]))d.settings[k]=3;if(d.settings.bankStatus==='archived')d.settings.bankStatus='waiting';return d};
 }
 
 const M=LifeModel, $=id=>document.getElementById(id), adapter=M.localAdapter();
@@ -243,21 +289,50 @@ function select(options,value,change,attrs={}){const s=el('select',{onchange:e=>
 function input(value,ph,oninput,attrs={}){return el('input',{value,placeholder:ph,oninput:e=>oninput(e.target.value),...attrs})}
 function dialog(title,body,actions){const d=$('dialog');d.replaceChildren(el('h2',{},title),...body,div('dialog-foot',b('닫기',()=>d.close()),...actions));if(!d.open)d.showModal()}
 function close(){$('dialog').close()}
-function roadField(tag,text,placeholder,commit,rows=3){
- const host=el(tag,{class:'roadfield',tabindex:'0',title:'클릭하여 바로 수정'},text||placeholder);
- function begin(){if(host.querySelector('textarea'))return;const original=text;const ta=el('textarea',{class:'road-edit',rows,'aria-label':placeholder});ta.value=original;host.replaceChildren(ta);let ended=false;
- function finish(cancel=false){if(ended)return;ended=true;let v=cancel?original:ta.value;const before=M.snapshot(data);try{if(v!==original){commit(v);pushUndo(before);save();text=v}}catch(e){M.restoreSnapshot(data,before);v=original;toast(e.message)}host.textContent=text||placeholder}
- ta.addEventListener('blur',()=>finish());ta.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Escape'){e.preventDefault();finish(true)}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||rows===1&&!e.shiftKey)){e.preventDefault();finish()}});ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
+let activeFormat=null;
+function drawFormatted(host,text,key,placeholder=''){
+ host.replaceChildren();if(!text){host.textContent=placeholder;return}
+ const runs=M.cleanRuns(data.textStyles[key],text),points=[...new Set([0,text.length,...runs.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b);
+ for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1],st={};for(const r of runs)if(r.start<=a&&r.end>=b){if(r.bold!==undefined)st.fontWeight=r.bold?'700':'400';if(r.color)st.color=r.color}host.append(el('span',{style:st},text.slice(a,b)))}
+}
+function formatEditor(ta,key,original,finish,positionHost){
+ const toolbar=div('format-toolbar');let base=original,runs=M.cleanRuns(data.textStyles[key],original),lastSelection=[0,0],interacting=false;
+ function sync(){runs=M.rebaseRuns(runs,base,ta.value);base=ta.value;lastSelection=[ta.selectionStart,ta.selectionEnd]}
+ function apply(patch){sync();const [a,b]=lastSelection;runs=M.styleRange(runs,ta.value,a,b,patch);sample.textContent='서식 적용 · 저장 시 반영';ta.focus({preventScroll:true});ta.setSelectionRange(a,b)}
+ const sample=span('format-sample','선택 영역 또는 전체');
+ const bold=b('B',()=>{sync();const [a,b]=lastSelection;const start=a===b?0:a,end=a===b?ta.value.length:b;const on=runs.some(r=>r.bold===true&&r.start<=start&&r.end>=end);apply({bold:!on})},'',{title:'굵게 / 해제',style:{fontWeight:'700'}});
+ const color=el('input',{type:'color',value:'#2458a6',title:'글자 색상','aria-label':'글자 색상'});
+ color.addEventListener('input',()=>apply({color:color.value}));
+ toolbar.append(bold,color,b('색상 적용',()=>apply({color:color.value}),'',{title:'선택 영역에 색상 적용'}),b('서식 지우기',()=>apply({reset:true})),sample);
+ toolbar.addEventListener('pointerdown',e=>{interacting=true;lastSelection=[ta.selectionStart,ta.selectionEnd];if(e.target.closest('button'))e.preventDefault()});
+ toolbar.addEventListener('pointerup',()=>{setTimeout(()=>{interacting=false},0)});
+ toolbar.addEventListener('focusout',()=>setTimeout(()=>{if(!toolbar.contains(document.activeElement)&&document.activeElement!==ta){interacting=false;finish()}},0));
+ document.body.append(toolbar);
+ function place(){const r=positionHost.getBoundingClientRect(),h=toolbar.offsetHeight,w=toolbar.offsetWidth;toolbar.style.left=Math.max(6,Math.min(r.left,innerWidth-w-6))+'px';toolbar.style.top=Math.max(6,r.top>=h+6?r.top-h-3:Math.min(innerHeight-h-6,r.bottom+3))+'px'}
+ place();window.addEventListener('resize',place);window.addEventListener('scroll',place,true);
+ ta.addEventListener('input',sync);ta.addEventListener('select',()=>{lastSelection=[ta.selectionStart,ta.selectionEnd]});
+ const api={getRuns:()=>{sync();return runs},busy:()=>interacting||toolbar.contains(document.activeElement),close:()=>{toolbar.remove();window.removeEventListener('resize',place);window.removeEventListener('scroll',place,true);if(activeFormat===api)activeFormat=null}};
+ activeFormat=api;return api
+}
+function roadField(tag,text,placeholder,commit,rows=3,key='',extraClass=''){
+ const host=el(tag,{class:'roadfield '+extraClass,tabindex:'0',title:'클릭하여 바로 수정 · 글자 서식'},'');
+ drawFormatted(host,text,key,placeholder);
+ function begin(){
+ if(host.querySelector('textarea'))return;const original=text;const ta=el('textarea',{class:'road-edit',rows,'aria-label':placeholder});ta.value=original;host.replaceChildren(ta);let ended=false,fmt;
+ function finish(cancel=false){if(ended)return;ended=true;const v=cancel?original:ta.value,before=M.snapshot(data);try{if(!cancel){const r=fmt.getRuns();if(v!==original)commit(v);data.textStyles[key]=r;pushUndo(before);save();text=v}}catch(e){M.restoreSnapshot(data,before);toast(e.message)}fmt.close();drawFormatted(host,text,key,placeholder);fitRoad()}
+ fmt=formatEditor(ta,key,original,finish,host);
+ ta.addEventListener('blur',()=>setTimeout(()=>{if(!fmt.busy()&&document.activeElement!==ta)finish()},0));ta.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Escape'){e.preventDefault();finish(true)}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||rows===1&&!e.shiftKey)){e.preventDefault();finish()}});ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}
  host.addEventListener('click',begin);host.addEventListener('keydown',e=>{if(e.target===host&&(e.key==='Enter'||e.key==='F2')){e.preventDefault();begin()}});return host
 }
-function renderRoad(){const root=$('roadmap'),scroll=root.scrollTop;const groups=['생계와 경제적 자립','사랑과 관계','재미와 행복'];const grid=div('goalgrid');groups.forEach(g=>grid.append(div('grouphead',g)));for(const g of data.roadmap.goals.filter(g=>g.group!=='공통 기반'))grid.append(goal(g));grid.append(div('grouphead common','내가 원하는 삶을 뒷받침하는 공통 기반'));for(const g of data.roadmap.goals.filter(g=>g.group==='공통 기반'))grid.append(goal(g));root.replaceChildren(div('summary',el('strong',{},data.roadmap.year+' LIFE ROADMAP'),span('muted','직접 수정'),data.sheetArchive?b('시트 원본',()=>showSheetArchive(),'iconbtn',{title:'기존 만다라트 및 이전 원본 보기'}):null),grid,div('visions',vision('내가 살고 있는 삶','vision'),vision('내가 원하는 평범한 하루','idealDay')));root.scrollTop=scroll}
+function fitRoad(){const root=$('roadmap');if(root.querySelector('textarea'))return;for(const [font,line,pad] of [[11,1.28,4],[10.5,1.23,3],[10,1.2,2],[9.5,1.17,2]]){root.style.setProperty('--road-font',font+'px');root.style.setProperty('--road-line',String(line));root.style.setProperty('--road-pad',pad+'px');if(root.scrollHeight<=root.clientHeight+2)break}}
+function renderRoad(){const root=$('roadmap'),scroll=root.scrollTop;const grid=div('goalgrid');data.roadmap.groupLabels.slice(0,3).forEach((g,i)=>grid.append(roadField('div',g,'그룹 제목',v=>{if(!v.trim())throw Error('그룹 제목을 입력하세요.');data.roadmap.groupLabels[i]=v},1,'road-group:'+i,'grouphead')));for(const g of data.roadmap.goals.filter(g=>g.group!=='공통 기반'))grid.append(goal(g));grid.append(roadField('div',data.roadmap.groupLabels[3],'공통 기반 제목',v=>{if(!v.trim())throw Error('제목을 입력하세요.');data.roadmap.groupLabels[3]=v},1,'road-group:3','grouphead common'));for(const g of data.roadmap.goals.filter(g=>g.group==='공통 기반'))grid.append(goal(g));root.replaceChildren(grid,div('visions',vision('vision'),vision('idealDay')));$('brand').textContent=data.roadmap.year+' LIFE ROADMAP';$('sheet-archive').hidden=!data.sheetArchive;fitRoad();root.scrollTop=scroll}
 function showSheetArchive(){const a=data.sheetArchive;if(!a)return;const pre=el('pre',{class:'source-archive'},JSON.stringify(a,null,2));dialog('시트 이전 원본 보관',[div('muted','기존 로드맵 목표, 분류, 만다라트, 날짜 없는 기록 및 셀 메모의 원본입니다. 공개 저장소에 업로드되지 않습니다.'),pre],[])}
-function goal(g){const body=roadField('div',g.text||'','목표 입력',v=>g.text=v,5),card=div('goal',roadField('strong',g.title,'항목 제목',v=>{if(!v.trim())throw Error('제목을 입력하세요.');g.title=v.trim()},1),body);card.addEventListener('click',e=>{if(e.target===card)body.click()});return card}
-function vision(label,key){const body=roadField('div',data.roadmap[key]||'','클릭하여 작성',v=>data.roadmap[key]=v,7),heading=el('b',{},label),card=div('vision',heading,body);card.addEventListener('click',e=>{if(e.target===card||e.target===heading)body.click()});return card}
+function goal(g){const body=roadField('div',g.text||'','목표 입력',v=>g.text=v,5,'goal-text:'+g.id),card=div('goal',roadField('strong',g.title,'항목 제목',v=>{if(!v.trim())throw Error('제목을 입력하세요.');g.title=v},1,'goal-title:'+g.id),body);card.addEventListener('click',e=>{if(e.target===card)body.click()});return card}
+function vision(key){const body=roadField('div',data.roadmap[key]||'','클릭하여 작성',v=>data.roadmap[key]=v,7,'vision-text:'+key),heading=roadField('b',data.roadmap.visionLabels[key]||'','요약 제목',v=>{if(!v.trim())throw Error('제목을 입력하세요.');data.roadmap.visionLabels[key]=v},1,'vision-title:'+key),card=div('vision',heading,body);card.addEventListener('click',e=>{if(e.target===card)body.click()});return card}
 
 function recordRange(){return {start:M.shift(recordAnchor,-data.settings.recordPast),days:data.settings.recordPast+data.settings.recordFuture+1}}
 function setDate(v){if(!v)return;selected=v;const r=recordRange();if(v<r.start||v>M.shift(r.start,r.days-1))recordAnchor=v;renderAll()}
-function refreshOther(){clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{const a=document.activeElement;const editing=a?.matches('textarea,input:not([type=checkbox]):not([type=date])');if(!(editing&&a.closest('#today')))renderToday();if(!(editing&&a.closest('#bank')))renderBank();if(!(editing&&a.closest('#record')))renderRecord()},120)}
+function refreshOther(){if(activeFormat)return;clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{const a=document.activeElement;const editing=a?.matches('textarea,input:not([type=checkbox]):not([type=date])');if(!(editing&&a.closest('#today')))renderToday();if(!(editing&&a.closest('#bank')))renderBank();if(!(editing&&a.closest('#record'))&&!activeFormat)renderRecord()},120)}
 function clampAttrs(key,txt){const n=data.settings[key];return {class:'clamped'+(n===0?' unlimited':''),style:{'webkitLineClamp':n||'unset'},title:txt}}
 function lineControl(key){return el('label',{class:'line-setting'},'최대 줄',select([['1','1줄'],['2','2줄'],['3','3줄'],['5','5줄'],['10','10줄'],['0','제한 없음']],String(data.settings[key]),v=>run(()=>data.settings[key]=Number(v)),{'aria-label':key==='todayMaxLines'?'TODAY 최대 표시 줄':'창고 최대 표시 줄'}))}
 function inlineEditor({text,cls,key,commit,empty,done=false}){
@@ -393,30 +468,28 @@ function beginCell(cell,date,c){
  ta.addEventListener('keydown',ev=>{if(ev.isComposing||ev.keyCode===229)return;if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();finish()}});
  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)
 }
-function editableHeader(cls,text,commit,style={}){
- const h=el('div',{class:cls+' editable',style,tabindex:'0',title:'클릭하여 제목 수정'},text);
+function editableHeader(cls,text,commit,style={},key=''){
+ const h=el('div',{class:cls+' editable',style,tabindex:'0',title:'클릭하여 제목 수정 · 글자 서식'});
+ function draw(){const content=span('formatted-text','');drawFormatted(content,text,key);h.replaceChildren(content)}
+ draw();
  function edit(){
-  if(h.querySelector('textarea'))return;
-  const ta=el('textarea',{class:'header-editor',rows:1,'aria-label':'항목 제목 수정'});ta.value=text;h.replaceChildren(ta);
-  let finished=false;
-  function finish(cancel=false){
-   if(finished)return;finished=true;const v=ta.value.trim();
-   if(!cancel&&v&&v!==text){
-    const before=M.snapshot(data);try{commit(v);pushUndo(before);save();h.textContent=v;refreshOther()}catch(e){M.restoreSnapshot(data,before);h.textContent=text;toast(e.message)}
-   }else h.textContent=text;
-  }
-  ta.addEventListener('blur',()=>finish());
-  ta.addEventListener('keydown',ev=>{if(ev.isComposing||ev.keyCode===229)return;if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();finish()}});
-  ta.focus();ta.select();
+ if(h.querySelector('textarea'))return;
+ const ta=el('textarea',{class:'header-editor',rows:2,'aria-label':'항목 제목 수정'});ta.value=text;h.replaceChildren(ta);let finished=false,fmt;
+ function finish(cancel=false){if(finished)return;finished=true;const v=ta.value;const before=M.snapshot(data);try{if(!cancel){if(!v.trim())throw Error('제목을 입력하세요.');const runs=fmt.getRuns();if(v!==text)commit(v);data.textStyles[key]=runs;pushUndo(before);save();text=v}}catch(e){M.restoreSnapshot(data,before);toast(e.message)}fmt.close();draw();refreshOther()}
+ fmt=formatEditor(ta,key,text,finish,h);
+ ta.addEventListener('blur',()=>setTimeout(()=>{if(!fmt.busy()&&document.activeElement!==ta)finish()},0));
+ ta.addEventListener('keydown',ev=>{if(ev.isComposing||ev.keyCode===229)return;if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();finish()}});
+ ta.focus();ta.select();
  }
  h.addEventListener('click',edit);h.addEventListener('keydown',e=>{if(e.target===h&&(e.key==='Enter'||e.key==='F2')){e.preventDefault();edit()}});
  return h
 }
+
 function renderRecord(){
  const root=$('record'),left=root.scrollLeft,top=root.scrollTop,grid=div('recgrid'),range=recordRange(),groups=[];grid.style.gridTemplateColumns='92px repeat('+data.categories.length+', minmax(0,1fr))';grid.style.minWidth=Math.max(1100,92+data.categories.length*54)+'px';
  for(const c of data.categories){if(groups.at(-1)?.name===c.group)groups.at(-1).ids.push(c.id);else groups.push({name:c.group,ids:[c.id]})}
- grid.append(div('recgroup','날짜'));for(const g of groups)grid.append(editableHeader('recgroup',g.name,v=>M.renameGroup(data,g.ids,v),{gridColumn:'span '+g.ids.length}));
- grid.append(div('rechead','날짜 / 선택'));for(const c of data.categories)grid.append(editableHeader('rechead',c.name,v=>M.renameCategory(data,c.id,v)));
+ grid.append(div('recgroup','날짜'));for(const g of groups)grid.append(editableHeader('recgroup',g.name,v=>M.renameGroup(data,g.ids,v),{gridColumn:'span '+g.ids.length},'daily-group:'+g.ids.join(',')));
+ grid.append(div('rechead','날짜 / 선택'));for(const c of data.categories)grid.append(editableHeader('rechead',c.name,v=>M.renameCategory(data,c.id,v),{},'daily-category:'+c.id));
  for(let i=0;i<range.days;i++){
  const date=M.shift(range.start,i);
  const ds=div('recdate'+(date===selected?' sel':''),date.slice(5),span('muted',date===M.today()?'오늘':new Date(date+'T12:00').toLocaleDateString('ko-KR',{weekday:'short'})));
@@ -430,7 +503,7 @@ function renderRecord(){
  root.replaceChildren(grid);root.scrollLeft=left;root.scrollTop=top;$('record-past').value=String(data.settings.recordPast);$('record-future').value=String(data.settings.recordFuture)
 }
 function applySize(){const p=['road-panel','today-panel','bank-panel'];const w=data.settings.widths,sum=w.reduce((a,b)=>a+b,0);p.forEach((x,i)=>$(x).style.flex=`${w[i]/sum*100} 1 0`);$('upper').style.height=`${Math.max(25,Math.min(78,data.settings.upperHeight||57))}%`}
-function renderAll(){clearTimeout(refreshTimer);applySize();renderRoad();renderToday();renderBank();renderRecord();updateUndo()}
+function renderAll(){if(activeFormat)activeFormat.close();clearTimeout(refreshTimer);applySize();renderRoad();renderToday();renderBank();renderRecord();updateUndo()}
 function resize(handle,index){$(handle).addEventListener('pointerdown',e=>{e.preventDefault();const x=e.clientX,start=data.settings.widths.slice(),width=$('upper').clientWidth-14;document.body.classList.add('resizing');$(handle).setPointerCapture(e.pointerId);const move=ev=>{const delta=(ev.clientX-x)/width*100;const total=start[index]+start[index+1];const a=Math.max(16,Math.min(total-16,start[index]+delta));data.settings.widths[index]=a;data.settings.widths[index+1]=total-a;applySize()};const up=()=>{document.body.classList.remove('resizing');$(handle).removeEventListener('pointermove',move);$(handle).removeEventListener('pointerup',up);$(handle).removeEventListener('pointercancel',up);save()};$(handle).addEventListener('pointermove',move);$(handle).addEventListener('pointerup',up);$(handle).addEventListener('pointercancel',up)})}
 resize('resize1',0);resize('resize2',1);$('resizev').addEventListener('pointerdown',e=>{e.preventDefault();const target=$('resizev');target.setPointerCapture(e.pointerId);const y=e.clientY,start=data.settings.upperHeight||57,h=$('shell').clientHeight;const move=ev=>{data.settings.upperHeight=Math.max(25,Math.min(78,start+(ev.clientY-y)/h*100));applySize()};const end=()=>{target.removeEventListener('pointermove',move);target.removeEventListener('pointerup',end);target.removeEventListener('pointercancel',end);save()};target.addEventListener('pointermove',move);target.addEventListener('pointerup',end);target.addEventListener('pointercancel',end)});
 for(const id of ['record-past','record-future'])for(const n of [0,1,3,7,14,30,90])$(id).append(el('option',{value:String(n)},n+'일'));
@@ -446,7 +519,7 @@ $('record-past').onchange=e=>run(()=>{data.settings.recordPast=Number(e.target.v
 $('record-future').onchange=e=>run(()=>{data.settings.recordFuture=Number(e.target.value);recordAnchor=selected});
 $('backup').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:`life-roadmap-${M.today()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('백업 파일을 저장했습니다.')};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const parsed=JSON.parse(await f.text());if(parsed?.kind==='life-roadmap-sheet-import'){const preview=structuredClone(data),p=M.mergeSheet(preview,parsed);if(p.duplicate){toast('이미 이전한 시트입니다.');return}dialog('기존 시트 데이터 이전',[div('',p.goals+'개 빈 목표 채우기 · '+p.cells+'개 날짜별 기록 가져오기'),div('muted','이미 작성한 목표와 할 일은 유지합니다. 날짜별 기록은 일반 메모로 합치며, 만다라트 및 날짜 없는 기록은 시트 원본에 보존합니다.'),div('muted','기존 데이터는 자동으로 덮어쓰지 않습니다. Ctrl+Z로 이전을 취소할 수 있습니다.')],[b('가져오기',()=>run(()=>{M.mergeSheet(data,parsed);M.ensureRange(data);close();toast('시트 이전 완료')}),'primary')]);return}const next=M.ensureRange(M.ensure(parsed));dialog('백업 복원',[div('',`${next.tasks.length}개 할 일 · ${next.executions.length}개 실행 기록 · ${Object.keys(next.notes).length}일 자유 기록`),div('muted','현재 데이터를 교체합니다. 필요하면 먼저 백업 버튼으로 저장하세요.')],[b('현재 데이터 교체',()=>{data=next;undoStack=[];persistence=true;$('warn').style.display='none';close();save();renderAll();toast('복원 완료')},'primary')])}catch(err){toast(err.message)}};
 $('import-tsv').onclick=()=>{const ta=el('textarea',{rows:8,placeholder:'로드맵 시트 A13:S… 범위를 복사하여 붙여넣기'});dialog('기존 스프레드시트 기록 가져오기',[div('muted','날짜 열(A)부터 회고 열(S)까지 복사하세요. 과거 기록은 자유 메모로 가져오며, 자동으로 할 일이나 완료 기록으로 판단하지 않습니다. 원본 시트는 수정하지 않습니다.'),ta],[b('가져오기',()=>run(()=>{const next=structuredClone(data);const res=M.importTSV(next,ta.value);if(!res.count)throw Error('가져올 날짜별 기록이 없습니다.');data=next;close();toast(`${res.count}개 기록 반영 · 날짜 없는 행 ${res.skipped}개 제외`)}),'primary')])};
-$('help').onclick=()=>dialog('1차 사용 안내',[div('', '1. 로드맵의 제목과 내용을 클릭하여 제자리에서 수정합니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장합니다.'),div('', '2. 오른쪽 창고에서 텍스트를 직접 수정하고 내용·버튼 이외의 행 영역을 드래그하여 같은 분류 내 정렬 또는 TODAY 이동을 합니다. ← 버튼도 사용할 수 있습니다.'),div('', '3. 중앙의 내용·버튼 이외 행 영역을 드래그하거나 ↑↓로 정렬합니다. 분류 필터와 직접 정렬 / DAILY 순서 선택, 바로 입력을 사용할 수 있습니다. 문장은 직접 수정하고 체크박스로 완료/해제합니다. × 또는 빈 내용 저장으로 삭제할 수 있습니다. 최대 줄 수를 설정할 수 있습니다.'),div('', '4. 하단 셀과 항목·그룹 제목을 클릭하여 직접 수정합니다. 어제 미완료 이월 버튼으로 전날의 미완료 할 일만 오늘로 이동할 수 있습니다. 한 줄에 할 일 하나, # 다음에 공백을 붙이면 메모입니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장, Esc로 취소합니다. 편집 중 복사·붙여넣기가 가능합니다. 완료 상태는 중앙과 하단에 동시에 반영됩니다.'),div('', '5. 상하/좌우 구분선을 끌어 화면 크기를 조절합니다. Ctrl+Z 또는 상단 실행 취소 버튼으로 최근 변경을 되돌립니다. 편집 중 Ctrl+Z는 텍스트 입력을 되돌립니다.'),div('muted','데이터는 이 브라우저에만 저장됩니다. 같은 파일 경로와 브라우저로 열고 JSON 백업을 정기적으로 저장하세요. 클라우드 및 모바일 최적화는 아직 없습니다.')],[]);
+$('help').onclick=()=>dialog('1차 사용 안내',[div('', '1. 로드맵의 제목·그룹·내용과 DAILY 제목을 클릭하여 직접 수정합니다. 글자 선택 후 B/색상을 적용할 수 있습니다. 선택이 없으면 전체에 적용합니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장합니다. DAILY 제목은 Enter로 줄바꿈합니다.'),div('', '2. 오른쪽 창고에서 텍스트를 직접 수정하고 내용·버튼 이외의 행 영역을 드래그하여 같은 분류 내 정렬 또는 TODAY 이동을 합니다. ← 버튼도 사용할 수 있습니다.'),div('', '3. 중앙의 내용·버튼 이외 행 영역을 드래그하거나 ↑↓로 정렬합니다. 분류 필터와 직접 정렬 / DAILY 순서 선택, 바로 입력을 사용할 수 있습니다. 문장은 직접 수정하고 체크박스로 완료/해제합니다. × 또는 빈 내용 저장으로 삭제할 수 있습니다. 최대 줄 수를 설정할 수 있습니다.'),div('', '4. 하단 셀과 항목·그룹 제목을 클릭하여 직접 수정합니다. 어제 미완료 이월 버튼으로 전날의 미완료 할 일만 오늘로 이동할 수 있습니다. 한 줄에 할 일 하나, # 다음에 공백을 붙이면 메모입니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장, Esc로 취소합니다. 편집 중 복사·붙여넣기가 가능합니다. 완료 상태는 중앙과 하단에 동시에 반영됩니다.'),div('', '5. 상하/좌우 구분선을 끌어 화면 크기를 조절합니다. Ctrl+Z 또는 상단 실행 취소 버튼으로 최근 변경을 되돌립니다. 편집 중 Ctrl+Z는 텍스트 입력을 되돌립니다.'),div('muted','데이터는 이 브라우저에만 저장됩니다. 같은 파일 경로와 브라우저로 열고 JSON 백업을 정기적으로 저장하세요. 클라우드 및 모바일 최적화는 아직 없습니다.')],[]);
 
 $('undo').onclick=undoLast;
 document.addEventListener('keydown',ev=>{
@@ -461,5 +534,7 @@ $('bank').addEventListener('dragover',ev=>{if(dragged){ev.preventDefault();$('ba
 $('bank').addEventListener('dragleave',ev=>{if(!$('bank').contains(ev.relatedTarget))$('bank').classList.remove('dropzone')});
 $('bank').addEventListener('drop',ev=>{if(!dragged)return;ev.preventDefault();const id=dragged;dragClear();run(()=>{const e=data.executions.find(x=>x.id===id);if(!e||e.doneAt)throw Error('완료한 할 일은 먼저 완료를 해제하세요.');const t=M.task(data,e.taskId);if(t)t.archivedAt=null;M.back(data,id);data.settings.bankStatus='waiting';data.settings.bankFilter='all';if(t)data.settings.bankExpanded=[...new Set([...data.settings.bankExpanded,t.category])]})});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.filter-menu')){todayFilterOpen=false;const m=document.querySelector('#today .filter-menu');if(m)m.open=false}});
+$('sheet-archive').onclick=showSheetArchive;
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>fitRoad()).observe($('roadmap'));
 if(persistence)save();renderAll();
 </script></body></html>
