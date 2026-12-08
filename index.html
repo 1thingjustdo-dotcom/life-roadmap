@@ -227,25 +227,28 @@ body.dark .taskrow.drop{border-top-color:var(--select)}
 #roadmap .goal,#roadmap .vision{background:#dee8ee}
 #roadmap .visions{margin-top:3px;border-color:#aebfc9}
 #roadmap .grouphead{background:#3c525f}
-body.dark{color-scheme:dark;--ink:#eef0fa;--slate:#584477;--muted:#afb5cc;--soft:#382b54;--line:#3a3c50;--paper:#20212d;--white:#20212d;--surface:#20212d;--canvas:#15151d;--cell:#282737;--cell-alt:#272838;--hover:#382b54;--select:#c1abff;--header:#382b54;--control:#191a24;--rule:#3a3c50;--shadow:transparent}
-body.dark .topbar{background:#20212d;color:#eef0fa}
-body.dark .topbar button{color:#eef0fa;border-color:#3a3c50}
-body.dark .topbar button:hover{background:#382b54;border-color:#c1abff}
-body.dark #roadmap .goal,body.dark #roadmap .vision{background:var(--cell)}
-body.dark #roadmap .grouphead,body.dark .recgroup{background:#382b54;color:#eef0fa}
-body.dark #roadmap .goalgrid,body.dark #roadmap .visions{border-color:var(--rule)}
-body.dark .rechead,body.dark .recdate{background:#272838;color:#eef0fa}
-body.dark .recdate.sel{background:#382b54}
-body.dark .record .panel-head button,body.dark .record .panel-head select{background:#272838;border-color:#55516b;color:#eef0fa}
-body.dark .progress i{background:#c1abff}
-body.dark .primary{background:#c1abff;color:#171025;border-color:#c1abff}
-body.dark .done,body.dark .tasktext.done,body.dark .bankname.done{color:#afb5cc}
-body.dark .toast{background:#382b54;color:#eef0fa}
-body.dark .handle:after,body.dark .vhandle{background:#514866}
-body.dark #today .today-add input,body.dark #bank .bank-add input{background:#191a24;border-color:#9480c8;box-shadow:inset 0 0 0 1px #382b54}
-body.dark #today .today-add input::placeholder,body.dark #bank .bank-add input::placeholder{color:#c1abff}
+
+/* V1.9: original sheet colors, blue-gray theme and deselection */
+#roadmap .goalgrid,#roadmap .visions{background:#8297a3;border-color:#8297a3;gap:1px}
+#roadmap .goal,#roadmap .goal:hover{background:#f8f9fa;color:#30434d}
+#roadmap .vision,#roadmap .vision:hover{background:#dee8ee;color:#30434d}
+#roadmap .grouphead{background:#3c525f;color:#fff}
+#roadmap .grouphead.common{background:#f0f4f6;color:#30434d}
+#roadmap [data-sheet-key="goal-title:career"],#roadmap [data-sheet-key="goal-title:home"],#roadmap [data-sheet-key="goal-title:friends"]{color:#0000ff}
+body.dark #roadmap .goalgrid,body.dark #roadmap .visions{background:var(--rule);border-color:var(--rule)}
+body.dark #roadmap .goal,body.dark #roadmap .goal:hover{background:var(--surface);color:var(--ink)}
+body.dark #roadmap .vision,body.dark #roadmap .vision:hover{background:var(--cell);color:var(--ink)}
+body.dark #roadmap .grouphead{background:var(--header);color:#e8f0f5}
+body.dark #roadmap .grouphead.common{background:var(--cell-alt);color:var(--ink)}
+body.dark #roadmap [data-sheet-key="goal-title:career"],body.dark #roadmap [data-sheet-key="goal-title:home"],body.dark #roadmap [data-sheet-key="goal-title:friends"]{color:#8ec3ff}
+body.dark .record .panel-head button,body.dark .record .panel-head select{background:#253745;border-color:#526b7c;color:#e1e8ed}
+body.dark .progress i{background:#78b9f2}
+body.dark .primary{background:#496476;color:#fff;border-color:#526b7c}
+body.dark #today .today-add input,body.dark #bank .bank-add input{background:#253745;border-color:#7598ae;box-shadow:inset 0 0 0 1px #314b5d}
+body.dark #today .today-add input::placeholder,body.dark #bank .bank-add input::placeholder{color:#b5cfdf}
+body.dark .taskrow button.catlabel{color:var(--ink)}
 </style></head><body>
-<header class="topbar"><span class="brand" id="brand">2027 LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.8 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원 / 시트 이전</button><button id="import-tsv">시트 기록 가져오기</button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="help">사용 안내</button></header><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><label title="글자 색">글자 <input id="fmt-color" type="color" value="#30434d"></label><button id="fmt-color-apply" title="글자 색 적용">적용</button><label title="셀 배경">배경 <input id="fmt-bg" type="color" value="#dee8ee"></label><button id="fmt-bg-apply" title="배경 색 적용">적용</button><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><span class="toolbar-hint">Enter 편집/저장 · Alt+Enter 줄바꿈</span></div><div class="warn" id="warn"></div>
+<header class="topbar"><span class="brand" id="brand">2027 LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.9 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원 / 시트 이전</button><button id="import-tsv">시트 기록 가져오기</button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="help">사용 안내</button></header><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><label title="글자 색">글자 <input id="fmt-color" type="color" value="#30434d"></label><button id="fmt-color-apply" title="글자 색 적용">적용</button><label title="셀 배경">배경 <input id="fmt-bg" type="color" value="#dee8ee"></label><button id="fmt-bg-apply" title="배경 색 적용">적용</button><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><span class="toolbar-hint">Enter 편집/저장 · Alt+Enter 줄바꿈</span></div><div class="warn" id="warn"></div>
 <main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="sheet-archive" class="road-archive" hidden title="이전한 시트의 원본 보기">원본</button></header><div class="panel-body" id="roadmap"></div></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small></header><div class="panel-body" id="today"></div></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small></header><div class="panel-body" id="bank"></div></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small id="record-sub">날짜별 직접 입력 · # 메모</small><span class="spacer"></span><button id="daily-categories" title="분류 목록 편집">분류 편집</button><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev">이전 기간</button><button id="record-next">다음 기간</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select></header><div class="record-body" id="record"></div></section></main>
 <dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -445,6 +448,14 @@ function selectSheet(node,focus=true){
  if(node.dataset.date&&node.dataset.date!==selected){selected=node.dataset.date;document.querySelectorAll('.recdate,.reccell').forEach(x=>x.classList.toggle('sel',x.dataset.date===selected));renderToday()}
  updateToolbar();if(focus&&!node.querySelector('textarea'))node.focus({preventScroll:true});
 }
+function clearSheetSelection(){
+ if(activeFormat)activeFormat.finish();
+ const focused=document.activeElement;
+ selectedCellKey=null;
+ document.querySelectorAll('.sheet-cell.is-selected').forEach(x=>x.classList.remove('is-selected'));
+ if(focused?.closest('.sheet-cell'))focused.blur();
+ updateToolbar()
+}
 function restoreSelection(focus=false){const n=sheetNodes.get(selectedCellKey);if(n?.isConnected){n.classList.add('is-selected');if(focus)n.focus({preventScroll:true})}updateToolbar()}
 function bindSheet(node,{key,label,get,commit,begin,zone='road',row=null,col=null,span=1}){
  node.classList.add('sheet-cell');node.dataset.sheetKey=key;node.dataset.sheetZone=zone;node.tabIndex=0;node.sheetLabel=label;node.sheetGet=get;node.sheetCommit=commit;node.sheetBegin=begin;node.sheetRow=row;node.sheetCol=col;node.sheetSpan=span;
@@ -453,6 +464,7 @@ function bindSheet(node,{key,label,get,commit,begin,zone='road',row=null,col=nul
  node.addEventListener('dblclick',e=>{if(e.target.closest('textarea,input,button,select'))return;e.preventDefault();e.stopPropagation();selectSheet(node);begin()});
  node.addEventListener('focus',()=>{if(!node.querySelector('textarea')&&selectedCellKey!==key)selectSheet(node,false)});
  node.addEventListener('keydown',e=>{if(e.target!==node||e.isComposing||e.keyCode===229)return;
+ if(e.key==='Escape'){e.preventDefault();clearSheetSelection();return}
  if(e.key==='Enter'||e.key==='F2'){e.preventDefault();begin();return}
  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Tab'].includes(e.key)){e.preventDefault();moveSheet(node,e.key,e.shiftKey);return}
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();writeSelected('');return}
@@ -729,7 +741,7 @@ $('fmt-reset').onclick=()=>applyToolbar({reset:true});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='b'&&(activeFormat||e.target.classList?.contains('sheet-cell'))){e.preventDefault();$('fmt-bold').click()}});
 document.addEventListener('copy',e=>{const n=sheetNodes.get(selectedCellKey);if(!activeFormat&&n?.isConnected&&e.target===n){e.preventDefault();e.clipboardData.setData('text/plain',n.sheetGet())}});
 document.addEventListener('paste',e=>{const n=sheetNodes.get(selectedCellKey);if(!activeFormat&&n?.isConnected&&e.target===n){e.preventDefault();writeSelected(e.clipboardData.getData('text/plain'))}});
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sheet-cell,#sheet-toolbar')&&activeFormat)activeFormat.finish()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sheet-cell,#sheet-toolbar'))clearSheetSelection()});
 
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>fitRoad()).observe($('roadmap'));
 if(persistence)save();renderAll();
