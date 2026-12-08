@@ -33,9 +33,34 @@
 #today.dropzone,#bank.dropzone{box-shadow:inset 0 0 0 2px #527b9b}
 .taskrow .iconbtn{padding:2px 3px}
 .taskrow .delete-btn{font-size:13px}
+
+/* V1.3 compact bank and spreadsheet-like fixed daily cells */
+#bank{gap:3px;padding:6px}
+#bank .bank-add{display:flex;align-items:center;gap:4px;padding:0 0 4px;min-height:30px}
+#bank .bank-add select{flex:0 0 40%;max-width:40%;min-width:0;margin:0;padding:4px;font-size:11px}
+#bank .bank-add input{flex:1;width:0;min-width:0;margin:0;padding:5px;font-size:12px}
+#bank .controls{display:flex;flex-wrap:nowrap;gap:4px;margin:1px 0}
+#bank .controls>input,#bank .controls>select{flex:1;min-width:0;width:0;max-width:none;padding:4px;font-size:11px}
+#bank .controls .line-setting{flex:none;font-size:10px;gap:2px}
+#bank .controls .line-setting select{font-size:10px;max-width:68px;padding:3px}
+#bank .compact-count{flex:none;font-size:11px;white-space:nowrap;color:var(--muted)}
+#bank .multi-add{flex:none;font-size:10px;padding:4px}
+#bank .bankgroup{margin:3px 0}
+#bank .bankgroup>summary{padding:4px 5px}
+#bank .bankgroup .taskrow{padding:4px 3px;gap:3px}
+#bank .catlabel{font-size:10px;padding:2px 3px}
+.recgrid{grid-auto-rows:85px;grid-template-rows:26px 50px}
+.recgroup,.rechead{min-height:0;height:100%;overflow:hidden}
+.rechead{top:26px}
+.recdate,.reccell{height:85px;min-height:85px;max-height:85px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.reccell .rec-task,.reccell .recnote,.reccell .rec-empty{flex:none}
+.rec-editor{flex:1;min-height:0;height:100%;max-height:100%;resize:none;overflow:auto;box-sizing:border-box;padding:3px;font-size:11px}
+.recgroup.editable,.rechead.editable{cursor:text}
+.recgroup.editable:hover,.rechead.editable:hover{box-shadow:inset 0 0 0 1px #7598ae}
+.header-editor{width:100%;height:100%;min-width:0;min-height:0;resize:none;font:inherit;text-align:center;border:1px solid #527b9b;border-radius:2px;padding:1px;color:var(--ink);background:white}
 </style></head><body>
-<header class="topbar"><span class="brand">LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.2 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원</button><button id="import-tsv">시트 기록 가져오기</button><button id="help">사용 안내</button></header><div class="warn" id="warn"></div>
-<main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head">ROADMAP <small>삶의 방향</small></header><div class="panel-body" id="roadmap"></div></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head">TODAY <small>오늘의 실행 · 결과물 · 할 일</small></header><div class="panel-body" id="today"></div></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head">TASK BANK <small>누적 할 일</small></header><div class="panel-body" id="bank"></div></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record"><header class="panel-head">DAILY RECORD <small>날짜별 직접 입력 · # 메모</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev">이전 기간</button><button id="record-next">다음 기간</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select></header><div class="record-body" id="record"></div></section></main>
+<header class="topbar"><span class="brand">LIFE ROADMAP</span><span style="font-size:11px;opacity:.65">PHASE 1.3 · PC</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소</button><button id="backup">백업</button><button id="restore">복원</button><button id="import-tsv">시트 기록 가져오기</button><button id="help">사용 안내</button></header><div class="warn" id="warn"></div>
+<main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head">ROADMAP <small>삶의 방향</small></header><div class="panel-body" id="roadmap"></div></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head">TODAY <small>오늘의 실행 · 결과물 · 할 일</small></header><div class="panel-body" id="today"></div></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head">TASK BANK <small>누적 할 일</small></header><div class="panel-body" id="bank"></div></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record"><header class="panel-head">DAILY RECORD <small>날짜별 직접 입력 · # 메모</small><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev">이전 기간</button><button id="record-next">다음 기간</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select></header><div class="record-body" id="record"></div></section></main>
 <dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
   const schemaVersion=1;
@@ -126,6 +151,17 @@ function installModel(M){
   };
   M.snapshot=d=>structuredClone({roadmap:d.roadmap,tasks:d.tasks,executions:d.executions,notes:d.notes,categories:d.categories});
   M.restoreSnapshot=(d,snap)=>Object.assign(d,structuredClone(snap));
+  M.carryYesterday=(d,today)=>{
+    const yesterday=M.shift(today,-1), pending=M.list(d,yesterday).filter(e=>!e.doneAt);
+    let moved=0,skipped=0,order=Math.max(0,...M.list(d,today).map(e=>e.order));
+    for(const e of pending){
+      if(d.executions.some(x=>x.taskId===e.taskId&&x.date===today)){skipped++;continue}
+      e.date=today;e.order=++order;moved++;
+    }
+    return {moved,skipped};
+  };
+  M.renameCategory=(d,id,name)=>{const c=d.categories.find(c=>c.id===id);name=name.trim();if(!c||!name)throw Error('항목 이름을 입력하세요.');c.name=name};
+  M.renameGroup=(d,ids,name)=>{name=name.trim();if(!name)throw Error('그룹 이름을 입력하세요.');for(const c of d.categories)if(ids.includes(c.id))c.group=name};
   M.ensureRange=d=>{for(const k of ['todayMaxLines','bankMaxLines'])if(![0,1,2,3,5,10].includes(d.settings[k]))d.settings[k]=1;for(const k of ['recordPast','recordFuture'])if(![0,1,3,7,14,30,90].includes(d.settings[k]))d.settings[k]=3;if(d.settings.bankStatus==='archived')d.settings.bankStatus='waiting';return d};
 }
 
@@ -217,7 +253,7 @@ function renderBank(){
  det.addEventListener('toggle',()=>{const old=data.settings.bankExpanded.includes(c.id);if(old===det.open||bankQuery||data.settings.bankFilter!=='all')return;data.settings.bankExpanded=det.open?[...data.settings.bankExpanded,c.id]:data.settings.bankExpanded.filter(x=>x!==c.id);save()});
  for(const t of ts){
  const state=M.bankState(data,t);
- const del=b('×',()=>{const has=data.executions.some(e=>e.taskId===t.id);dialog('할 일 삭제',[div('',t.title),div('muted',has?'창고에서 제거하며 기존 실행 및 완료 기록은 보존합니다.':'창고의 할 일을 삭제합니다.')],[b('삭제',()=>run(()=>{M.removeBank(data,t.id);close();toast('창고에서 삭제했습니다. Ctrl+Z로 복원할 수 있습니다.')}),'primary')])},'iconbtn delete-btn',{title:'할 일 삭제','aria-label':'창고에서 삭제 '+t.title});
+ const del=b('×',()=>run(()=>{M.removeBank(data,t.id);toast('창고에서 삭제했습니다. Ctrl+Z로 복원할 수 있습니다.')}),'iconbtn delete-btn',{title:'할 일 삭제 · Ctrl+Z 복원','aria-label':'창고에서 삭제 '+t.title});
  const grip=el('span',{class:'draggrip',draggable:true,title:'드래그하여 순서 변경 또는 TODAY로 이동'},'⠿');
  const row=div('taskrow bankrow',grip,state==='waiting'||state==='done'?b('←',()=>run(()=>{M.assign(data,t.id,selected);toast(selected+' 실행 목록에 추가')}),'iconbtn',{title:'선택 날짜의 실행으로 가져오기'}):null,el('span',{class:'catlabel',title:title(t)},title(t)),inlineBank(t),state==='planned'?el('span',{class:'bank-status',title:data.executions.find(e=>e.taskId===t.id&&!e.doneAt)?.date||'계획'},'계획'):null,del);
  row.dataset.task=t.id;
@@ -230,9 +266,9 @@ function renderBank(){
  }list.append(det)
  }
  if(!list.children.length)list.append(div('empty','해당하는 할 일이 없습니다.'));
- const draft=input(bankDraft,'새로운 할 일 입력',v=>bankDraft=v,{'aria-label':'새로운 할 일',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addDraft()}}});
+ const draft=input(bankDraft,'할 일 입력 · Enter',v=>bankDraft=v,{'aria-label':'새로운 할 일',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addDraft()}}});
  function addDraft(){if(!bankDraft.trim())return;run(()=>{M.addTask(data,bankCat,bankDraft);data.settings.bankStatus='waiting';data.settings.bankFilter='all';data.settings.bankExpanded=[...new Set([...data.settings.bankExpanded,bankCat])];bankDraft='';bankQuery=''});$('bank').querySelector('input[aria-label="새로운 할 일"]')?.focus()}
- root.replaceChildren(div('bank-add',el('b',{},'새 아이디어 / 나중에 할 일'),categorySelect(bankCat,v=>bankCat=v),draft,b('＋ 창고에 추가',addDraft,'primary',{style:{width:'100%'}})),div('summary',el('strong',{},String(waiting)),span('muted','대기 중'),el('span',{class:'spacer'}),b('+ 여러 할 일',()=>newTaskDialog(null,false))),div('controls',search),div('controls',f,st,lineControl('bankMaxLines')),list);list.scrollTop=scroll
+ root.replaceChildren(div('bank-add',categorySelect(bankCat,v=>bankCat=v),draft),div('controls',search,span('compact-count',waiting+' 대기'),b('여러 개',()=>newTaskDialog(null,false),'multi-add',{title:'여러 할 일 한 번에 추가'})),div('controls',f,st,lineControl('bankMaxLines')),list);list.scrollTop=scroll
 }
 function fillCell(cell,date,c){
  cell.replaceChildren();
@@ -245,7 +281,7 @@ function beginCell(cell,date,c){
  if(cell.querySelector('textarea'))return;
  if(date!==selected){selected=date;document.querySelectorAll('.recdate,.reccell').forEach(x=>x.classList.toggle('sel',x.dataset.date===selected));renderToday()}
  const original=M.cellText(data,date,c.id);
- const ta=el('textarea',{class:'rec-editor',rows:Math.max(3,Math.min(15,original.split('\n').length+1)),placeholder:'할 일 한 줄씩\n# 일반 메모','aria-label':date+' '+c.name+' 직접 입력'});ta.value=original;cell.replaceChildren(ta);
+ const ta=el('textarea',{class:'rec-editor',rows:3,placeholder:'','aria-label':date+' '+c.name+' 직접 입력',title:'한 줄에 할 일 하나 · # 메모 · Ctrl+Enter 저장'});ta.value=original;cell.replaceChildren(ta);
  let finished=false;
  function finish(cancel=false){
  if(finished)return;finished=true;
@@ -260,11 +296,30 @@ function beginCell(cell,date,c){
  ta.addEventListener('keydown',ev=>{if(ev.isComposing||ev.keyCode===229)return;if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();finish()}});
  ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)
 }
+function editableHeader(cls,text,commit,style={}){
+ const h=el('div',{class:cls+' editable',style,tabindex:'0',title:'클릭하여 제목 수정'},text);
+ function edit(){
+  if(h.querySelector('textarea'))return;
+  const ta=el('textarea',{class:'header-editor',rows:1,'aria-label':'항목 제목 수정'});ta.value=text;h.replaceChildren(ta);
+  let finished=false;
+  function finish(cancel=false){
+   if(finished)return;finished=true;const v=ta.value.trim();
+   if(!cancel&&v&&v!==text){
+    const before=M.snapshot(data);try{commit(v);pushUndo(before);save();h.textContent=v;refreshOther()}catch(e){M.restoreSnapshot(data,before);h.textContent=text;toast(e.message)}
+   }else h.textContent=text;
+  }
+  ta.addEventListener('blur',()=>finish());
+  ta.addEventListener('keydown',ev=>{if(ev.isComposing||ev.keyCode===229)return;if(ev.key==='Escape'){ev.preventDefault();finish(true)}else if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();finish()}});
+  ta.focus();ta.select();
+ }
+ h.addEventListener('click',edit);h.addEventListener('keydown',e=>{if(e.target===h&&(e.key==='Enter'||e.key==='F2')){e.preventDefault();edit()}});
+ return h
+}
 function renderRecord(){
  const root=$('record'),left=root.scrollLeft,top=root.scrollTop,grid=div('recgrid'),range=recordRange(),groups=[];
- for(const c of data.categories){if(groups.at(-1)?.name===c.group)groups.at(-1).n++;else groups.push({name:c.group,n:1})}
- grid.append(div('recgroup','날짜'));for(const g of groups)grid.append(el('div',{class:'recgroup',style:{gridColumn:'span '+g.n}},g.name));
- grid.append(div('rechead','날짜 / 선택'));for(const c of data.categories)grid.append(div('rechead',c.name));
+ for(const c of data.categories){if(groups.at(-1)?.name===c.group)groups.at(-1).ids.push(c.id);else groups.push({name:c.group,ids:[c.id]})}
+ grid.append(div('recgroup','날짜'));for(const g of groups)grid.append(editableHeader('recgroup',g.name,v=>M.renameGroup(data,g.ids,v),{gridColumn:'span '+g.ids.length}));
+ grid.append(div('rechead','날짜 / 선택'));for(const c of data.categories)grid.append(editableHeader('rechead',c.name,v=>M.renameCategory(data,c.id,v)));
  for(let i=0;i<range.days;i++){
  const date=M.shift(range.start,i);
  const ds=div('recdate'+(date===selected?' sel':''),date.slice(5),span('muted',date===M.today()?'오늘':new Date(date+'T12:00').toLocaleDateString('ko-KR',{weekday:'short'})));
@@ -282,6 +337,11 @@ function renderAll(){clearTimeout(refreshTimer);applySize();renderRoad();renderT
 function resize(handle,index){$(handle).addEventListener('pointerdown',e=>{e.preventDefault();const x=e.clientX,start=data.settings.widths.slice(),width=$('upper').clientWidth-14;document.body.classList.add('resizing');$(handle).setPointerCapture(e.pointerId);const move=ev=>{const delta=(ev.clientX-x)/width*100;const total=start[index]+start[index+1];const a=Math.max(16,Math.min(total-16,start[index]+delta));data.settings.widths[index]=a;data.settings.widths[index+1]=total-a;applySize()};const up=()=>{document.body.classList.remove('resizing');$(handle).removeEventListener('pointermove',move);$(handle).removeEventListener('pointerup',up);$(handle).removeEventListener('pointercancel',up);save()};$(handle).addEventListener('pointermove',move);$(handle).addEventListener('pointerup',up);$(handle).addEventListener('pointercancel',up)})}
 resize('resize1',0);resize('resize2',1);$('resizev').addEventListener('pointerdown',e=>{e.preventDefault();const target=$('resizev');target.setPointerCapture(e.pointerId);const y=e.clientY,start=data.settings.upperHeight||57,h=$('shell').clientHeight;const move=ev=>{data.settings.upperHeight=Math.max(25,Math.min(78,start+(ev.clientY-y)/h*100));applySize()};const end=()=>{target.removeEventListener('pointermove',move);target.removeEventListener('pointerup',end);target.removeEventListener('pointercancel',end);save()};target.addEventListener('pointermove',move);target.addEventListener('pointerup',end);target.addEventListener('pointercancel',end)});
 for(const id of ['record-past','record-future'])for(const n of [0,1,3,7,14,30,90])$(id).append(el('option',{value:String(n)},n+'일'));
+$('carry-yesterday').onclick=()=>run(()=>{
+ const today=M.today(),r=M.carryYesterday(data,today);
+ selected=today;recordAnchor=today;
+ toast(r.moved?'어제 미완료 '+r.moved+'개를 오늘로 이동했습니다.'+(r.skipped?' · 중복 '+r.skipped+'개 제외':'')+' Ctrl+Z로 취소할 수 있습니다.':r.skipped?'이미 오늘에 등록된 할 일만 있습니다.':'어제 미완료 할 일이 없습니다.');
+});
 $('jump-today').onclick=()=>{recordAnchor=M.today();setDate(M.today())};
 $('record-prev').onclick=()=>{recordAnchor=M.shift(recordAnchor,-recordRange().days);setDate(recordAnchor)};
 $('record-next').onclick=()=>{recordAnchor=M.shift(recordAnchor,recordRange().days);setDate(recordAnchor)};
@@ -289,7 +349,7 @@ $('record-past').onchange=e=>run(()=>{data.settings.recordPast=Number(e.target.v
 $('record-future').onchange=e=>run(()=>{data.settings.recordFuture=Number(e.target.value);recordAnchor=selected});
 $('backup').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:`life-roadmap-${M.today()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('백업 파일을 저장했습니다.')};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const next=M.ensureRange(M.ensure(JSON.parse(await f.text())));dialog('백업 복원',[div('',`${next.tasks.length}개 할 일 · ${next.executions.length}개 실행 기록 · ${Object.keys(next.notes).length}일 자유 기록`),div('muted','현재 데이터를 교체합니다. 필요하면 먼저 백업 버튼으로 저장하세요.')],[b('현재 데이터 교체',()=>{data=next;undoStack=[];persistence=true;$('warn').style.display='none';close();save();renderAll();toast('복원 완료')},'primary')])}catch(err){toast(err.message)}};
 $('import-tsv').onclick=()=>{const ta=el('textarea',{rows:8,placeholder:'로드맵 시트 A13:S… 범위를 복사하여 붙여넣기'});dialog('기존 스프레드시트 기록 가져오기',[div('muted','날짜 열(A)부터 회고 열(S)까지 복사하세요. 과거 기록은 자유 메모로 가져오며, 자동으로 할 일이나 완료 기록으로 판단하지 않습니다. 원본 시트는 수정하지 않습니다.'),ta],[b('가져오기',()=>run(()=>{const next=structuredClone(data);const res=M.importTSV(next,ta.value);if(!res.count)throw Error('가져올 날짜별 기록이 없습니다.');data=next;close();toast(`${res.count}개 기록 반영 · 날짜 없는 행 ${res.skipped}개 제외`)}),'primary')])};
-$('help').onclick=()=>dialog('1차 사용 안내',[div('', '1. 로드맵의 카드나 요약을 클릭하여 목표를 수정합니다.'),div('', '2. 오른쪽 창고에서 텍스트를 직접 수정하고 드래그 손잡이로 같은 분류 내 정렬 또는 TODAY 이동을 합니다. ← 버튼도 사용할 수 있습니다.'),div('', '3. 중앙의 번호를 드래그하거나 ↑↓로 정렬합니다. 문장은 직접 수정하고 체크박스로 완료/해제합니다. × 또는 빈 내용 저장으로 삭제할 수 있습니다. 최대 줄 수를 설정할 수 있습니다.'),div('', '4. 하단 셀을 클릭하여 직접 입력합니다. 한 줄에 할 일 하나, # 다음에 공백을 붙이면 메모입니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장, Esc로 취소합니다. 편집 중 복사·붙여넣기가 가능합니다. 완료 상태는 중앙과 하단에 동시에 반영됩니다.'),div('', '5. 상하/좌우 구분선을 끌어 화면 크기를 조절합니다. Ctrl+Z 또는 상단 실행 취소 버튼으로 최근 변경을 되돌립니다. 편집 중 Ctrl+Z는 텍스트 입력을 되돌립니다.'),div('muted','데이터는 이 브라우저에만 저장됩니다. 같은 파일 경로와 브라우저로 열고 JSON 백업을 정기적으로 저장하세요. 클라우드 및 모바일 최적화는 아직 없습니다.')],[]);
+$('help').onclick=()=>dialog('1차 사용 안내',[div('', '1. 로드맵의 카드나 요약을 클릭하여 목표를 수정합니다.'),div('', '2. 오른쪽 창고에서 텍스트를 직접 수정하고 드래그 손잡이로 같은 분류 내 정렬 또는 TODAY 이동을 합니다. ← 버튼도 사용할 수 있습니다.'),div('', '3. 중앙의 번호를 드래그하거나 ↑↓로 정렬합니다. 문장은 직접 수정하고 체크박스로 완료/해제합니다. × 또는 빈 내용 저장으로 삭제할 수 있습니다. 최대 줄 수를 설정할 수 있습니다.'),div('', '4. 하단 셀과 항목·그룹 제목을 클릭하여 직접 수정합니다. 어제 미완료 이월 버튼으로 전날의 미완료 할 일만 오늘로 이동할 수 있습니다. 한 줄에 할 일 하나, # 다음에 공백을 붙이면 메모입니다. Ctrl+Enter 또는 다른 곳 클릭으로 저장, Esc로 취소합니다. 편집 중 복사·붙여넣기가 가능합니다. 완료 상태는 중앙과 하단에 동시에 반영됩니다.'),div('', '5. 상하/좌우 구분선을 끌어 화면 크기를 조절합니다. Ctrl+Z 또는 상단 실행 취소 버튼으로 최근 변경을 되돌립니다. 편집 중 Ctrl+Z는 텍스트 입력을 되돌립니다.'),div('muted','데이터는 이 브라우저에만 저장됩니다. 같은 파일 경로와 브라우저로 열고 JSON 백업을 정기적으로 저장하세요. 클라우드 및 모바일 최적화는 아직 없습니다.')],[]);
 
 $('undo').onclick=undoLast;
 document.addEventListener('keydown',ev=>{
