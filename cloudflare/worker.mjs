@@ -51,9 +51,10 @@ export default {async fetch(request,env){
       if(!Number.isSafeInteger(input.baseRevision)||input.baseRevision<0||!valid(input.data))return json({error:"Invalid snapshot"},400);
       const body=JSON.stringify(input.data);if(new TextEncoder().encode(body).length>MAX)return json({error:"Snapshot too large"},413);
       const now=new Date().toISOString(),base=input.baseRevision;
-      const result=base===0?await env.DB.prepare("INSERT INTO state(id,revision,body,updated_at) VALUES(1,1,?,?) ON CONFLICT(id) DO NOTHING").bind(body,now).run():await env.DB.prepare("UPDATE state SET revision=revision+1,body=?,updated_at=? WHERE id=1 AND revision=?").bind(body,now,base).run();
-      if(result.meta.changes!==1)return json({error:"Revision conflict"},409);
-      return json({revision:base+1,updatedAt:now});
+      // RETURNING checks the actual state row, not total changes including backup triggers.
+      const result=base===0?await env.DB.prepare("INSERT INTO state(id,revision,body,updated_at) VALUES(1,1,?,?) ON CONFLICT(id) DO NOTHING RETURNING revision,updated_at").bind(body,now).first():await env.DB.prepare("UPDATE state SET revision=revision+1,body=?,updated_at=? WHERE id=1 AND revision=? RETURNING revision,updated_at").bind(body,now,base).first();
+      if(!result)return json({error:"Revision conflict"},409);
+      return json({revision:result.revision,updatedAt:result.updated_at});
     }
     if(path==="/api/backups"&&request.method==="GET"){
       const rows=await env.DB.prepare("SELECT day,revision,updated_at FROM daily_backup ORDER BY day DESC LIMIT 30").all();return json({backups:rows.results});
