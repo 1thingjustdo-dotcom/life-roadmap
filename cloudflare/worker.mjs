@@ -13,7 +13,7 @@ async function authorized(request,env){
     const [h,p,s]=parts,header=parse(h),claims=parse(p),now=Date.now()/1000;
     if(header.alg!=="RS256"||typeof header.kid!=="string"||claims.iss!=="https://"+team||!Array.isArray(claims.aud)||!claims.aud.includes(audience)||!Number.isFinite(claims.exp)||claims.exp<=now||(claims.nbf!=null&&(!Number.isFinite(claims.nbf)||claims.nbf>now))||typeof claims.email!=="string"||claims.email.toLowerCase()!==owner.toLowerCase())return false;
     if(!cache||cache.team!==team||cache.expires<Date.now()||!cache.keys.some(k=>k.kid===header.kid)){
-      const res=await fetch("https://"+team+"/cdn-cgi/access/certs",{redirect:"error"});if(!res.ok)return false;
+      const res=await fetch("https://"+team+"/cdn-cgi/access/certs",{redirect:"manual"});if(!res.ok)return false;
       const obj=await res.json();if(!Array.isArray(obj.keys))return false;
       cache={team,expires:Date.now()+300000,keys:obj.keys};
     }
