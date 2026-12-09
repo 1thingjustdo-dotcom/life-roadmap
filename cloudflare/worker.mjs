@@ -65,3 +65,5 @@ export default {async fetch(request,env){
     return json({error:"Not found"},404);
   }catch{return json({error:"Storage unavailable"},503)}
 }};
+
+// Initial Workers Builds deployment after Git repository connection.
