@@ -1,3 +1,17 @@
+# Resume deployment of existing Worker
+
+Work already provisioned life-roadmap-db and connected the dedicated life-roadmap Worker, according to the prior Work report; the D1 ID is now in wrangler.jsonc. Do not create another Worker or database. Verify the existing Worker Settings > Variables and Secrets lists ACCESS_TEAM_DOMAIN, ACCESS_AUD, OWNER_EMAIL, and that its Access application allows only the owner's verified email. Do not reveal values. keep_vars=true preserves dashboard runtime variables; existing encrypted secrets are retained by Wrangler.
+
+## Dashboard-only deployment route
+Select the existing **life-roadmap** Worker (not English Practice Hub). In Settings > Builds, connect the GitHub repository 1thingjustdo-dotcom/life-roadmap if not already connected. Set:
+- Production branch: cloudflare-v2-staging
+- Root directory: cloudflare
+- Build command: mkdir -p public && cp ../index.html public/index.html
+- Deploy command: npx wrangler deploy
+- Non-production preview builds: disabled, if available.
+
+Only authorize the life-roadmap repository if prompted. Save and deploy; inspect the build logs and verify the active deployment. The repository contains no private backup or authentication secret. The build copies the existing HTML to the configured static assets directory. The config enables run_worker_first so authenticated access is checked for both assets and API. The Worker refuses unauthenticated access. Do not import personal data until the actual deployed URL passes login/denial checks. Read the migration and acceptance steps below; skip the already-completed resource creation steps.
+
 # LIFE ROADMAP Cloudflare staging (V2.00 preview)
 
 Status: source-only staging, not deployed. Keep main/GitHub Pages V1.40 intact until real acceptance tests pass. Do not upload personal JSON backups or credentials to GitHub.
