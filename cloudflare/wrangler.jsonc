@@ -1,0 +1,19 @@
+{
+  "name": "life-roadmap",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "life-roadmap-db",
+      "database_id": "REPLACE_WITH_NEW_D1_DATABASE_ID"
+    }
+  ]
+}
