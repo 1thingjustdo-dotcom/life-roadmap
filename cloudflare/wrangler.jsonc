@@ -15,5 +15,6 @@
       "database_name": "life-roadmap-db",
       "database_id": "bb22ef9d-8d13-4d0c-b030-b88d723eaeba"
     }
-  ]
+  ],
+  "keep_vars": true
 }
