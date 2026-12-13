@@ -1843,7 +1843,7 @@ function focusDetailEditor(initial){
   if(document.body.classList.contains('mobile-screen-locked')||!isFocusDetail(detailTarget))return;
   const before=detailEditBefore||M.snapshot(data);
   if(updateFocusDetailText(data,ta.value)){
-   detailEditBefore=before;save();syncFocusTextField($('bottleneck-panel'),'textarea[aria-label="지금 병목 메모"]',ta.value);refreshFocusElapsed()
+   detailEditBefore=before;save();syncFocusTextField($('bottleneck-panel'),'textarea[aria-label="지금 병목 메모"]',ta.value);refreshFocusElapsed();refreshFocusCalendarView()
   }
   resize()
  }
@@ -2865,7 +2865,7 @@ function renderFocusPanel(){
   let session=false;const ta=producerTextArea(item?.title||'','지금 해결해야 할 병목을 자유롭게 작성하세요.',v=>{
    if(document.body.classList.contains('mobile-screen-locked'))return;
    const before=!session?M.snapshot(data):null;if(!setFocusMemo(data,v))return;
-   if(before){pushUndo(before);session=true}save();refreshFocusElapsed();if(isFocusDetail(detailTarget))syncFocusTextField($('detail-drawer'),'.focus-detail-editor',v)
+   if(before){pushUndo(before);session=true}save();refreshFocusElapsed();refreshFocusCalendarView();if(isFocusDetail(detailTarget))syncFocusTextField($('detail-drawer'),'.focus-detail-editor',v)
   },5);ta.setAttribute('aria-label','지금 병목 메모');ta.addEventListener('blur',()=>session=false);ta.addEventListener('input',scheduleExtraFit);
   return [ta]
  },[div('focus-date-row',span('focus-day-count',focusElapsedLabel(item)||'시작일 미설정'),el('label',{},'시작일 ',date)),noteButton({kind:'cell',key:'focus-bottleneck',label:'지금 병목'},'note-btn bottleneck-detail-btn')])
@@ -3074,6 +3074,8 @@ function principlesEditor(focusId=null){
  if(focusId)for(const ta of list.querySelectorAll('textarea'))if(ta.dataset.principleId===focusId){ta.focus();break}
 }
 // A focus calendar block is linked by the existing bottleneck ID, not a synthetic task.
+let focusCalendarFrame=0;
+function refreshFocusCalendarView(){if(!focusCalendarEvent(data)||!M.workspaceLayout(data.settings).calendar||focusCalendarFrame)return;focusCalendarFrame=requestAnimationFrame(()=>{focusCalendarFrame=0;if(M.workspaceLayout(data.settings).calendar)renderCalendar()})}
 function focusCalendarEvent(d,id=currentFocus(d)?.id){return id?(d.calendarEvents||[]).find(v=>v.focusId===id):null}
 function scheduleFocusCalendar(d,focusId,date,start,end,allDay=false){
  const item=focusRecords(d).find(x=>x.id===focusId);if(!item||!item.title.trim())throw Error('먼저 병목 내용을 작성하세요.');
@@ -3108,7 +3110,7 @@ function todayFocusBox(){
  grip.addEventListener('dragstart',ev=>{const f=currentFocus(data);if(!f?.title.trim()||document.body.classList.contains('mobile-screen-locked')){ev.preventDefault();return}dragClear();calDragEvent=null;ev.dataTransfer.setData('application/x-roadmap-focus',f.id);ev.dataTransfer.effectAllowed='move'});
  const schedule=b('◷',()=>{const f=currentFocus(data),v=focusCalendarEvent(data);if(f?.title.trim())focusCalendarDialog(v?{id:v.id,anchor:schedule}:{focusId:f.id,anchor:schedule})},'today-focus-schedule',{title:'병목 시간 배정 / 편집','aria-label':'병목 시간 배정'});schedule.hidden=!M.workspaceLayout(data.settings).calendar;
  let session=false;const field=el('textarea',{class:'today-focus-text',rows:1,'aria-label':'TODAY 병목 내용 수정',placeholder:'지금 병목을 작성하세요.'});field.value=item?.title||'';
- field.addEventListener('input',()=>{if(document.body.classList.contains('mobile-screen-locked'))return;const before=!session?M.snapshot(data):null;if((currentFocus(data)?.title||'')===field.value)return;if(!setFocusMemo(data,field.value))return;if(before){pushUndo(before);session=true}save();syncFocusTextField($('bottleneck-panel'),'textarea[aria-label="지금 병목 메모"]',field.value);if(isFocusDetail(detailTarget))syncFocusTextField($('detail-drawer'),'.focus-detail-editor',field.value);refreshFocusElapsed();scheduleExtraFit();renderCalendar()});
+ field.addEventListener('input',()=>{if(document.body.classList.contains('mobile-screen-locked'))return;const before=!session?M.snapshot(data):null;if((currentFocus(data)?.title||'')===field.value)return;if(!setFocusMemo(data,field.value))return;if(before){pushUndo(before);session=true}save();syncFocusTextField($('bottleneck-panel'),'textarea[aria-label="지금 병목 메모"]',field.value);if(isFocusDetail(detailTarget))syncFocusTextField($('detail-drawer'),'.focus-detail-editor',field.value);refreshFocusElapsed();scheduleExtraFit();refreshFocusCalendarView()});
  field.addEventListener('blur',()=>{session=false;refreshTodayFocus()});
  const root=div('today-focus',div('today-focus-head',grip,el('strong',{},''),schedule,memo,b('접기',()=>{todayFocusCollapsed=!todayFocusCollapsed;try{localStorage.setItem('life-roadmap:today-focus:collapsed',todayFocusCollapsed?'1':'0')}catch{}refreshTodayFocus()},'today-focus-toggle',{'aria-label':'TODAY 병목 접기 또는 펼치기'})),field);
  updateTodayFocusBox(root);return root
