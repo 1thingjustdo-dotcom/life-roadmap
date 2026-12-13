@@ -1435,8 +1435,17 @@ body > .today-task-popup .task-reschedule-tomorrow:not(:disabled){font-weight:70
 .priority-calendar-return{justify-content:flex-end}
 .priority-calendar-return .calendar-return-all{font-size:12px;color:var(--select);font-weight:600}
 @media(pointer:coarse){#calendar .cal-return-arrow{opacity:1;pointer-events:auto}}
+/* V2.63: single exclusion-first priority picker, compact and reversible. */
+.dialog .today-priority-dialog button.priority-select-row{width:100%;grid-template-columns:minmax(0,110px) minmax(0,1fr) 24px;background:var(--surface);color:var(--ink);border:0;border-bottom:1px solid var(--rule);border-radius:0;text-align:left}
+.dialog .today-priority-dialog button.priority-select-row:hover{background:var(--hover)}
+.dialog .today-priority-dialog button.priority-select-row.is-excluded{background:var(--cell-alt);color:var(--muted)}
+.priority-select-row.is-excluded .priority-select-cat,.priority-select-row.is-excluded .priority-select-title{opacity:.58}
+.priority-exclude-mark{display:flex;align-items:center;justify-content:center;width:22px;height:22px;justify-self:end;border:1px solid var(--rule);border-radius:3px;color:var(--muted);font-size:17px;font-weight:700;line-height:1}
+.priority-select-row:hover .priority-exclude-mark{border-color:var(--select);color:var(--ink)}
+.priority-select-row.is-excluded .priority-exclude-mark{color:var(--select);border-color:var(--rule);font-size:15px}
+@media(max-width:480px),(pointer:coarse){.dialog .today-priority-dialog button.priority-select-row{grid-template-columns:minmax(0,82px) minmax(0,1fr) 28px}.priority-exclude-mark{width:26px;height:26px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.62 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" title="생산 기록 · 평행세계의 나" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.63 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" title="생산 기록 · 평행세계의 나" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-bank" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span class="spacer"></span><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">접기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -2594,7 +2603,8 @@ function todayReschedule(d,eid,date){
   todayUnrankedForget(d,day,eid);
   const p=d.todayPriority?.[day];if(!p)continue;
   if(Array.isArray(p.ranked))p.ranked=p.ranked.filter(id=>id!==eid);
-  if(Array.isArray(p.selectedIds))p.selectedIds=p.selectedIds.filter(id=>id!==eid)
+  if(Array.isArray(p.selectedIds))p.selectedIds=p.selectedIds.filter(id=>id!==eid);
+  if(Array.isArray(p.excludedIds))p.excludedIds=p.excludedIds.filter(id=>id!==eid)
  }
  return true
 }
@@ -2757,14 +2767,18 @@ function todayScheduleFilter(){
 function todayPriorityState(d,date){
  const entry=d.todayPriority?.[date],criterion=typeof entry?.criterion==='string'?entry.criterion.trim().slice(0,300):'';
  const valid=new Set(M.list(d,date).map(e=>e.id)),ranked=criterion&&Array.isArray(entry?.ranked)?[...new Set(entry.ranked.filter(id=>valid.has(id)))]:[];
- const mode=entry?.mode==='selected'?'selected':'all';
- const selectedIds=Array.isArray(entry?.selectedIds)?[...new Set(entry.selectedIds.filter(id=>valid.has(id)))]:[];
- return {criterion,ranked,mode,selectedIds}
+ // Existing selected-mode records keep their original choices; new days include everyone.
+ const oldSelected=new Set(Array.isArray(entry?.selectedIds)?entry.selectedIds:[]);
+ const excludedIds=Array.isArray(entry?.excludedIds)?[...new Set(entry.excludedIds.filter(id=>valid.has(id)))]:entry?.mode==='selected'?[...valid].filter(id=>!oldSelected.has(id)&&!ranked.includes(id)):[];
+ const excluded=new Set(excludedIds);
+ const selectedIds=[...valid].filter(id=>!excluded.has(id));
+ return {criterion,ranked,mode:'selected',selectedIds,excludedIds}
 }
 function todayPriorityCandidates(d,date,scope=null,resetRanks=false){
  const state=todayPriorityState(d,date),ranked=new Set(resetRanks?[]:state.ranked);
- const chosen=scope?.mode==='selected'?new Set(scope.selectedIds):null;
- return M.todayList(d,date).filter(e=>!e.doneAt&&!ranked.has(e.id)&&M.task(d,e.taskId)&&(!chosen||chosen.has(e.id)))
+ const excluded=Array.isArray(scope?.excludedIds)?new Set(scope.excludedIds):null;
+ const chosen=!excluded&&scope?.mode==='selected'?new Set(scope.selectedIds):null;
+ return M.todayList(d,date).filter(e=>!e.doneAt&&!ranked.has(e.id)&&M.task(d,e.taskId)&&(!excluded||!excluded.has(e.id))&&(!chosen||chosen.has(e.id)))
 }
 function todayPrioritySet(d,date,criterion,ranked,scope=null){
  criterion=String(criterion??'').trim();
@@ -2772,9 +2786,10 @@ function todayPrioritySet(d,date,criterion,ranked,scope=null){
  const ids=new Set(M.list(d,date).map(e=>e.id));
  if(!Array.isArray(ranked)||new Set(ranked).size!==ranked.length||ranked.some(id=>!ids.has(id)))throw Error('우선순위 대상이 변경되었습니다.');
  const current=d.todayPriority&&typeof d.todayPriority==='object'&&!Array.isArray(d.todayPriority)?d.todayPriority:{};
- const previous=todayPriorityState(d,date),mode=(scope?.mode??previous.mode)==='selected'?'selected':'all';
- const selectedIds=[...new Set((scope?.selectedIds??previous.selectedIds).filter(id=>ids.has(id)))];
- d.todayPriority={...current,[date]:{criterion,ranked:[...ranked],mode,selectedIds}};
+ const previous=todayPriorityState(d,date);
+ const excludedIds=[...new Set((scope?.excludedIds??previous.excludedIds).filter(id=>ids.has(id)))];
+ const excluded=new Set(excludedIds),selectedIds=[...ids].filter(id=>!excluded.has(id));
+ d.todayPriority={...current,[date]:{criterion,ranked:[...ranked],mode:'selected',selectedIds,excludedIds}};
 }
 function todayPriorityBattle(ids){
  if(!ids.length||new Set(ids).size!==ids.length)throw Error('비교할 할 일이 없습니다.');
@@ -2791,8 +2806,8 @@ function todayPriorityUndoChoice(round){
 function todayPriorityDialog(date=selected){
  closeTodayTaskMenu();
  let state=todayPriorityState(data,date),criterion=state.criterion,round=null,roundSignature='',message='';
- let mode=state.mode,selectedIds=new Set(state.selectedIds);
- const scope=()=>({mode,selectedIds:[...selectedIds]});
+ let excludedIds=new Set(state.excludedIds);
+ const scope=()=>({mode:'selected',excludedIds:[...excludedIds]});
  const criterionChanged=()=>criterion.trim()!==todayPriorityState(data,date).criterion;
  const root=div('today-priority-dialog'),body=div('today-priority-dialog-body');
  function signature(){
@@ -2805,7 +2820,7 @@ function todayPriorityDialog(date=selected){
   const requested=scope();
   run(()=>{todayPrioritySet(data,date,value,ranked,requested);data.settings.todaySort='priority'});
   const next=todayPriorityState(data,date),valid=new Set(currentEntries().map(e=>e.id));
-  return next.criterion===value&&JSON.stringify(next.ranked)===JSON.stringify(ranked)&&next.mode===requested.mode&&JSON.stringify(next.selectedIds)===JSON.stringify(requested.selectedIds.filter(id=>valid.has(id)))
+  return next.criterion===value&&JSON.stringify(next.ranked)===JSON.stringify(ranked)&&JSON.stringify(next.excludedIds)===JSON.stringify(requested.excludedIds.filter(id=>valid.has(id)))
  }
  function start(){
   const value=criterion.trim();
@@ -2813,10 +2828,10 @@ function todayPriorityDialog(date=selected){
   state=todayPriorityState(data,date);
   const changed=state.criterion!==value;
   const candidates=todayPriorityCandidates(data,date,scope(),changed);
-  if(!candidates.length){message=mode==='selected'?'배틀에 참여할 미완료 항목을 하나 이상 선택하세요.':'순위가 없는 미완료 항목이 없습니다.';draw();return}
+  if(!candidates.length){message='배틀에 참여할 미완료 항목을 하나 이상 포함하세요.';draw();return}
   if(changed&&state.ranked.length&&!confirm('기준을 변경하면 이 날짜에 매긴 순위가 초기화됩니다. 변경할까요?'))return;
   if(!commitCriterion(value,changed?[]:state.ranked)){message='기준 또는 선택 항목 저장에 실패했습니다.';draw();return}
-  state=todayPriorityState(data,date);criterion=state.criterion;mode=state.mode;selectedIds=new Set(state.selectedIds);
+  state=todayPriorityState(data,date);criterion=state.criterion;excludedIds=new Set(state.excludedIds);
   const ids=todayPriorityCandidates(data,date,state).map(e=>e.id);
   if(!ids.length){message='비교할 미완료 항목이 없습니다.';draw();return}
   round=todayPriorityBattle(ids);roundSignature=signature();message='';draw()
@@ -2864,40 +2879,46 @@ function todayPriorityDialog(date=selected){
    const count=div('priority-status'),choices=div('priority-scope-choices'),startButton=b('',start,'primary');
    function updateCount(){
     const changed=criterionChanged(),eligible=todayPriorityCandidates(data,date,null,changed),pending=todayPriorityCandidates(data,date,scope(),changed);
-    count.textContent='확정 '+(changed?0:state.ranked.length)+'개 · 배틀 대상 '+pending.length+' / '+eligible.length+'개';
-    startButton.textContent=(mode==='selected'?'선택 ':'')+(!changed&&state.ranked.length?rank+'순위 설정':'우선순위 설정');
+    count.textContent='확정 '+(changed?0:state.ranked.length)+'개 · 배틀 대상 '+pending.length+'개 / 제외 '+(eligible.length-pending.length)+'개';
+    startButton.textContent=(!changed&&state.ranked.length?rank:1)+'순위 결정 시작';
     startButton.disabled=!pending.length||!criterion.trim();
    }
    function drawChoices(){
     const eligible=todayPriorityCandidates(data,date,null,criterionChanged());
-    choices.replaceChildren();choices.hidden=mode!=='selected';
-    if(mode==='selected'){
-     const list=div('priority-select-list');
-     const checks=[];
-     for(const e of eligible){
-      const task=taskInfo(e.id),checkbox=el('input',{type:'checkbox',checked:selectedIds.has(e.id),'aria-label':'배틀 대상 '+task.title,onchange:ev=>{if(ev.target.checked)selectedIds.add(e.id);else selectedIds.delete(e.id);updateCount()}});
-      checks.push([e.id,checkbox]);
-      const t=M.task(data,e.taskId),category=el('span',{class:'catlabel priority-select-cat','data-action-type':t?M.taskAction(data,t):null,title:task.category},task.category);
-      const preview=el('span',{class:'priority-select-title',title:task.title},task.title.replace(/\s+/g,' ').trim());
-      list.append(el('label',{class:'priority-select-row'},checkbox,category,preview))
+    choices.replaceChildren();
+    const list=div('priority-select-list'),rows=[];
+    for(const e of eligible){
+     const task=taskInfo(e.id),t=M.task(data,e.taskId);
+     const category=el('span',{class:'catlabel priority-select-cat','data-action-type':t?M.taskAction(data,t):null,title:task.category},task.category);
+     const preview=el('span',{class:'priority-select-title',title:task.title},task.title.replace(/\s+/g,' ').trim());
+     const mark=span('priority-exclude-mark','');
+     const row=b([category,preview,mark],()=>{
+      if(excludedIds.has(e.id))excludedIds.delete(e.id);else excludedIds.add(e.id);
+      sync();updateCount()
+     },'priority-select-row',{'aria-label':'배틀 제외: '+task.title});
+     function sync(){
+      const excluded=excludedIds.has(e.id);
+      row.classList.toggle('is-excluded',excluded);
+      row.setAttribute('aria-pressed',String(excluded));
+      row.title=(excluded?'다시 포함: ':'배틀에서 제외: ')+task.title;
+      mark.textContent=excluded?'＋':'×';
+      mark.setAttribute('aria-hidden','true')
      }
-     const bulk=on=>{for(const [id,box] of checks){if(on)selectedIds.add(id);else selectedIds.delete(id);box.checked=on}updateCount()};
-     choices.append(div('priority-actions',b('전체 선택',()=>bulk(true),'',{disabled:!eligible.length}),b('선택 해제',()=>bulk(false),'',{disabled:!eligible.length})),eligible.length?list:div('muted','선택할 미완료 항목이 없습니다.'))
+     sync();rows.push({id:e.id,sync});list.append(row)
     }
+    const bulk=include=>{for(const {id,sync} of rows){if(include)excludedIds.delete(id);else excludedIds.add(id);sync()}updateCount()};
+    choices.append(div('priority-actions',b('전체 포함',()=>bulk(true),'',{disabled:!eligible.length}),b('전체 제외',()=>bulk(false),'',{disabled:!eligible.length}),span('muted','× 제외 · ＋ 다시 포함')),eligible.length?list:div('muted','선택할 미완료 항목이 없습니다.'));
     updateCount()
    }
-   const modes=div('priority-scope-modes');
-   function chooseMode(next){mode=next;for(const node of modes.querySelectorAll('button')){const active=node.dataset.scope===mode;node.classList.toggle('primary',active);node.setAttribute('aria-pressed',String(active))}drawChoices()}
-   for(const [id,label] of [['all','전체 순위 매기기'],['selected','선택 순위 매기기']])modes.append(b(label,()=>chooseMode(id),mode===id?'primary':'',{'data-scope':id,'aria-pressed':String(mode===id)}));
    field.addEventListener('input',()=>{const wasChanged=criterionChanged();criterion=field.value;if(wasChanged!==criterionChanged())drawChoices();else updateCount()});
-   body.append(el('label',{class:'priority-criterion-label'},'우선순위 기준',field),div('priority-scope-heading','배틀 대상'),modes,choices,count,
+   body.append(el('label',{class:'priority-criterion-label'},'우선순위 기준',field),div('priority-scope-heading','배틀 대상 · 선택 순위 매기기'),choices,count,
     div('priority-actions',startButton,b('순위 초기화',reset,'',{disabled:!state.ranked.length})),
-    div('muted','완료 항목은 제외합니다. 선택 모드에서는 체크한 항목만 비교하며, 확정된 항목은 다음 배틀에서 자동 제외됩니다. 선택하지 않은 할 일은 그대로 유지됩니다.'));
+    div('muted','기본적으로 미완료·미설정 항목을 포함합니다. ×를 눌러 제외하고 ＋로 다시 포함하세요. 확정된 항목은 다음 배틀에서 자동 제외되며, 제외된 할 일은 TODAY에 그대로 유지됩니다.'));
    drawChoices()
   }else{
    const finished=round.next>=round.ids.length;
    body.append(div('priority-criterion-display',span('muted','판단 기준'),el('strong',{},state.criterion)),
-    div('priority-status',rank+'순위 결정 · '+(mode==='selected'?'선택 '+round.ids.length+'개 · ':'전체 '+round.ids.length+'개 · ')+(finished?'최종 승자':('비교 '+round.next+' / '+(round.ids.length-1)))));
+    div('priority-status',rank+'순위 결정 · '+('선택 '+round.ids.length+'개 · ')+(finished?'최종 승자':('비교 '+round.next+' / '+(round.ids.length-1)))));
    if(finished){
     const task=taskInfo(round.winner);
     body.append(div('priority-winner',span('priority-rank-pill',rank+'순위 후보'),span('priority-card-cat',task.category),el('strong',{},task.title)),div('priority-actions',b(rank+'순위 확정',confirmWinner,'primary'),b('이전 선택',()=>{round=todayPriorityUndoChoice(round);draw()},'',{disabled:!round.history.length}),b('이번 순위 취소',()=>{round=null;draw()})))
