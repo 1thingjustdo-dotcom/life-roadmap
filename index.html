@@ -1220,7 +1220,8 @@ body.dark .cal-event.focus-calendar-event,body.dark .cal-month-event.focus-calen
 .race-dashboard [hidden],.dialog-foot [hidden]{display:none!important}
 .race-dashboard .race-inline-editor{min-height:32px}
 .race-compare-matrix{min-width:660px}
-.race-compare-matrix th:first-child,.race-compare-matrix td:first-child{width:19%}
+.race-compare-matrix thead tr:first-child th:first-child,.race-compare-matrix tbody tr>*:first-child{width:19%}
+.race-compare-matrix thead tr:nth-child(2) th{width:auto;text-align:center;padding-left:3px}
 .race-compare-matrix .race-side-me{background:color-mix(in srgb,#507e72 12%,var(--surface))}
 .race-compare-matrix .race-side-rival{background:color-mix(in srgb,#8291aa 16%,var(--surface))}
 .race-compare-matrix th.race-side-me,.race-compare-matrix th.race-side-rival{font-size:13px;padding:7px 3px;width:auto}
@@ -3070,7 +3071,7 @@ function legacyProducerDashboard(){
  div('producer-kpis',producerKpi('실제 원본 (전체)',producerNum(q.actual)+'개'),producerKpi('가상 목표 (4종)',producerNum(q.target)+'개'),producerKpi('비교 대상 차이',(diff>0?'+':'')+diff+'개'),producerKpi('플랫폼 배포',producerNum(q.distribution)+'회')),
  div('muted','오늘 공개한 원본 '+today.actual+'개 · 비교 대상은 숏폼·블로그·쓰레드·롱폼입니다. 기타 결과물은 별도 집계.'),
  table,producerChart(data),div('producer-section',el('strong',{},'실제 성과 · 시작일 이후 입력 합계'),div('producer-kpis',...['views','customers','revenue','profit'].map(k=>producerKpi({views:'조회수',customers:'고객 수',revenue:'매출',profit:'순소득'}[k],q.hasMetrics[k]?producerNum(q[k])+(['revenue','profit'].includes(k)?'원':''):'미기록'))),div('muted','중복 집계를 피하려면 동일 성과는 한 번만 입력하세요.')),
- div('producer-section',el('strong',{},'결과물 이력'),list)],[])
+ div('producer-section',el('strong',{},'결과물 이력'),list)],[],()=>producerDashboard())
 }
 
 /* Publishing race uses immutable platform IDs and dated upload/goal records. Legacy outputLog and rivalPlan are kept intact. */
@@ -3280,7 +3281,10 @@ function producerDashboard(startEditing=false){
   for(const {field,amount,pid,tid} of fields){field.hidden=!on;if(!on){amount.value='';values[pid][tid]=0}}
   for(const n of history.querySelectorAll('button'))n.disabled=on;
   if(legacy)legacy.disabled=on;refreshDeltas();
-  if(on)fields[0]?.amount.focus({preventScroll:true})
+  const modal=$('dialog'),closeButton=modal.querySelector('.dialog-foot button:first-child');
+  if(closeButton)closeButton.onclick=()=>{if(editing)setEditing(false);else modal.close()};
+  modal.oncancel=editing?e=>{e.preventDefault();setEditing(false)}:null;
+  if(on&&matchMedia('(pointer:fine)').matches)fields[0]?.amount.focus({preventScroll:true});
  }
  const dashboard=div('race-dashboard',raceTotals(q),div('muted',raceDayLabel(r,q)+(q.days?' · '+r.start+'부터 오늘까지 누적':' · 시작 전에는 경쟁 누적 0개')),div('extra-panel-actions',add,cancel,settings),editor,table,div('producer-section',el('strong',{},'날짜별 업로드 기록'),div('race-compact-note','숫자를 클릭하면 해당 기록을 수정하거나 삭제할 수 있습니다.'),history),legacy);
  dialog('평행세계의 나',[dashboard],[saveButton]);setEditing(startEditing===true)
