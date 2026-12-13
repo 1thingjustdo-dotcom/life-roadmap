@@ -1309,8 +1309,47 @@ body.dark .cal-event.focus-calendar-event,body.dark .cal-month-event.focus-calen
 #producer-panel .race-gap-equal{color:var(--muted)}
 body.dark #producer-panel .race-gap-ahead{color:#7bd7a5}
 body.dark #producer-panel .race-gap-behind{color:#ff939b}
+/* V2.49: same-height topic/format summary and separate trend dialog. */
+#producer-panel .race-summary-table thead th:first-child{padding:0 2px}
+#producer-panel .race-summary-tabs{display:flex;align-items:center;gap:2px;min-width:0}
+#producer-panel .race-summary-tabs button{flex:1 1 0;min-width:0;padding:1px 1px;font-size:10px;line-height:13px;border:1px solid transparent;background:transparent;color:var(--muted);white-space:nowrap;border-radius:2px}
+#producer-panel .race-summary-tabs button.active{background:var(--surface);border-color:var(--rule);color:var(--ink);font-weight:700}
+#producer-panel .race-summary-tabs button:hover{color:var(--select)}
+.dialog:has(.race-trend-dialog){box-sizing:border-box;width:min(790px,96vw);max-width:96vw;max-height:calc(100dvh - 20px);overflow-y:auto}
+.race-trend-dialog{min-width:0;--race-me:#287e58;--race-rival:#637fa7;--race-ahead:#20734e;--race-behind:#bd3944}
+body.dark .race-trend-dialog{--race-me:#7bd7a5;--race-rival:#a5bfe8;--race-ahead:#7bd7a5;--race-behind:#ff939b}
+.race-trend-controls{display:grid;gap:7px;margin:4px 0 10px}
+.race-trend-periods,.race-trend-nav,.race-trend-filters{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.race-trend-periods button{flex:1 1 65px}
+.race-trend-nav{justify-content:center}
+.race-trend-date-label{font-weight:600;text-align:center;flex:1 1 160px;min-width:0;font-variant-numeric:tabular-nums}
+.race-trend-nav input[type=date]{flex:1 1 112px;min-width:0;width:auto}
+.race-trend-filters label{display:flex;align-items:center;gap:4px;flex:1 1 205px;min-width:0;font-size:11px;color:var(--muted)}
+.race-trend-filters select{flex:1;min-width:0;font-size:12px}
+.race-trend-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.race-trend-kpis .producer-kpi{text-align:center;background:var(--cell-alt)}
+.race-trend-kpis .producer-kpi strong{font-size:18px;line-height:1.3;font-variant-numeric:tabular-nums}
+.race-trend-plot{padding:8px 0 3px}
+.race-trend-legend,.race-trend-details{display:flex;align-items:center;justify-content:center;gap:8px 15px;flex-wrap:wrap;font-size:12px}
+.race-trend-me-text{color:var(--race-me);font-weight:600}
+.race-trend-rival-text{color:var(--race-rival);font-weight:600}
+.race-trend-dialog .race-gap-ahead{color:var(--race-ahead)}
+.race-trend-dialog .race-gap-behind{color:var(--race-behind)}
+.race-trend-dialog .race-gap-equal{color:var(--muted)}
+.race-trend-svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.race-trend-grid{stroke:var(--rule);stroke-width:1}
+.race-trend-axis{fill:var(--muted);font-size:11px}
+.race-trend-me{stroke:var(--race-me)}
+.race-trend-rival{stroke:var(--race-rival);stroke-dasharray:6 4}
+.race-trend-marker{stroke:var(--muted);stroke-dasharray:3 3;opacity:.65}
+.race-trend-dot-me{fill:var(--race-me);stroke:var(--surface);stroke-width:1.4}
+.race-trend-dot-rival{fill:var(--race-rival);stroke:var(--surface);stroke-width:1.4}
+.race-trend-plot input[type=range]{width:100%;min-width:0;accent-color:var(--select);display:block;margin:0 0 7px;padding:0}
+.race-trend-details{border:1px solid var(--rule);border-radius:4px;padding:5px;font-variant-numeric:tabular-nums}
+.race-trend-increments,.race-trend-empty{text-align:center;padding:6px;color:var(--muted);font-size:12px}
+@media(max-width:480px),(pointer:coarse){.dialog:has(.race-trend-dialog){padding:12px 8px}.race-trend-kpis .producer-kpi strong{font-size:15px}.race-trend-details{gap:4px 8px;font-size:11px}.race-trend-filters label{flex-basis:140px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.48 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" title="생산 기록 · 평행세계의 나" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.49 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" title="생산 기록 · 평행세계의 나" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-bank" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span class="spacer"></span><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">접기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -3327,17 +3366,25 @@ function raceApplySettings(r,draft,today=M.today()){
 }
 function raceSave(next){data.uploadRace=next}
 function raceTotals(q){return div('producer-kpis race-counts',producerKpi('나',producerNum(q.actual)+'개'),producerKpi('경쟁자',producerNum(q.target)+'개'))}
-function raceSummaryRows(q){
+const RACE_SUMMARY_FORMATS=[['long','롱폼'],['short','숏폼'],['post','글·사진'],['other','기타']];
+function raceSummaryRows(q,mode='topic'){
  const rows=[{id:'total',label:'전체 누적',actual:q.actual,target:q.target}];
- for(const [id,label] of RACE_TOPICS){
+ if(mode==='format'){
+  for(const [id,label] of RACE_SUMMARY_FORMATS){
+   const platforms=q.rows.filter(p=>raceFormat(p.id)===id);
+   const actual=platforms.reduce((n,p)=>n+p.actual,0),target=platforms.reduce((n,p)=>n+p.target,0);
+   if(id==='other'&&!actual&&!target)continue;
+   rows.push({id,label,actual,target})
+  }
+ }else for(const [id,label] of RACE_TOPICS){
   const actual=q.topics[id]||0,target=q.targetTopics[id]||0;
   if(id==='unclassified'&&!actual&&!target)continue;
   rows.push({id,label,actual,target})
  }
  return rows.map(row=>({...row,gap:row.actual-row.target}))
 }
-function raceSummaryTable(q){
- const rows=raceSummaryRows(q);
+function raceSummaryTable(q,mode='topic',onSwitch=null){
+ const rows=raceSummaryRows(q,mode);
  const body=el('tbody',{},...rows.map(({id,label,actual,target,gap})=>{
   const total=id==='total',status=gap>0?'ahead':gap<0?'behind':'equal';
   return el('tr',{class:total?'race-summary-total':''},
@@ -3347,9 +3394,10 @@ function raceSummaryTable(q){
    el('td',{},span('race-summary-gap race-gap-'+status,(gap>0?'+':'')+producerNum(gap)))
   )
  }));
- return el('table',{class:'race-summary-table','aria-label':'주제별 누적 업로드 비교 (격차는 나 − 경쟁자, 단위 개)'},
+ const switcher=onSwitch?div('race-summary-tabs',...([['topic','주제별'],['format','형식별']].map(([id,label])=>b(label,()=>onSwitch(id),id===mode?'active':'',{'aria-pressed':String(id===mode)})))):'구분';
+ return el('table',{class:'race-summary-table','aria-label':(mode==='format'?'형식별':'주제별')+' 누적 업로드 비교 (격차는 나 − 경쟁자, 단위 개)'},
   el('colgroup',{},el('col',{style:{width:'34%'}}),el('col',{style:{width:'22%'}}),el('col',{style:{width:'22%'}}),el('col',{style:{width:'22%'}})),
-  raceTableHead(['구분','나','경쟁자','격차']),body)
+  el('thead',{},el('tr',{},el('th',{scope:'col'},switcher),...['나','경쟁자','격차'].map(label=>el('th',{scope:'col'},label)))),body)
 }
 function raceTableHead(labels){return el('thead',{},el('tr',{},...labels.map(label=>el('th',{scope:'col'},label))))}
 function raceTableWrap(table,extra=''){return div('race-matrix-scroll'+(extra?' '+extra:''),table)}
@@ -3464,12 +3512,12 @@ function producerDashboard(startEditing=false){
  function updateDateNote(){note.textContent=date<r.start?'시작일 전: 이력에만 기록':'숫자 클릭 또는 + 업로드 기록';note.title=note.textContent}
  updateDateNote();
  const dateInput=input(date,'',v=>{date=v;updateDateNote()},{type:'date',max:M.today(),'aria-label':'업로드 날짜'});
- const toggle=b('+ 업로드 기록',()=>setEditing(!editing),'primary race-edit-toggle',{'aria-pressed':'false'}),settings=b('설정',raceSettingsEditor);
- const toolbar=div('race-fixed-tools',toggle,settings,el('label',{},'업로드 날짜',dateInput),note);
+ const toggle=b('+ 업로드 기록',()=>setEditing(!editing),'primary race-edit-toggle',{'aria-pressed':'false'}),settings=b('설정',raceSettingsEditor),graph=b('그래프',()=>raceGraphDialog(producerDashboard));
+ const toolbar=div('race-fixed-tools',toggle,settings,graph,el('label',{},'업로드 날짜',dateInput),note);
  const saveButton=b('저장',()=>{try{const next=raceAddMatrix(raceConfig(data),date,values);run(()=>{raceSave(next)});if(data.uploadRace===next){producerDashboard();toast('업로드 기록을 저장했습니다.')}}catch(e){toast(e.message)}},'primary',{disabled:!fields.length});
  const oldRecords=outputRecords(data).length||data.rivalPlan,legacy=oldRecords?b('이전 결과물·성과 기록 보기',legacyProducerDashboard):null;
  function setEditing(on,focusFirst=true){
-  editing=on;toggle.textContent=on?'입력 취소':'+ 업로드 기록';toggle.classList.toggle('primary',!on);toggle.setAttribute('aria-pressed',String(on));saveButton.disabled=!on||!fields.length;settings.disabled=on;
+  editing=on;toggle.textContent=on?'입력 취소':'+ 업로드 기록';toggle.classList.toggle('primary',!on);toggle.setAttribute('aria-pressed',String(on));saveButton.disabled=!on||!fields.length;settings.disabled=on;graph.disabled=on;
   for(const {field,amount,count,staticCount,pid,tid} of fields){field.hidden=!on;count.hidden=on;staticCount.hidden=!on;if(!on){amount.value='';values[pid][tid]=0}}
   for(const n of history.querySelectorAll('button'))n.disabled=on;
   if(legacy)legacy.disabled=on;refreshDeltas();
@@ -3478,12 +3526,120 @@ function producerDashboard(startEditing=false){
  const dashboard=div('race-dashboard',raceTotals(q),div('muted',raceDayLabel(r,q)+(q.days?' · '+r.start+'부터 오늘까지 누적':' · 시작 전에는 경쟁 누적 0개')),toolbar,table,div('producer-section',el('strong',{},'날짜별 업로드 기록'),div('race-compact-note','숫자를 클릭하면 해당 기록을 수정하거나 삭제할 수 있습니다.'),history),legacy);
  dialog('평행세계의 나',[dashboard],[saveButton],()=>{if(editing)setEditing(false);else close()});setEditing(startEditing===true)
 }
+/* Race history: compute both curves from the current dated upload/goal model. */
+function raceGraphPeriod(period,anchor,today=M.today()){
+ let start,end;
+ if(period==='week'){
+  const weekday=new Date(anchor+'T12:00:00Z').getUTCDay();
+  start=M.shift(anchor,-((weekday+6)%7));end=M.shift(start,6)
+ }else if(period==='year'){
+  start=anchor.slice(0,4)+'-01-01';end=anchor.slice(0,4)+'-12-31'
+ }else{
+  start=anchor.slice(0,7)+'-01';end=M.shift(M.calMonthShift(start,1),-1)
+ }
+ return {start,end:end>today?today:end,calendarEnd:end}
+}
+function raceGraphSeries(r,start,end,filter='all',basis='lifetime'){
+ if(!M.calDateOK(start)||!M.calDateOK(end)||start>end)throw Error('조회 시작일과 종료일을 확인하세요.');
+ const [kind,id]=filter.split(':');
+ const platforms=r.platforms.filter(p=>kind!=='format'||raceFormat(p.id)===id),ids=new Set(platforms.map(p=>p.id));
+ const topics=kind==='topic'?RACE_TOPICS.filter(([key])=>key===id):RACE_TOPICS;
+ const topicIds=new Set(topics.map(([key])=>key));
+ const records=r.records.filter(v=>ids.has(v.platformId)&&topicIds.has(raceTopic(v.topicId))&&v.date>=r.start&&v.date<=end).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const plans=platforms.flatMap(p=>topics.map(([key])=>({plans:raceTopicPlans(p,key)})));
+ const targetAt=date=>plans.reduce((n,p)=>n+raceTarget(p,r.start,date),0);
+ const baseline=M.shift(start,-1),days=producerDayCount(start,end),step=Math.max(1,Math.ceil(days/366));
+ const dates=[baseline];for(let offset=0;offset<days;offset+=step)dates.push(M.shift(start,offset));if(dates[dates.length-1]!==end)dates.push(end);
+ let actual=0,cursor=0,baseActual=0,baseTarget=0;
+ const points=dates.map((date,index)=>{
+  while(cursor<records.length&&records[cursor].date<=date)actual+=records[cursor++].count;
+  const target=targetAt(date);if(index===0){baseActual=actual;baseTarget=target}
+  return {date,actual:actual-(basis==='period'?baseActual:0),target:target-(basis==='period'?baseTarget:0),baseline:index===0}
+ });
+ return {points,step,baseActual,baseTarget,days}
+}
+function raceGraphGap(n){return (n>0?'+':'')+producerNum(n)}
+function raceGraphPlot(series,range){
+ const points=series.points,last=points[points.length-1],first=points[0],W=720,H=280,left=57,right=18,top=18,bottom=40;
+ const max=Math.max(1,...points.map(p=>Math.max(p.actual,p.target))),rough=max/4,power=10**Math.floor(Math.log10(Math.max(1,rough))),unit=Math.max(1,([1,2,5,10].find(v=>v*power>=rough)||10)*power),ceiling=Math.ceil(max/unit)*unit;
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','race-trend-svg');svg.setAttribute('role','img');svg.setAttribute('aria-label','나와 가상 경쟁자의 누적 업로드 수 비교');
+ function node(tag,attrs,text){const n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text!=null)n.textContent=text;svg.append(n);return n}
+ const X=i=>left+(producerDayCount(first.date,points[i].date)-1)/Math.max(1,series.days)*(W-left-right),Y=n=>H-bottom-n/ceiling*(H-bottom-top);
+ for(let v=0;v<=ceiling;v+=unit){
+  node('line',{x1:left,y1:Y(v),x2:W-right,y2:Y(v),class:'race-trend-grid'});
+  node('text',{x:left-7,y:Y(v)+4,'text-anchor':'end',class:'race-trend-axis'},producerNum(v))
+ }
+ const tickIndices=[...new Set([1,Math.round((points.length-1)/2),points.length-1])].filter(i=>i>0&&i<points.length);
+ for(const i of tickIndices){
+  if(i!==1&&i!==points.length-1&&points.length<5)continue;
+  const x=X(i),label=series.days>366?points[i].date.slice(0,7):points[i].date.slice(5);
+  node('text',{x,y:H-16,'text-anchor':i===1&&i!==points.length-1?'start':i===points.length-1?'end':'middle',class:'race-trend-axis'},label)
+ }
+ for(const [key,cls] of [['target','race-trend-rival'],['actual','race-trend-me']]){
+  node('polyline',{points:points.map((p,i)=>X(i)+','+Y(p[key])).join(' '),class:cls,fill:'none','stroke-width':2.8,'stroke-linejoin':'round','stroke-linecap':'round'})
+ }
+ const line=node('line',{class:'race-trend-marker',y1:top,y2:H-bottom}),a=node('circle',{r:4,class:'race-trend-dot-me'}),t=node('circle',{r:4,class:'race-trend-dot-rival'});
+ const details=div('race-trend-details'),slider=input(String(points.length-1),'',v=>choose(Number(v)),{type:'range',min:0,max:points.length-1,step:1,'aria-label':'그래프 날짜 선택'});
+ function choose(raw){
+  const i=Math.max(0,Math.min(points.length-1,Math.round(raw)||0)),p=points[i],x=X(i),gap=p.actual-p.target;
+  slider.value=String(i);slider.setAttribute('aria-valuetext',p.date+' 나 '+p.actual+'개 경쟁자 '+p.target+'개');
+  line.setAttribute('x1',x);line.setAttribute('x2',x);a.setAttribute('cx',x);a.setAttribute('cy',Y(p.actual));t.setAttribute('cx',x);t.setAttribute('cy',Y(p.target));
+  details.replaceChildren(el('strong',{},p.date+(p.baseline?' (기간 직전)':'')),span('race-trend-me-text','나 '+producerNum(p.actual)+'개'),span('race-trend-rival-text','경쟁자 '+producerNum(p.target)+'개'),span('race-trend-gap '+(gap>0?'race-gap-ahead':gap<0?'race-gap-behind':'race-gap-equal'),'격차 '+raceGraphGap(gap)))
+ }
+ function pick(e){
+  const rect=svg.getBoundingClientRect();if(!rect.width)return;
+  const x=(e.clientX-rect.left)/rect.width*W;let best=0;
+  for(let i=1;i<points.length;i++)if(Math.abs(X(i)-x)<Math.abs(X(best)-x))best=i;
+  choose(best)
+ }
+ svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pick(e)});svg.addEventListener('click',pick);
+ choose(points.length-1);
+ return div('race-trend-plot',div('race-trend-legend',span('race-trend-me-text','━━ 나 · 실제 업로드'),span('race-trend-rival-text','┄┄ 경쟁자 · 설정 목표')),svg,slider,details)
+}
+function raceGraphDialog(back=close){
+ const st=extraState('producer-panel'),today=M.today();
+ let period=['week','month','year','custom'].includes(st.graphPeriod)?st.graphPeriod:'month',anchor=M.calDateOK(st.graphAnchor)&&st.graphAnchor<=today?st.graphAnchor:today;
+ let basis=st.graphBasis==='period'?'period':'lifetime';
+ const filterOptions=[['all','전체 콘텐츠'],...RACE_TOPICS.map(([id,label])=>['topic:'+id,'주제 · '+label]),...RACE_SUMMARY_FORMATS.map(([id,label])=>['format:'+id,'형식 · '+label])];
+ let filter=filterOptions.some(([id])=>id===st.graphFilter)?st.graphFilter:'all';
+ let customStart=M.calDateOK(st.graphStart)?st.graphStart:raceGraphPeriod('month',today,today).start,customEnd=M.calDateOK(st.graphEnd)?st.graphEnd:today;
+ const root=div('race-trend-dialog'),controls=div('race-trend-controls'),plot=div('race-trend-content');
+ function remember(){Object.assign(st,{graphPeriod:period,graphAnchor:anchor,graphBasis:basis,graphFilter:filter,graphStart:customStart,graphEnd:customEnd});extraSaveView()}
+ function draw(){
+  const r=raceConfig(data),now=M.today(),range=period==='custom'?{start:customStart,end:customEnd}:raceGraphPeriod(period,anchor,now);
+  controls.replaceChildren();
+  const periods=div('race-trend-periods',...([['week','주간'],['month','월간'],['year','연간'],['custom','직접 설정']].map(([id,label])=>b(label,()=>{period=id;draw()},id===period?'primary':'',{'aria-pressed':String(id===period)}))));
+  controls.append(periods);
+  if(period==='custom'){
+   const from=input(customStart,'',v=>customStart=v,{type:'date',max:now,'aria-label':'조회 시작일'}),to=input(customEnd,'',v=>customEnd=v,{type:'date',max:now,'aria-label':'조회 종료일'});
+   controls.append(div('race-trend-nav',from,span('','~'),to,b('조회',()=>{draw()},'primary')))
+  }else{
+   const previous=()=>{anchor=M.shift(range.start,-1);draw()},next=()=>{anchor=M.shift(range.calendarEnd,1);if(anchor>now)anchor=now;draw()};
+   controls.append(div('race-trend-nav',b('‹',previous,'',{'aria-label':'이전 기간'}),span('race-trend-date-label',range.start+' ~ '+range.end),b('›',next,'',{disabled:range.calendarEnd>=now,'aria-label':'다음 기간'}),b('오늘',()=>{anchor=now;draw()})))
+  }
+  controls.append(div('race-trend-filters',el('label',{},'비교 대상 ',select(filterOptions,filter,v=>{filter=v;draw()})),el('label',{},'누적 기준 ',select([['lifetime','경쟁 시작일부터'],['period','선택 기간만 (0부터)']],basis,v=>{basis=v;draw()}))));
+  plot.replaceChildren();
+  if(!M.calDateOK(range.start)||!M.calDateOK(range.end)||range.start>range.end||range.end>now){plot.append(div('race-trend-empty','오늘 이전의 유효한 시작일·종료일을 선택하세요.'));return}
+  remember();
+  const series=raceGraphSeries(r,range.start,range.end,filter,basis),last=series.points[series.points.length-1],first=series.points[0],gap=last.actual-last.target;
+  plot.append(div('race-trend-kpis',producerKpi('나 · 누적',producerNum(last.actual)+'개'),producerKpi('경쟁자 · 누적',producerNum(last.target)+'개'),div('producer-kpi',el('small',{},'격차'),el('strong',{class:gap>0?'race-gap-ahead':gap<0?'race-gap-behind':'race-gap-equal'},raceGraphGap(gap)))));
+  plot.append(raceGraphPlot(series,range),div('race-trend-increments','선택 기간 증가량 · 나 '+raceGraphGap(last.actual-first.actual)+'개 / 경쟁자 '+raceGraphGap(last.target-first.target)+'개'));
+  if(range.end<r.start)plot.append(div('race-trend-empty','경쟁 시작일 '+r.start+' 이전입니다. 누적 집계는 시작일부터 반영됩니다.'));
+  else if(!r.configured)plot.append(div('race-trend-empty','경쟁자 목표가 아직 설정되지 않았습니다.'));
+  plot.append(div('race-compact-note','경쟁자는 실제 사람이 아닌 설정된 목표입니다. 첫 점은 조회 시작일 직전 누적값이며, 업로드가 없는 날은 수평으로 유지됩니다.'+(series.step>1?' 장기 구간은 '+series.step+'일 간격으로 표시합니다.':'')+' 미래 날짜는 제외합니다.'))
+ }
+ root.append(controls,plot);draw();
+ dialog('평행세계의 나 · 누적 그래프',[root],[],back)
+}
 let raceRenderedDay='';
 function renderProducerPanel(){
- const r=raceConfig(data),q=raceStats(r),open=!!extraState('producer-panel').open;raceRenderedDay=M.today();
+ const r=raceConfig(data),q=raceStats(r),st=extraState('producer-panel'),open=!!st.open;raceRenderedDay=M.today();
+ const mode=st.summaryMode==='format'?'format':'topic';
+ function switchMode(id){if(id===mode)return;st.summaryMode=id;extraSaveView();renderProducerPanel();fitRoad()}
  extraPanel('producer-panel','평행세계의 나',open?'':'나 '+producerNum(q.actual)+'개 / 경쟁자 '+producerNum(q.target)+'개 · '+raceDayLabel(r,q),()=>[
- raceSummaryTable(q),div('muted race-day',raceDayLabel(r,q)+(r.configured?'':' · 목표 미설정'))
- ],[b('+',raceUploadEditor,'',{'aria-label':'업로드 기록',title:'업로드 기록'}),b('기록',producerDashboard),b('설정',raceSettingsEditor)])
+ raceSummaryTable(q,mode,switchMode),div('muted race-day',raceDayLabel(r,q)+(r.configured?'':' · 목표 미설정'))
+ ],[b('그래프',()=>raceGraphDialog()),b('+',raceUploadEditor,'',{'aria-label':'업로드 기록',title:'업로드 기록'}),b('기록',producerDashboard),b('설정',raceSettingsEditor)])
 }
 let extraFitFrame=0;
 function fitTextToContent(ta){
