@@ -1726,8 +1726,79 @@ body.dark .production-message{border-color:#796b45;background:#39372e}
 .production-history-row{display:grid;grid-template-columns:1.2fr 1fr .8fr 1fr;gap:6px;align-items:center;font-variant-numeric:tabular-nums;padding:6px 4px;border-bottom:1px solid var(--rule);font-size:11px;text-align:center}
 .production-history-head{font-weight:700;background:var(--cell-alt)}
 @media(max-width:480px){.production-goals{grid-template-columns:1fr 1fr}.production-meter{padding:6px}.production-stopwatch{gap:3px}.production-start{padding:8px;font-size:11px}.pomo-ring{width:min(190px,100%)}.pomo-time{font-size:46px}.production-heading strong{min-width:0}.production-meter strong{font-size:12px}}
+/* V2.77: distinct green production card and warm Pomodoro card, with direct edits. */
+.pomo-board{gap:15px}
+.production-panel{border-width:2px;border-color:#86b8aa;box-shadow:0 1px 3px var(--shadow)}
+body.dark .production-panel{border-color:#548c7d}
+.production-panel>.production-heading{padding-bottom:6px;border-bottom:1px solid var(--prod-edge)}
+.production-panel>.production-heading>strong{color:var(--prod-accent);font-size:14px}
+.pomo-session-body{--pomo-card-bg:#fbf1ed;--pomo-card-edge:#d3a99b;--pomo-card-ink:#8b5144;border:2px solid var(--pomo-card-edge);border-radius:8px;background:var(--pomo-card-bg);padding:11px;box-shadow:0 1px 3px var(--shadow)}
+body.dark .pomo-session-body{--pomo-card-bg:#392e2b;--pomo-card-edge:#956c60;--pomo-card-ink:#f0b4a3}
+.pomo-section-heading{display:flex;align-items:center;gap:8px;justify-content:space-between;padding-bottom:6px;border-bottom:1px solid var(--pomo-card-edge);color:var(--pomo-card-ink)}
+.pomo-section-heading strong{font-size:14px;font-weight:750}
+.pomo-section-heading button{font-size:11px;padding:3px 7px;background:var(--surface);color:var(--ink)}
+.pomo-session-body .pomo-task{background:var(--surface);border-color:var(--pomo-card-edge)}
+.pomo-session-body .pomo-memo{background:var(--surface);border-color:var(--pomo-card-edge)}
+.pomo-task-title-row{display:flex;align-items:flex-start;gap:5px}
+.pomo-title-display{flex:1;min-width:0;border:0;background:transparent;font-size:14px;font-weight:750;line-height:1.5;text-align:left;padding:3px 2px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.pomo-title-display:hover,.pomo-memo-editable:hover{background:var(--hover);border-radius:4px}
+.pomo-inline-trigger{font-size:10px;flex:none;padding:3px 6px;color:var(--select);border-color:var(--rule);background:var(--surface)}
+.pomo-memo-editable{cursor:text;padding:3px}
+.pomo-inline-editor{display:grid;gap:6px;min-width:0}
+.pomo-title-editor,.pomo-memo-inline textarea{width:100%;min-width:0;max-width:100%;resize:vertical;background:var(--surface);color:var(--ink);border:1px solid var(--select);border-radius:4px;padding:7px;line-height:1.5}
+.pomo-title-editor{font-weight:700}
+.pomo-edit-actions{display:flex;justify-content:flex-end;gap:5px}
+.pomo-edit-actions button{padding:4px 9px;font-size:11px}
+.pomo-memo-inline .cal-memo-header,.pomo-memo-inline .cal-memo-info{display:none}
+.pomo-memo-inline .cal-memo-editor{gap:5px;min-width:0}
+.pomo-memo-inline .cal-memo-body{min-height:72px;max-height:220px}
+.pomo-memo-inline .cal-memo-row,.pomo-memo-inline .cal-memo-link-entry{min-width:0}
+.pomo-memo-inline .cal-memo-link-entry input{min-width:0}
+.pomo-memo-inline .cal-memo-check{flex:none;width:15px;height:15px}
+@media(max-width:480px){.pomo-session-body{padding:8px}.pomo-board{gap:11px}.pomo-title-display{font-size:13px}}
+/* Shared timer workspace: countdown on the left, cumulative 60-minute laps on the right. */
+.pomo-board{max-width:620px;gap:11px}
+.pomo-session-body.pomo-combined{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:11px;gap:11px;box-shadow:0 1px 3px var(--shadow)}
+.pomo-combined .production-goals-inline{border:0;background:transparent;box-shadow:none;border-radius:0;padding:0 0 9px;border-bottom:1px solid var(--rule);display:grid;gap:6px;--prod-accent:#397d72;--prod-edge:#bdd6cf}
+body.dark .pomo-combined .production-goals-inline{--prod-accent:#93d4bf;--prod-edge:#4c7469}
+.pomo-combined .production-goals-inline>.production-heading{border:0;padding-bottom:0}
+.pomo-combined .production-meter{background:var(--cell-alt)}
+.pomo-combined .pomo-task,.pomo-combined .pomo-memo{border:1px solid var(--rule);background:var(--cell-alt)}
+.pomo-combined .pomo-memo-inline{background:var(--surface)}
+.pomo-dual-clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px;min-width:0;container-type:inline-size}
+.pomo-countdown-column,.production-clock-column{display:flex;flex-direction:column;gap:7px;padding:8px;min-width:0;border-radius:7px}
+.pomo-countdown-column{background:#fbf1ed;border:1px solid #d3a99b}
+body.dark .pomo-countdown-column{background:#392e2b;border-color:#956c60}
+.pomo-board.is-break .pomo-countdown-column{--pomo-accent:#587da3;--pomo-soft:#e7eef6;--pomo-edge:#b0c3d7;background:#f0f5f9;border-color:#9eb9d2}
+body.dark .pomo-board.is-break .pomo-countdown-column{--pomo-accent:#9ac3ed;--pomo-soft:#263f55;--pomo-edge:#587d9e;background:#253747;border-color:#587d9e}
+.production-clock-column{--prod-accent:#397d72;--prod-edge:#8cbaae;--prod-soft:#edf7f3;background:var(--prod-soft);border:1px solid var(--prod-edge)}
+body.dark .production-clock-column{--prod-accent:#93d4bf;--prod-edge:#548c7d;--prod-soft:#263f38}
+.dual-clock-heading{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;min-height:23px}
+.dual-clock-heading strong{font-size:13px;color:var(--pomo-accent)}
+.production-clock-column .dual-clock-heading strong{color:var(--prod-accent)}
+.dual-clock-heading button{font-size:10px;padding:2px 5px;white-space:nowrap}
+.pomo-dual-clock .pomo-clock-area{flex:1 1 auto;gap:6px;min-width:0;padding:2px 0}
+.pomo-dual-clock .pomo-ring,.production-ring{width:min(196px,100%);aspect-ratio:1;max-width:100%;border-radius:50%;padding:7px;display:grid;place-items:center}
+.production-ring{background:conic-gradient(var(--prod-accent) var(--production-progress,0%),var(--cell) 0)}
+.production-ring-inner{display:grid;align-content:center;justify-items:center;gap:2px;width:100%;height:100%;min-width:0;border-radius:50%;background:var(--surface)}
+.pomo-dual-clock .pomo-time{font-size:clamp(22px,8cqw,42px);letter-spacing:-.045em}
+.production-ring-time{font-size:clamp(15px,6cqw,31px);font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:-.045em;white-space:nowrap}
+.production-laps,.production-session-label{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.production-phase{font-size:12px;font-weight:700;color:var(--prod-accent);background:var(--surface);border:1px solid var(--prod-edge);border-radius:999px;padding:3px 9px}
+.pomo-dual-clock .pomo-phase{font-size:12px;padding:3px 9px}
+.pomo-dual-clock .pomo-status,.pomo-dual-clock .pomo-count{font-size:10px}
+.pomo-dual-clock .pomo-actions{gap:4px}
+.pomo-dual-clock .pomo-actions button{font-size:10px;padding:5px 3px;min-height:28px;white-space:normal}
+.pomo-dual-clock .pomo-actions .pomo-primary{font-size:12px;min-height:33px}
+.pomo-dual-clock .pomo-foot{font-size:10px;gap:3px;padding-top:5px;flex-wrap:wrap}
+.pomo-dual-clock .pomo-foot button{padding:2px 5px;font-size:10px}
+.production-clock-actions{display:grid;gap:5px;margin-top:auto;text-align:center}
+.production-clock-actions .production-start{grid-column:auto;grid-row:auto;width:100%;min-height:33px;padding:5px;font-size:12px;white-space:normal}
+.production-clock-actions .production-start.is-running{color:var(--prod-accent);border-color:var(--prod-accent);background:var(--surface)}
+.production-lap-guide{font-size:10px}
+@media(max-width:480px){.pomo-session-body.pomo-combined{padding:7px}.pomo-dual-clock{gap:4px}.pomo-countdown-column,.production-clock-column{padding:5px}.dual-clock-heading strong{font-size:11px}.pomo-dual-clock .pomo-ring,.production-ring{padding:5px}.pomo-dual-clock .pomo-time{font-size:clamp(20px,8cqw,35px)}.production-ring-time{font-size:clamp(14px,6cqw,25px)}.production-clock-actions .production-start{font-size:11px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.76 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.77 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-bank" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">제작 타이머 · POMODORO</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -3834,7 +3905,7 @@ function pomodoroTransition(s,prefs,action,now){
 }
 function pomodoroFormat(ms){const seconds=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
 const POMO_PREF_KEY='life-roadmap:pomodoro-settings:local',POMO_SESSION_KEY='life-roadmap:pomodoro-session:tab',POMO_DESK_KEY='life-roadmap:production-desk:tab';
-let pomoConfig=pomodoroPrefs(null),pomoSession=null,pomoAudio=null,pomoSignature='',pomoDeskOpen=false;
+let pomoConfig=pomodoroPrefs(null),pomoSession=null,pomoAudio=null,pomoSignature='',pomoDeskOpen=false,pomoInlineEdit=null;
 try{pomoConfig=pomodoroPrefs(JSON.parse(localStorage.getItem(POMO_PREF_KEY)||'null'))}catch{}
 try{const raw=JSON.parse(sessionStorage.getItem(POMO_SESSION_KEY)||'null');pomoSession=pomodoroRestore(raw);if(raw?.phase==='long'&&pomoSession?.status==='ready')pomoSession=pomodoroTransition(pomoSession,pomoConfig,'reset',Date.now());pomoDeskOpen=sessionStorage.getItem(POMO_DESK_KEY)==='1'||!!pomoSession?.visible}catch{}
 function pomoSave(){try{if(pomoSession)sessionStorage.setItem(POMO_SESSION_KEY,JSON.stringify(pomoSession));else sessionStorage.removeItem(POMO_SESSION_KEY);sessionStorage.setItem(POMO_DESK_KEY,pomoDeskOpen?'1':'0')}catch{}}
@@ -3860,7 +3931,7 @@ function pomoOpenEvent(eventId){
  if(document.body.classList.contains('mobile-screen-locked')||!M.workspaceLayout(data.settings).focus)return;
  const event=data.calendarEvents.find(v=>v.id===eventId);if(!event)return;
  if(pomoExpireNow())pomoRenderView();
- if(pomoSession&&pomoSession.eventId!==eventId&&!confirm('다른 일정의 포모도로를 종료하고 이 일정으로 전환할까요?'))return;
+ if(pomoSession&&pomoSession.eventId!==eventId){if(!confirm('다른 일정의 포모도로를 종료하고 이 일정으로 전환할까요?'+(pomoEditChanged()?' 저장하지 않은 편집은 취소됩니다.':'')))return;pomoInlineEdit=null}
  if(!pomoSession||pomoSession.eventId!==eventId)pomoSession=pomodoroNew({...event,title:calTitle(event)},pomoConfig);
  else pomoSession={...pomoSession,visible:true};
  pomoSave();pomoShowView()
@@ -3874,8 +3945,8 @@ function pomoShowView(){
 function pomoMinimize(){pomoDeskOpen=false;if(pomoSession)pomoSession={...pomoSession,visible:false};pomoSave();pomoRenderView();scheduleExtraFit()}
 function pomoEnd(){
  if(!pomoSession)return;
- if(pomoSession.status==='running'&&!confirm('진행 중인 포모도로를 종료할까요? 할 일과 캘린더 일정은 유지됩니다.'))return;
- pomoSession=null;pomoSave();pomoRenderView();pomoCalendarButtons();scheduleExtraFit();toast('포모도로를 종료했습니다.')
+ if((pomoSession.status==='running'||pomoEditChanged())&&!confirm('포모도로를 종료할까요? 할 일과 캘린더 일정은 유지됩니다.'+(pomoEditChanged()?' 저장하지 않은 편집은 취소됩니다.':'')))return;
+ pomoInlineEdit=null;pomoSession=null;pomoSave();pomoRenderView();pomoCalendarButtons();scheduleExtraFit();toast('포모도로를 종료했습니다.')
 }
 function pomoControl(action){
  if(!pomoSession)return;
@@ -3988,47 +4059,120 @@ function productionHistoryDialog(){
 function productionMeter(name,cls,detail,percent){
  return div('production-meter',div('production-meter-heading',span('production-meter-name',name),span(cls+'-pct',percent==null?'목표 미설정':percent+'%')),el('strong',{class:cls+'-value'},detail),el('div',{class:'production-meter-track',role:'progressbar','aria-label':name,'aria-valuemin':'0','aria-valuemax':'100','aria-valuenow':String(Math.min(100,percent??0))},el('i',{class:cls+'-bar',style:{width:Math.max(0,Math.min(100,percent??0))+'%'}})))
 }
-function productionPanel(){
+function productionLap(ms){
+ const total=Math.max(0,ms),laps=Math.floor(total/3600000),remainder=total%3600000;
+ return {laps,percent:total>0&&remainder===0?100:remainder/3600000*100}
+}
+function productionGoalsPanel(){
  const date=M.today(),goal=productionGoal(data,date),ms=productionTotal(data,date,productionActive),qty=productionOutput(data,date),pct=productionPercent(ms,goal.minutes*60000),qPct=productionPercent(qty,goal.quantity);
- const running=!!productionActive, pending=running&&productionActive.end!=null;
- const buttonText=pending?'저장 재시도':running?'■ 제작 종료 · 누적 기록':'▶ 제작 시작';
- const sessionMs=running?Math.max(0,(productionActive.end??Date.now())-productionActive.start):0;
- return div('production-panel',
-  div('production-heading',el('strong',{},'순 콘텐츠 제작'),span('muted production-date',date),b('목표 설정',productionGoalsDialog),b('기록',productionHistoryDialog)),
+ return div('production-panel production-goals-inline',
+  div('production-heading',el('strong',{},'오늘 제작 목표'),span('muted production-date',date),b('목표 설정',productionGoalsDialog),b('기록',productionHistoryDialog)),
   div('production-goals',productionMeter('누적 제작 시간','production-time',productionFormat(ms)+(goal.minutes?' / '+productionFormat(goal.minutes*60000).slice(0,-3):''),pct),productionMeter('결과물','production-output',qty+'개'+(goal.quantity?' / '+goal.quantity+'개':''),qPct)),
-  div('production-output-actions',span('muted','완성한 결과물'),b('−',()=>productionAdjustOutput(-1),'',{disabled:qty===0,'aria-label':'결과물 1개 감소'}),b('+1개',()=>productionAdjustOutput(1),'',{'aria-label':'결과물 1개 기록'})),
-  div('production-stopwatch',el('div',{class:'production-elapsed',role:'timer','aria-live':'off'},productionFormat(sessionMs)),span('muted production-session-label',pending?'저장 대기 중':running?'현재 제작 중':'현재 작업 구간'),b(buttonText,productionToggle,'production-start'+(running?' is-running':'')))
+  div('production-output-actions',span('muted','완성한 결과물'),b('−',()=>productionAdjustOutput(-1),'',{disabled:qty===0,'aria-label':'결과물 1개 감소'}),b('+1개',()=>productionAdjustOutput(1),'',{'aria-label':'결과물 1개 기록'}))
+ )
+}
+function productionClockPanel(){
+ const now=Date.now(),ms=productionTotal(data,M.today(),productionActive,now),lap=productionLap(ms),running=!!productionActive,pending=running&&productionActive.end!=null;
+ const sessionMs=running?Math.max(0,(productionActive.end??now)-productionActive.start):0;
+ return div('production-clock-column',
+  div('dual-clock-heading',el('strong',{},'순 콘텐츠 제작')),
+  div('pomo-clock-area',span('production-phase',pending?'저장 대기':running?'제작 중':'제작 대기'),
+   el('div',{class:'production-ring',style:{'--production-progress':lap.percent+'%'}},div('production-ring-inner',el('div',{class:'production-ring-time',role:'timer','aria-live':'off'},productionFormat(ms)),span('production-laps',lap.laps+'바퀴 완료'))),
+   span('production-session-label','현재 구간 '+productionFormat(sessionMs))),
+  div('production-clock-actions',b(pending?'저장 재시도':running?'■ 제작 종료':'▶ 제작 시작',productionToggle,'production-start'+(running?' is-running':'')),span('muted production-lap-guide','60분 = 1바퀴'))
  )
 }
 function productionUpdateClock(){
  const root=$('pomodoro');if(root.hidden)return;
  const date=M.today(),dateNode=root.querySelector('.production-date');
  if(dateNode&&dateNode.textContent!==date){pomoSignature='';pomoRenderView();return}
- const elapsed=root.querySelector('.production-elapsed'),value=root.querySelector('.production-time-value'),pct=root.querySelector('.production-time-pct'),bar=root.querySelector('.production-time-bar');
- if(!elapsed||!value||!pct||!bar)return;
- const now=Date.now(),ms=productionTotal(data,date,productionActive,now),goal=productionGoal(data,date),p=productionPercent(ms,goal.minutes*60000),sessionMs=productionActive?Math.max(0,(productionActive.end??now)-productionActive.start):0;
+ const elapsed=root.querySelector('.production-session-label'),value=root.querySelector('.production-time-value'),pct=root.querySelector('.production-time-pct'),bar=root.querySelector('.production-time-bar'),ring=root.querySelector('.production-ring'),clock=root.querySelector('.production-ring-time'),laps=root.querySelector('.production-laps');
+ if(!elapsed||!value||!pct||!bar||!ring||!clock||!laps)return;
+ const now=Date.now(),ms=productionTotal(data,date,productionActive,now),goal=productionGoal(data,date),p=productionPercent(ms,goal.minutes*60000),sessionMs=productionActive?Math.max(0,(productionActive.end??now)-productionActive.start):0,lap=productionLap(ms);
  const update=(node,text)=>{if(node.textContent!==text)node.textContent=text};
- update(elapsed,productionFormat(sessionMs));update(value,productionFormat(ms)+(goal.minutes?' / '+productionFormat(goal.minutes*60000).slice(0,-3):''));update(pct,p==null?'목표 미설정':p+'%');
+ update(elapsed,'현재 구간 '+productionFormat(sessionMs));update(value,productionFormat(ms)+(goal.minutes?' / '+productionFormat(goal.minutes*60000).slice(0,-3):''));update(pct,p==null?'목표 미설정':p+'%');
+ update(clock,productionFormat(ms));update(laps,lap.laps+'바퀴 완료');ring.style.setProperty('--production-progress',lap.percent+'%');
  const percent=Math.min(100,p??0);bar.style.width=percent+'%';bar.parentElement?.setAttribute('aria-valuenow',String(percent))
 }
 function productionMessagePanel(){
  const message=productionData(data).message;
  return div('production-message',div('production-heading',el('strong',{},'나에게 하는 문장'),b(message?'수정':'작성',productionMessageDialog)),message?el('div',{class:'production-message-text'},message):span('muted','나에게 하고 싶은 문장을 적어 보세요.'))
 }
-function pomoMemoDialog(v){
- if(!v)return;const id=v.id,key=M.calendarNoteKey(data,v),initial=JSON.stringify(M.noteBlocks(data,key)),memo=calendarMemoEditor();memo.switchTo(key);
- dialog('일정 상세 메모',[memo.root],[b('저장',()=>{let ok=false;run(()=>{const latest=data.calendarEvents.find(x=>x.id===id);if(!latest||M.calendarNoteKey(data,latest)!==key)throw Error('일정 연결이 변경되었습니다.');if(JSON.stringify(M.noteBlocks(data,key))!==initial)throw Error('다른 화면에서 메모가 변경되었습니다. 다시 열어 주세요.');memo.commit(latest,key);ok=true});if(ok)close()},'primary')])
+// Inline editors retain their DOM/draft while a running timer changes phase or the dashboard refreshes.
+function pomoEventTitle(d,v){if(v.focusId)return focusCalendarTitle(d,v);const e=v.execId&&d.executions.find(x=>x.id===v.execId);return e?M.task(d,e.taskId)?.title||'할 일':v.title}
+function pomoRenameEvent(d,id,initial,name,key){
+ const v=d.calendarEvents.find(x=>x.id===id),text=String(name??'').trim();
+ if(!text)throw Error('항목 내용을 입력하세요.');
+ if(!v||M.calendarNoteKey(d,v)!==key||pomoEventTitle(d,v)!==initial)throw Error('다른 화면에서 항목이 변경되었습니다. 편집을 취소한 후 다시 열어 주세요.');
+ if(initial===text)return false;
+ if(v.focusId){const f=focusRecords(d).find(x=>x.id===v.focusId);if(!f)throw Error('연결된 병목을 찾을 수 없습니다.');f.title=text;for(const e of d.calendarEvents)if(e.focusId===f.id)e.title=text}
+ else if(v.execId)M.editExecution(d,v.execId,text);
+ else v.title=text;
+ return true
+}
+function pomoEditChanged(){
+ const edit=pomoInlineEdit;return !!edit&&(edit.kind==='title'?edit.field.value!==edit.initial:edit.memo.changed())
+}
+function pomoCancelEdit(ask=true){
+ if(!pomoInlineEdit)return true;
+ if(ask&&pomoEditChanged()&&!confirm('저장하지 않은 편집 내용을 취소할까요?'))return false;
+ pomoInlineEdit=null;pomoSignature='';return true
+}
+function pomoBeginEdit(v,kind){
+ if(!v||document.body.classList.contains('mobile-screen-locked'))return;
+ if(pomoInlineEdit?.eventId===v.id&&pomoInlineEdit.kind===kind){pomoInlineEdit.root.querySelector('textarea')?.focus();return}
+ if(!pomoCancelEdit())return;
+ const latest=data.calendarEvents.find(x=>x.id===v.id);if(!latest){toast('일정을 찾을 수 없습니다.');return}
+ const key=M.calendarNoteKey(data,latest),edit={eventId:v.id,kind,key,initial:kind==='title'?pomoEventTitle(data,latest):JSON.stringify(M.noteBlocks(data,key))};
+ const action=()=>{
+  if(pomoInlineEdit!==edit)return;
+  let ok=false;
+  run(()=>{
+   const current=data.calendarEvents.find(x=>x.id===edit.eventId);
+   if(!current||M.calendarNoteKey(data,current)!==edit.key)throw Error('일정 연결이 변경되었습니다. 편집을 취소한 후 다시 열어 주세요.');
+   if(kind==='title'){
+    pomoRenameEvent(data,edit.eventId,edit.initial,edit.field.value,edit.key);
+    if(pomoSession?.eventId===edit.eventId){pomoSession={...pomoSession,title:pomoEventTitle(data,current)};pomoSave()}
+   }else{
+    if(JSON.stringify(M.noteBlocks(data,edit.key))!==edit.initial)throw Error('다른 화면에서 메모가 변경되었습니다. 편집을 취소한 후 다시 열어 주세요.');
+    edit.memo.commit(current,edit.key)
+   }
+   pomoInlineEdit=null;pomoSignature='';ok=true
+  });
+  if(ok){pomoRenderView();toast(kind==='title'?'항목을 수정했습니다.':'메모를 저장했습니다.')}
+ };
+ const cancel=()=>{if(pomoCancelEdit())pomoRenderView()};
+ let content;
+ if(kind==='title'){
+  const field=el('textarea',{class:'pomo-title-editor',rows:Math.max(2,Math.min(6,edit.initial.split('\n').length+1)),value:edit.initial,'aria-label':'포모도로 항목 수정'});
+  edit.field=field;content=field;
+ }else{
+  edit.memo=calendarMemoEditor();edit.memo.switchTo(key);content=edit.memo.root;
+ }
+ edit.root=div('pomo-inline-editor'+(kind==='memo'?' pomo-memo-inline':''),content,div('pomo-edit-actions',b('취소',cancel),b('저장',action,'primary')));
+ edit.root.addEventListener('keydown',ev=>{if(ev.isComposing)return;if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();cancel()}else if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();ev.stopPropagation();action()}});
+ pomoInlineEdit=edit;pomoSignature='';pomoRenderView();edit.root.querySelector('textarea')?.focus({preventScroll:true})
+}
+function pomoTaskPanel(v,name,meta,core){
+ const active=v&&pomoInlineEdit?.eventId===v.id&&pomoInlineEdit.kind==='title';
+ const text=active?pomoInlineEdit.root:v?div('pomo-task-title-row',
+  b((core?'🔥 ':'')+name,()=>pomoBeginEdit(v,'title'),'pomo-title-display',{'aria-label':'포모도로 항목 수정: '+name,title:'클릭하여 항목 바로 수정'}),
+  b('수정',()=>pomoBeginEdit(v,'title'),'pomo-inline-trigger',{'aria-label':'항목 수정'})):el('strong',{},(core?'🔥 ':'')+name);
+ return div('pomo-task',text,div('muted',meta))
 }
 function pomoMemoPanel(v,blocks){
+ const active=v&&pomoInlineEdit?.eventId===v.id&&pomoInlineEdit.kind==='memo';
  const items=blocks.filter(x=>x.text?.trim()||x.checked).map(x=>{
   const prefix=x.type==='check'?(x.checked?'☑ ':'☐ '):'',url=x.type==='link'&&detailLink(x.text);
   return url?el('a',{class:'pomo-memo-line',href:url,target:'_blank',rel:'noopener noreferrer'},x.text):el('div',{class:'pomo-memo-line'+(x.checked?' done':''),style:{fontWeight:x.bold?'700':'',color:x.color||''}},prefix+(x.text||''))
  });
- return div('pomo-memo',div('production-heading',el('strong',{},'메모'),v?b(items.length?'편집':'추가',()=>pomoMemoDialog(v)):null),items.length?div('pomo-memo-body',items):span('muted','메모 없음'))
+ const body=active?pomoInlineEdit.root:items.length?div('pomo-memo-body',items):span('muted','메모 없음');
+ if(v&&!active&&items.length){body.classList.add('pomo-memo-editable');body.title='클릭하여 메모 바로 수정';body.addEventListener('click',ev=>{if(!ev.target.closest('a'))pomoBeginEdit(v,'memo')})}
+ return div('pomo-memo',div('production-heading',el('strong',{},'메모'),v&&!active?b(items.length?'수정':'추가',()=>pomoBeginEdit(v,'memo'),'pomo-inline-trigger',{'aria-label':'포모도로 메모 수정'}):null),body)
 }
 function pomoUpdateClock(){
  if(!pomoSession)return;
- const root=$('pomodoro'),clock=root.querySelector('.pomo-time'),ring=root.querySelector('.pomo-ring');if(!clock||!ring)return;
+ const root=$('pomodoro'),clock=root.querySelector('.pomo-time'),ring=root.querySelector('.pomo-countdown-ring');if(!clock||!ring)return;
  const remaining=pomodoroRemaining(pomoSession,Date.now()),label=pomodoroFormat(remaining);
  if(clock.textContent!==label)clock.textContent=label;ring.style.setProperty('--pomo-progress',(remaining/pomoSession.duration*100)+'%');
 }
@@ -4041,21 +4185,25 @@ function pomoRenderView(){
  const s=pomoSession,v=pomoCalendarEvent(),name=v?calTitle(v):s?.title||'';
  const meta=v?v.date+' · '+(v.allDay?'종일':M.calTime(v.start)+'–'+M.calTime(v.end)):'원래 일정이 캘린더에서 제거되었습니다.';
  const core=v&&todayParetoId(data,v.date)===(v.execId||focusRankId(v.focusId)),blocks=v?M.noteBlocks(data,M.calendarNoteKey(data,v)):[];
- const date=M.today(),prod=productionData(data),signature=JSON.stringify([s,pomoConfig,name,meta,core,blocks,date,productionGoal(data,date),productionOutput(data,date),prod.intervals,prod.message,productionActive]);
+ const date=M.today(),prod=productionData(data),signature=JSON.stringify([s,pomoConfig,name,meta,core,blocks,date,productionGoal(data,date),productionOutput(data,date),prod.intervals,prod.message,productionActive,pomoInlineEdit?.eventId,pomoInlineEdit?.kind]);
  if(signature!==pomoSignature||!root.children.length){
-  const oldScroll=root.scrollTop;pomoSignature=signature;
+  const oldScroll=root.scrollTop,editorFocus=pomoInlineEdit?.root.contains(document.activeElement)?document.activeElement:null,caret=editorFocus&&typeof editorFocus.selectionStart==='number'?[editorFocus.selectionStart,editorFocus.selectionEnd]:null;pomoSignature=signature;
   const isFocus=!s||s.phase==='focus',primary=s?(s.status==='running'?'일시정지':s.status==='paused'?'계속하기':isFocus?'집중 시작':'휴식 시작'):'';
   const status=s?.status==='running'?'진행 중':s?.status==='paused'?'일시정지':'시작 대기';
-  const timer=s?div('pomo-session-body',
-   div('pomo-task',el('strong',{},(core?'🔥 ':'')+name),div('muted',meta)),
-   pomoMemoPanel(v,blocks),
-   div('pomo-clock-area',span('pomo-phase',pomoPhaseName(s.phase)),div('pomo-ring',div('pomo-ring-inner',el('div',{class:'pomo-time',role:'timer','aria-live':'off'},pomodoroFormat(pomodoroRemaining(s,Date.now()))),span('pomo-status',status))),span('pomo-count','집중 완료 '+s.completed+'회')),
-   div('pomo-actions',b(primary,()=>pomoControl(s.status==='running'?'pause':'start'),'pomo-primary'),b('재설정',()=>pomoControl('reset')),b('다음 단계 ›',()=>pomoControl('skip'),'',{title:'현재 단계 건너뛰기 · 집중 완료 횟수에 포함하지 않음'})),
-   div('pomo-foot',span('',pomoConfig.focus+'분 집중 / '+pomoConfig.short+'분 휴식'),b('세션 종료',pomoEnd,'',{title:'포모도로만 종료 · 제작 타이머와 할 일은 유지'}))):div('pomo-task',span('muted','캘린더 일정의 ⏱ 버튼으로 포모도로 시작'));
+  const pomoClock=div('pomo-countdown-column',
+   div('dual-clock-heading',el('strong',{},'포모도로'),b('설정 ⚙',pomoConfigDialog,'',{'aria-label':'포모도로 설정'})),
+   div('pomo-clock-area',span('pomo-phase',s?pomoPhaseName(s.phase):'집중 시간'),div('pomo-ring pomo-countdown-ring',div('pomo-ring-inner',el('div',{class:'pomo-time',role:'timer','aria-live':'off'},s?pomodoroFormat(pomodoroRemaining(s,Date.now())):pomodoroFormat(pomoConfig.focus*60000)),span('pomo-status',s?status:'일정 선택 대기'))),span('pomo-count','집중 완료 '+(s?.completed||0)+'회')),
+   div('pomo-actions',b(s?primary:'일정 선택 후 시작',()=>{if(s)pomoControl(s.status==='running'?'pause':'start')},'pomo-primary',{disabled:!s}),b('재설정',()=>pomoControl('reset'),'',{disabled:!s}),b('다음 단계 ›',()=>pomoControl('skip'),'',{disabled:!s,title:'현재 단계 건너뛰기 · 집중 완료 횟수에 포함하지 않음'})),
+   div('pomo-foot',span('',pomoConfig.focus+'분 집중 / '+pomoConfig.short+'분 휴식'),s?b('세션 종료',pomoEnd,'',{title:'포모도로만 종료 · 제작 기록은 유지'}):null));
+  const combined=div('pomo-session-body pomo-combined',
+   productionGoalsPanel(),
+   s?pomoTaskPanel(v,name,meta,core):div('pomo-task pomo-empty-task',span('muted','캘린더 일정의 ⏱ 버튼으로 포모도로 시작')),
+   s?pomoMemoPanel(v,blocks):null,
+   div('pomo-dual-clock',pomoClock,productionClockPanel()));
   const board=div('pomo-board'+(isFocus?'':' is-break'),
-   div('pomo-nav',b('‹ TODAY로 돌아가기',pomoMinimize,'',{title:'타이머는 유지됩니다.'}),b('포모도로 설정 ⚙',pomoConfigDialog,'',{'aria-label':'포모도로 설정'})),
-   productionPanel(),timer,productionMessagePanel());
-  root.replaceChildren(board);root.scrollTop=oldScroll
+   div('pomo-nav',b('‹ TODAY로 돌아가기',pomoMinimize,'',{title:'타이머는 유지됩니다.'})),
+   combined,productionMessagePanel());
+  root.replaceChildren(board);root.scrollTop=oldScroll;if(editorFocus?.isConnected){editorFocus.focus({preventScroll:true});if(caret)editorFocus.setSelectionRange(...caret)}
  }
  pomoUpdateClock();productionUpdateClock()
 }
@@ -4074,7 +4222,7 @@ function calendarAttachControls(n,v){
  if(pomo){n.classList.add('has-pomo-button');if(arrow)n.classList.add('has-pomo-return');n.append(pomo)}
  if(arrow)n.append(arrow)
 }
-function calTitle(v){if(v.focusId)return focusCalendarTitle(data,v);const e=v.execId&&data.executions.find(x=>x.id===v.execId);return e?M.task(data,e.taskId)?.title||'할 일':v.title}
+function calTitle(v){return pomoEventTitle(data,v)}
 // Local calendar display preference; independent of TODAY and cloud revisions.
 const calHideDoneKey='life-roadmap:calendar-hide-done:local';
 let calHideDone=false;try{calHideDone=localStorage.getItem(calHideDoneKey)==='1'}catch{}
