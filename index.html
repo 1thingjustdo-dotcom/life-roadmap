@@ -1620,8 +1620,18 @@ body.dark{--pareto-accent:#ff895c;--pareto-ink:#ffb08e;--pareto-bg:#37221b;--par
 .priority-task-memo-title{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;font-weight:700}
 @media(max-width:820px){.priority-direct-board.is-integrated{grid-template-columns:minmax(0,1fr)}}
 @media(pointer:coarse),(max-width:480px){.dialog .priority-direct-return,.dialog .priority-direct-note{width:24px;height:25px;min-width:24px}}
+/* V2.74: explicit calendar assignment status, independent of completion and priority. */
+#today .taskrow.today-calendar-assigned:not(.pareto-highlight):not(.drop):not(.today-drop-after){background:#e8f0f6;box-shadow:inset 3px 0 #7194af}
+body.dark #today .taskrow.today-calendar-assigned:not(.pareto-highlight):not(.drop):not(.today-drop-after){background:#253c4c;box-shadow:inset 3px 0 #7194af}
+#today .today-focus.today-calendar-assigned:not(.pareto-highlight){background:#e8f0f6;border-left-color:#7194af}
+body.dark #today .today-focus.today-calendar-assigned:not(.pareto-highlight){background:#253c4c;border-left-color:#7194af}
+#today .today-scheduled-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap;padding:2px 5px;border:1px solid #9ab6ca;border-radius:4px;background:#dcebf5;color:#2d5878;font-size:10px;font-weight:700;line-height:1.3}
+body.dark #today .today-scheduled-badge{background:#304e64;border-color:#597e99;color:#c7e3f7}
+#today .today-focus.pareto-highlight{border-color:var(--pareto-outline)}
+.priority-direct-card.priority-focus-card .priority-direct-cat{background:#f5ebd9;border:1px solid #b08a4d;border-radius:3px;padding:1px 4px;color:#785622;font-weight:700}
+body.dark .priority-direct-card.priority-focus-card .priority-direct-cat{background:#423d32;border-color:#89764f;color:#e6d3ac}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.73 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 2.74 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><button id="fmt-left" title="왼쪽 정렬">≡ 좌</button><button id="fmt-center" title="가운데 정렬">≡ 중</button><button id="fmt-right" title="오른쪽 정렬">≡ 우</button><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><button id="cell-detail" title="선택한 셀에 상세 메모 추가">▤ 셀 메모</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-bank" class="panel-toggle" hidden aria-expanded="false">TASK BANK 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span class="spacer"></span><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><span class="spacer"></span><button id="carry-yesterday" title="어제 미완료 할 일을 오늘로 이동 · Ctrl+Z로 취소">어제 미완료 이월</button><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -1733,8 +1743,9 @@ function installModel(M){
     const recurring=new Set((d.calendarEvents||[]).filter(v=>v.routineId&&v.execId).map(v=>v.execId));
     const pending=d.executions.filter(e=>e.date>=from&&e.date<today&&!e.doneAt&&!recurring.has(e.id)).sort((a,b)=>a.date.localeCompare(b.date)||a.order-b.order||a.id.localeCompare(b.id));
     const occupied=new Set(M.list(d,today).map(e=>e.taskId)),movedIds=new Set();
-    const sourcePriorities=new Map([...new Set([...Object.keys(d.todayPriority||{}).filter(day=>M.calDateOK(day)&&day>=from&&day<today),...pending.map(e=>e.date)])].map(day=>[day,todayPriorityState(d,day)]));
-    const destinationPriority=todayPriorityState(d,today);
+    const sourcePriorities=new Map([...new Set([...[...Object.keys(d.todayPriority||{}),...Object.keys(d.todayPareto||{})].filter(day=>M.calDateOK(day)&&day>=from&&day<today),...pending.map(e=>e.date)])].map(day=>[day,todayPriorityState(d,day)]));
+    const destinationPriority=todayPriorityState(d,today),focusCandidate=todayPriorityEntries(d,today).find(e=>e.focusId===currentFocus(d)?.id&&e.focusId&&!e.doneAt&&String(currentFocus(d)?.title||'').trim());
+    const carryEligible=id=>movedIds.has(id)||id===focusCandidate?.id;
     const paretoSources=[...sourcePriorities.keys()].sort((a,b)=>b.localeCompare(a)).map(day=>[day,todayParetoId(d,day)]);
     let moved=0,skipped=0,order=Math.max(0,...M.list(d,today).map(e=>e.order));
     for(const e of pending){
@@ -1754,23 +1765,23 @@ function installModel(M){
       let slots=destinationPriority.slots.slice();const excludedIds=destinationPriority.excludedIds.slice();
       for(const p of sources){
         if(p.criterion!==criterion)continue;
-        const carried=p.ranked.filter(id=>movedIds.has(id)&&!slots.includes(id));
+        const carried=p.ranked.filter(id=>carryEligible(id)&&!slots.includes(id));
         // A sparse first source keeps its exact rank numbers. Existing destination
         // ranks always win; subsequent sources append in relative rank order.
         if(carried.length){
           if(!slots.length&&p.slots.some(id=>id===null))slots=todayPriorityTrimSlots(p.slots.map(id=>carried.includes(id)?id:null));
           else slots.push(...carried)
         }
-        for(const id of p.excludedIds)if(movedIds.has(id)&&!excludedIds.includes(id))excludedIds.push(id);
+        for(const id of p.excludedIds)if(carryEligible(id)&&!excludedIds.includes(id))excludedIds.push(id);
       }
       if(!destinationPriority.criterion||JSON.stringify(slots)!==JSON.stringify(destinationPriority.slots)||excludedIds.length!==destinationPriority.excludedIds.length)
         todayPrioritySet(d,today,criterion,slots,{excludedIds:excludedIds.filter(id=>!slots.includes(id))});
     }else{
       const excludedIds=destinationPriority.excludedIds.slice();
-      for(const p of sources)for(const id of p.excludedIds)if(movedIds.has(id)&&!excludedIds.includes(id))excludedIds.push(id);
+      for(const p of sources)for(const id of p.excludedIds)if(carryEligible(id)&&!excludedIds.includes(id))excludedIds.push(id);
       if(excludedIds.length!==destinationPriority.excludedIds.length)todayPrioritySaveExclusions(d,today,excludedIds);
     }
-    for(const [day,id] of paretoSources)if(id&&movedIds.has(id))todayParetoTransfer(d,day,today,id);
+    for(const [day,id] of paretoSources){if(id&&movedIds.has(id))todayParetoTransfer(d,day,today,id);else if(id&&id===focusCandidate?.id&&!todayParetoId(d,today))todayParetoSet(d,today,id)}
     // The destination day's existing appointments win; carry tasks as unscheduled.
     const before=(d.calendarEvents||[]).length;
     d.calendarEvents=(d.calendarEvents||[]).filter(v=>!movedIds.has(v.execId));
@@ -2955,6 +2966,8 @@ function todayScheduleMode(settings){
  const l=M.workspaceLayout(settings);return l.workspace?'calendar':l.focus?'focus':'home'
 }
 function todayHideScheduled(settings){return todaySchedulePrefs[todayScheduleMode(settings)]}
+function todayScheduleLabel(v){return v?'배정 '+(v.allDay?'종일':M.calTime(v.start)):'◷'}
+function todayScheduleTitle(v){return v?(v.allDay?'종일':M.calTime(v.start)+'–'+M.calTime(v.end))+' · 캘린더 배정됨 / 편집':'시간 배정 / 편집'}
 function todayScheduledIds(d,date){return new Set((d.calendarEvents||[]).filter(v=>v.date===date&&v.execId).map(v=>v.execId))}
 function todayScheduledFocus(d,date,focusId){return !!focusId&&(d.calendarEvents||[]).some(v=>v.focusId===focusId&&v.date===date)}
 // Return time assignments only; keep independent appointments and recurring schedules intact.
@@ -3024,9 +3037,23 @@ function todayScheduleFilter(){
  }}),'시간 배정 숨김')
 }
 /* V2.71: one independent, date-specific must-finish execution. */
+// Rank the existing bottleneck directly, without creating a separate execution.
+function focusRankId(id){return id?'focus:'+id:null}
+function todayPriorityEntries(d,date){
+ const p=d.todayPriority?.[date],refs=new Set([...(Array.isArray(p?.ranked)?p.ranked:[]),...(Array.isArray(p?.excludedIds)?p.excludedIds:[]),d.todayPareto?.[date]]);
+ const active=currentFocus(d);
+ const focus=focusRecords(d).filter(f=>f.id&&(refs.has(focusRankId(f.id))||f===active&&String(f.title||'').trim()&&(!M.calDateOK(f.startDate)||f.startDate<=date))).map(f=>({id:focusRankId(f.id),focusId:f.id,date,doneAt:f.completedAt||null}));
+ return [...focus,...M.list(d,date)]
+}
+function todayPriorityOrderedEntries(d,date){return [...todayPriorityEntries(d,date).filter(e=>e.focusId),...M.todayList(d,date)]}
+function todayPriorityItemInfo(d,date,id){
+ const e=todayPriorityEntries(d,date).find(x=>x.id===id);
+ if(e?.focusId){const f=focusRecords(d).find(x=>x.id===e.focusId);return {title:f?.title||'지금 병목',focusId:e.focusId,category:'지금 병목',actionType:null,done:!!e.doneAt,noteKey:M.cellNoteKey('focus-bottleneck')}}
+ const t=e&&M.task(d,e.taskId);return {title:t?.title||'삭제된 할 일',taskId:t?.id||null,category:t?d.categories.find(c=>c.id===t.category)?.name||'기타':'',actionType:t?M.taskAction(d,t):null,done:!!e?.doneAt,noteKey:t?M.taskNoteKey(t.id):null}
+}
 function todayParetoId(d,date){
  const id=d.todayPareto?.[date];
- return typeof id==='string'&&d.executions.some(e=>e.id===id&&e.date===date)?id:null
+ return typeof id==='string'&&todayPriorityEntries(d,date).some(e=>e.id===id)?id:null
 }
 function todayParetoRemove(d,date){
  if(!Object.hasOwn(d.todayPareto||{},date))return false;
@@ -3039,7 +3066,7 @@ function todayParetoPrune(d){
 }
 function todayParetoSet(d,date,id){
  if(id===null)return todayParetoRemove(d,date);
- const e=d.executions.find(e=>e.id===id&&e.date===date);
+ const e=todayPriorityEntries(d,date).find(e=>e.id===id);
  if(!e||e.doneAt)throw Error('미완료 할 일만 핵심 과제로 지정할 수 있습니다.');
  if(todayParetoId(d,date)===id)return false;
  d.todayPareto={...(d.todayPareto||{}),[date]:id};
@@ -3057,20 +3084,20 @@ function todayParetoToggle(d,date,id){return todayParetoSet(d,date,todayParetoId
 function paretoClass(date,id){return id&&todayParetoId(data,date)===id?' pareto-highlight':''}
 function paretoFlame(date,id){return id&&todayParetoId(data,date)===id?el('span',{class:'pareto-flame',title:'오늘 반드시 끝낼 핵심 과제','aria-label':'핵심 과제'},'🔥'):null}
 function paretoSelectButton(date,id,after){
- const active=todayParetoId(data,date)===id,e=data.executions.find(x=>x.id===id&&x.date===date),t=e&&M.task(data,e.taskId),label=active?'핵심 과제 해제':'핵심 과제로 지정';
+ const active=todayParetoId(data,date)===id,e=todayPriorityEntries(data,date).find(x=>x.id===id),t=todayPriorityItemInfo(data,date,id),label=active?'핵심 과제 해제':'핵심 과제로 지정';
  return b('🔥',ev=>{ev.stopPropagation();run(()=>todayParetoToggle(data,date,id));after?.()},'pareto-select-btn',{'aria-label':label+': '+(t?.title||''),title:label+' · 오늘 반드시 끝낼 한 가지','aria-pressed':String(active),disabled:!e||!!e.doneAt&&!active})
 }
 function openTodayPareto(date){
- const current=todayParetoId(data,date),entries=M.todayList(data,date).filter(e=>!e.doneAt||e.id===current);
+ const current=todayParetoId(data,date),entries=todayPriorityOrderedEntries(data,date).filter(e=>!e.doneAt||e.id===current);
  const list=div('pareto-picker',entries.map(e=>{
-  const t=M.task(data,e.taskId);if(!t)return null;
+  const t=todayPriorityItemInfo(data,date,e.id);if(!t.noteKey)return null;
   const active=e.id===current;
-  return b([span('pareto-flame',active?'🔥':'○'),span('pareto-picker-cat',title(t)),span('pareto-picker-name'+(e.doneAt?' done':''),t.title)],()=>run(()=>{if(!active)todayParetoSet(data,date,e.id);close()}),'pareto-picker-row'+(active?' is-selected':''),{title:t.title,'aria-pressed':String(active)})
+  return b([span('pareto-flame',active?'🔥':'○'),span('pareto-picker-cat',t.category),span('pareto-picker-name'+(e.doneAt?' done':''),t.title)],()=>run(()=>{if(!active)todayParetoSet(data,date,e.id);close()}),'pareto-picker-row'+(active?' is-selected':''),{title:t.title,'aria-pressed':String(active)})
  }));
  dialog('🔥 오늘의 핵심 과제',[div('muted',date+' · 다른 일보다 반드시 끝낼 한 가지를 선택하세요.'),entries.length?list:div('empty','선택할 미완료 할 일이 없습니다.')],current?[b('핵심 과제 해제',()=>run(()=>{todayParetoRemove(data,date);close()}))]:[])
 }
 function todayParetoStrip(date,showEmpty=true){
- const id=todayParetoId(data,date),e=id&&data.executions.find(e=>e.id===id),t=e&&M.task(data,e.taskId);
+ const id=todayParetoId(data,date),e=id&&todayPriorityEntries(data,date).find(e=>e.id===id),t=e&&todayPriorityItemInfo(data,date,id);
  if(!t&&!showEmpty)return null;
  if(!t)return div('pareto-strip',span('pareto-strip-label','🔥 오늘의 핵심'),span('pareto-strip-title',''),b('핵심 1개 선택',()=>openTodayPareto(date),'',{title:'오늘 반드시 끝낼 한 가지 선택'}));
  return div('pareto-strip is-active',span('pareto-strip-label',e.doneAt?'🔥 핵심 완료':'🔥 오늘의 핵심'),el('span',{class:'pareto-strip-title'+(e.doneAt?' done':''),title:t.title},t.title),b('변경',()=>openTodayPareto(date),'',{title:'핵심 과제 변경 또는 해제'}))
@@ -3089,7 +3116,7 @@ function todayPriorityForgetExecution(d,date,id){
 }
 function todayPriorityState(d,date){
  const entry=d.todayPriority?.[date],criterion=typeof entry?.criterion==='string'?entry.criterion.trim().slice(0,300):'';
- const valid=new Set(M.list(d,date).map(e=>e.id)),legacy=criterion&&Array.isArray(entry?.ranked)?[...new Set(entry.ranked.filter(id=>valid.has(id)))]:[];
+ const valid=new Set(todayPriorityEntries(d,date).map(e=>e.id)),legacy=criterion&&Array.isArray(entry?.ranked)?[...new Set(entry.ranked.filter(id=>valid.has(id)))]:[];
  // Retain the compact ranked list for older clients; rankSlots adds absolute
  // positions only when there is a gap. Ignore stale or inconsistent slot data.
  let slots=legacy.slice();
@@ -3100,7 +3127,7 @@ function todayPriorityState(d,date){
  const ranked=slots.filter(Boolean);
  // Existing selected-mode records keep their original choices; new days include everyone.
  const oldSelected=new Set(Array.isArray(entry?.selectedIds)?entry.selectedIds:[]);
- const excludedIds=Array.isArray(entry?.excludedIds)?[...new Set(entry.excludedIds.filter(id=>valid.has(id)))]:entry?.mode==='selected'?[...valid].filter(id=>!oldSelected.has(id)&&!ranked.includes(id)):[];
+ const excludedIds=Array.isArray(entry?.excludedIds)?[...new Set(entry.excludedIds.filter(id=>valid.has(id)))]:entry?.mode==='selected'?[...valid].filter(id=>!id.startsWith('focus:')&&!oldSelected.has(id)&&!ranked.includes(id)):[];
  const filtered=excludedIds.filter(id=>!ranked.includes(id)&&id!==todayParetoId(d,date));
  const excluded=new Set(filtered);
  const selectedIds=[...valid].filter(id=>!excluded.has(id));
@@ -3110,18 +3137,18 @@ function todayPriorityCandidates(d,date,scope=null,resetRanks=false){
  const state=todayPriorityState(d,date),ranked=new Set(resetRanks?[]:state.ranked);
  const excluded=Array.isArray(scope?.excludedIds)?new Set(scope.excludedIds):null;
  const chosen=!excluded&&scope?.mode==='selected'?new Set(scope.selectedIds):null;
- return M.todayList(d,date).filter(e=>!e.doneAt&&!ranked.has(e.id)&&M.task(d,e.taskId)&&(!excluded||!excluded.has(e.id))&&(!chosen||chosen.has(e.id)))
+ return todayPriorityOrderedEntries(d,date).filter(e=>!e.doneAt&&!ranked.has(e.id)&&(e.focusId||M.task(d,e.taskId))&&(!excluded||!excluded.has(e.id))&&(!chosen||chosen.has(e.id)))
 }
 function todayPrioritySet(d,date,criterion,slots,scope=null){
  criterion=String(criterion??'').trim();
  if(!criterion||criterion.length>300)throw Error('우선순위 기준을 1~300자로 입력하세요.');
- const ids=new Set(M.list(d,date).map(e=>e.id)),ranked=Array.isArray(slots)?slots.filter(x=>x!==null):[];
+ const ids=new Set(todayPriorityEntries(d,date).map(e=>e.id)),ranked=Array.isArray(slots)?slots.filter(x=>x!==null):[];
  if(!Array.isArray(slots)||new Set(ranked).size!==ranked.length||ranked.some(id=>!ids.has(id)))throw Error('우선순위 대상이 변경되었습니다.');
  const previous=todayPriorityState(d,date);
  todayPriorityWriteScope(d,date,criterion,slots,scope?.excludedIds??previous.excludedIds);
 }
 function todayPriorityWriteScope(d,date,criterion,slots,excludedIds){
- const ids=new Set(M.list(d,date).map(e=>e.id)),core=todayParetoId(d,date);
+ const ids=new Set(todayPriorityEntries(d,date).map(e=>e.id)),core=todayParetoId(d,date);
  slots=todayPriorityTrimSlots(slots);const ranked=slots.filter(Boolean);
  excludedIds=[...new Set(excludedIds.filter(id=>ids.has(id)&&!ranked.includes(id)&&id!==core))];
  const excluded=new Set(excludedIds),selectedIds=[...ids].filter(id=>!excluded.has(id));
@@ -3131,7 +3158,7 @@ function todayPriorityWriteScope(d,date,criterion,slots,excludedIds){
  d.todayPriority={...current,[date]:entry};
 }
 function todayPrioritySaveExclusions(d,date,excludedIds){
- const current=todayPriorityState(d,date),valid=new Set(M.list(d,date).map(e=>e.id)),core=todayParetoId(d,date);
+ const current=todayPriorityState(d,date),valid=new Set(todayPriorityEntries(d,date).map(e=>e.id)),core=todayParetoId(d,date);
  const next=[...new Set(excludedIds.filter(id=>valid.has(id)&&!current.ranked.includes(id)&&id!==core))];
  if(JSON.stringify(next)===JSON.stringify(current.excludedIds))return false;
  todayPriorityWriteScope(d,date,current.criterion,current.slots,next);return true
@@ -3194,9 +3221,9 @@ function todayPriorityDirectApply(d,date,expected,id,target,criterion,scope){
  const value=String(criterion??'').trim();
  if(!value||value.length>300)throw Error('우선순위 기준을 입력하세요.');
  if(current.criterion&&current.criterion!==value&&current.ranked.length)throw Error('변경한 기준을 먼저 저장하세요.');
- const entry=M.list(d,date).find(e=>e.id===id);
- if(!entry||(!current.ranked.includes(id)&&(entry.doneAt||!M.task(d,entry.taskId))))throw Error('이동할 할 일이 변경되었습니다.');
- if(target!=='pool'&&(!Number.isInteger(target)||target<0||target>=Math.max(6,M.list(d,date).length+1,current.slots.length+1)))throw Error('선택할 수 없는 순위입니다.');
+ const entry=todayPriorityEntries(d,date).find(e=>e.id===id);
+ if(!entry||(!current.ranked.includes(id)&&(entry.doneAt||(!entry.focusId&&!M.task(d,entry.taskId)))))throw Error('이동할 할 일이 변경되었습니다.');
+ if(target!=='pool'&&(!Number.isInteger(target)||target<0||target>=Math.max(6,todayPriorityEntries(d,date).length+1,current.slots.length+1)))throw Error('선택할 수 없는 순위입니다.');
  const next=todayPriorityDirectMove(current.slots,id,target);
  if(JSON.stringify(next)===JSON.stringify(current.slots))return false;
  const excluded=(scope?.excludedIds??current.excludedIds).filter(x=>!next.includes(x));
@@ -3211,8 +3238,8 @@ function todayPriorityDialog(date=selected){
  function coreChanged(){excludedIds.delete(todayParetoId(data,date));chosenId=null;draw()}
  const criterionChanged=()=>criterion.trim()!==todayPriorityState(data,date).criterion;
  const root=div('today-priority-dialog'),body=div('today-priority-dialog-body');
- function currentEntries(){return M.list(data,date)}
- function taskInfo(id){const e=currentEntries().find(x=>x.id===id),t=e&&M.task(data,e.taskId);return {title:t?.title||'삭제된 할 일',taskId:t?.id||null,category:t?title(t):'',actionType:t?M.taskAction(data,t):null,done:!!e?.doneAt}}
+ function currentEntries(){return todayPriorityEntries(data,date)}
+ function taskInfo(id){return todayPriorityItemInfo(data,date,id)}
  function commitCriterion(value,slots){
   const requested=scope();
   run(()=>{todayPrioritySet(data,date,value,slots,requested);data.settings.todaySort='priority'});
@@ -3237,22 +3264,22 @@ function todayPriorityDialog(date=selected){
   dialog('TODAY · 우선순위 설정',[root],[]);draw()
  }
  function openPriorityMemo(id){
-  const task=taskInfo(id);if(!task.taskId){toast('할 일을 찾을 수 없습니다.');return}
-  const key=M.taskNoteKey(task.taskId),initial=JSON.stringify(M.noteBlocks(data,key)),memo=calendarMemoEditor();memo.switchTo(key);
+  const task=taskInfo(id);if(!task.noteKey){toast('할 일을 찾을 수 없습니다.');return}
+  const key=task.noteKey,initial=JSON.stringify(M.noteBlocks(data,key)),memo=calendarMemoEditor();memo.switchTo(key);
   function back(){if(memo.changed()&&!confirm('저장하지 않은 메모 변경을 취소할까요?'))return;returnToPriority()}
   function saveMemo(){
    let ok=false;
-   run(()=>{const e=data.executions.find(e=>e.id===id&&e.taskId===task.taskId);if(!e)throw Error('할 일 연결이 변경되었습니다.');
+   run(()=>{const e=currentEntries().find(e=>e.id===id&&(task.focusId?e.focusId===task.focusId:e.taskId===task.taskId));if(!e)throw Error('할 일 연결이 변경되었습니다.');
     if(JSON.stringify(M.noteBlocks(data,key))!==initial)throw Error('다른 화면에서 메모가 변경되었습니다. 다시 열어 주세요.');
-    memo.commit({execId:id},key);ok=true});
+    memo.commit(task.focusId?{focusId:task.focusId}:{execId:id},key);ok=true});
    if(ok){message='메모를 저장했습니다.';returnToPriority()}
   }
-  dialog('할 일 상세 메모',[div('priority-task-memo-title',task.title),memo.root],[b('저장',saveMemo,'primary')],back);
+  dialog(task.focusId?'지금 병목 상세 메모':'할 일 상세 메모',[div('priority-task-memo-title',task.title),memo.root],[b('저장',saveMemo,'primary')],back);
   const foot=$('dialog').querySelector('.dialog-foot>button');if(foot)foot.textContent='우선순위로 돌아가기'
  }
  function directBoard(){
   const expected=todayPriorityState(data,date),ids=expected.ranked.slice(),slots=expected.slots.slice(),rankSet=new Set(ids);
-  const entries=M.todayList(data,date).filter(e=>!e.doneAt&&!rankSet.has(e.id)&&M.task(data,e.taskId));
+  const entries=todayPriorityOrderedEntries(data,date).filter(e=>!e.doneAt&&!rankSet.has(e.id)&&(e.focusId||M.task(data,e.taskId)));
   const activeEntries=entries.filter(e=>!excludedIds.has(e.id)),hiddenEntries=entries.filter(e=>excludedIds.has(e.id));
   const board=div('priority-direct-board is-integrated');
   if(chosenId&&!ids.includes(chosenId)&&!entries.some(e=>e.id===chosenId))chosenId=null;
@@ -3324,11 +3351,11 @@ function todayPriorityDialog(date=selected){
    const label=b([el('span',{class:'priority-direct-cat','data-action-type':task.actionType,title:task.category},task.category+(excluded?' · 제외':'')),span('priority-direct-name'+(task.done?' done':''),task.title)],()=>pick(id,target),'priority-direct-label',{'aria-pressed':String(chosenId===id),'aria-label':task.title+' 선택',title:task.title});
    const core=todayParetoId(data,date)===id;
    const toggle=target===null?b(excluded?'＋':'×',ev=>{ev.stopPropagation();if(excluded)excludedIds.delete(id);else if(!core)excludedIds.add(id);if(chosenId===id)chosenId=null;persistExclusions();excludedIds=new Set(todayPriorityState(data,date).excludedIds);draw()},'priority-direct-exclude',{'aria-label':(excluded?'순위 후보로 복구: ':'순위 후보에서 제외: ')+task.title,title:core?'핵심 과제는 제외할 수 없습니다.':excluded?'순위 후보에 다시 포함':'순위 후보에서 제외',disabled:core}):null;
-   const noteKey=task.taskId?M.taskNoteKey(task.taskId):null;
+   const noteKey=task.noteKey;
    const memoButton=b('',ev=>{ev.stopPropagation();openPriorityMemo(id)},'priority-direct-note'+(noteKey&&M.hasDetail(data,noteKey)?' has-note':''),{'aria-label':'상세 메모: '+task.title,'data-note-key':noteKey,title:noteKey&&M.hasDetail(data,noteKey)?'상세 메모 열기':'상세 메모 추가',disabled:!noteKey});
    memoButton.append(memoGlyph());
    const returnButton=typeof target==='number'?b('→',ev=>{ev.stopPropagation();place(id,'pool')},'priority-direct-return',{'aria-label':'미지정으로 이동: '+task.title,title:'미지정으로 이동 · 순위만 해제'}):null;
-   const card=div('priority-direct-card'+(chosenId===id?' is-chosen':'')+(excluded?' is-excluded':'')+paretoClass(date,id),grip,label,div('priority-direct-tools',paretoSelectButton(date,id,coreChanged),memoButton,toggle,returnButton));
+   const card=div('priority-direct-card'+(task.focusId?' priority-focus-card':'')+(chosenId===id?' is-chosen':'')+(excluded?' is-excluded':'')+paretoClass(date,id),grip,label,div('priority-direct-tools',paretoSelectButton(date,id,coreChanged),memoButton,toggle,returnButton));
    grip.addEventListener('click',()=>pick(id,target));bindDrag(card,grip,id);return card
   }
   function slot(i){
@@ -3395,8 +3422,8 @@ function renderToday(){
  if((hideScheduled&&scheduled.has(e.id))||(data.settings.hideDone&&e.doneAt))return;const t=M.task(data,e.taskId);if(!t||data.settings.todayFilter!==null&&!data.settings.todayFilter.includes(t.category))return;
  const priorityRank=priorityRanks.get(e.id),rank=el('span',{class:'rank'+(priorityRank?' priority-assigned-rank':''),title:priorityRank?'확정 '+priorityRank+'순위':priority.criterion?'우선순위 미설정':'목록 순서'},priorityRank?priorityRank+'.':priority.criterion?'–':(i+1)+'.');
  const check=el('input',{class:'taskcheck',type:'checkbox',checked:!!e.doneAt,'aria-label':t.title+' 완료',onchange:()=>run(()=>M.toggle(data,e.id))});
- const ce=data.calendarEvents.find(x=>x.execId===e.id);if(M.workspaceLayout(data.settings).calendar){rank.title='이 부분을 드래그하여 캘린더에 시간 배정 또는 순서 이동';rank.classList.add('cal-grip')}const plan=M.workspaceLayout(data.settings).calendar?b(ce?(ce.allDay?'종일':M.calTime(ce.start)):'◷',()=>calDialog({execId:e.id,date:e.date,start:ce?.start??540,end:ce?.end??570,id:ce?.id}),'cal-plan-button',{title:'시간 배정 / 편집'}):null;
- const row=div('taskrow compact-task'+paretoClass(e.date,e.id),rank,check,taskCategory(t,e),paretoFlame(e.date,e.id),inlineTask(e,t),plan,div('task-actions',taskMore(e,i,all.length,manual),div('hover-actions',b('×',()=>run(()=>removeToday(e.id)),'iconbtn delete-btn secondary-action',{title:'할 일 삭제','aria-label':'삭제 '+t.title}),b('→',()=>run(()=>M.back(data,e.id)),'iconbtn secondary-action',{title:'대기 창고로 반환',disabled:!!e.doneAt,'aria-label':'대기 창고로 반환'}),todayTomorrowButton(e)),noteButton({kind:'task',id:t.id})));
+ const ce=data.calendarEvents.find(x=>x.execId===e.id&&x.date===e.date);if(M.workspaceLayout(data.settings).calendar){rank.title='이 부분을 드래그하여 캘린더에 시간 배정 또는 순서 이동';rank.classList.add('cal-grip')}const plan=M.workspaceLayout(data.settings).calendar?b(todayScheduleLabel(ce),()=>calDialog({execId:e.id,date:e.date,start:ce?.start??540,end:ce?.end??570,id:ce?.id}),'cal-plan-button'+(ce?' today-scheduled-badge':''),{title:todayScheduleTitle(ce)}):ce?el('span',{class:'today-scheduled-badge',title:todayScheduleTitle(ce)},todayScheduleLabel(ce)):null;
+ const row=div('taskrow compact-task'+(ce?' today-calendar-assigned':'')+paretoClass(e.date,e.id),rank,check,taskCategory(t,e),paretoFlame(e.date,e.id),inlineTask(e,t),plan,div('task-actions',taskMore(e,i,all.length,manual),div('hover-actions',b('×',()=>run(()=>removeToday(e.id)),'iconbtn delete-btn secondary-action',{title:'할 일 삭제','aria-label':'삭제 '+t.title}),b('→',()=>run(()=>M.back(data,e.id)),'iconbtn secondary-action',{title:'대기 창고로 반환',disabled:!!e.doneAt,'aria-label':'대기 창고로 반환'}),todayTomorrowButton(e)),noteButton({kind:'task',id:t.id})));
  row.dataset.exec=e.id;
  rowDrag(row,ev=>{dragBank=null;dragged=e.id;ev.dataTransfer.setData('text/plain',e.id);ev.dataTransfer.setData('application/x-roadmap-execution',e.id)});
  const priorityDrop=()=>priorityMode&&!!dragged&&dragged!==e.id&&!priorityRanks.has(dragged)&&!priorityRanks.has(e.id)&&all.some(x=>x.id===dragged);
@@ -3412,7 +3439,7 @@ function renderToday(){
  const draft=input(todayDraft,'오늘 할 일 입력 · Enter',v=>todayDraft=v,{'aria-label':'오늘 할 일 바로 입력',enterkeyhint:'done',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addTodayDraft()}}});
  function addTodayDraft(){todayDraft=draft.value;if(!todayDraft.trim())return;run(()=>{const t=M.addTask(data,todayCat,todayDraft);M.assign(data,t.id,selected);if(data.settings.todayFilter!==null&&!data.settings.todayFilter.includes(todayCat))data.settings.todayFilter=[...data.settings.todayFilter,todayCat];todayDraft='';todayCat=defaultTaskCat()});$('today').querySelector('input[aria-label="오늘 할 일 바로 입력"]')?.focus()}
  const sort=select([['calendar','캘린더 시간순'],['priority','우선순위'],['manual','직접 정렬'],['daily','DAILY 순서']],data.settings.todaySort,v=>run(()=>data.settings.todaySort=v),{'aria-label':'TODAY 정렬 기준'});
- root.replaceChildren(bar,div('summary today-summary',el('strong',{},done+'/'+all.length),span('muted','완료'),hideScheduled&&scheduled.size?span('muted today-scheduled-count','배정 '+all.filter(e=>scheduled.has(e.id)).length+'개'):null,div('today-hide-controls',calendarReturnAllButton(selected),todayScheduleFilter(),el('label',{class:'muted'},hide,' 완료 숨김'))),progress,div('controls today-filters',todayFilterMenu(),sort,lineControl('todayMaxLines')),div('today-add',categorySelect(todayCat,v=>todayCat=v),draft,b('추가',addTodayDraft,'mobile-task-submit',{'aria-label':'오늘 할 일 추가'}),b('+',()=>draft.value.trim()?addTodayDraft():newTaskDialog(todayCat,true),'iconbtn',{title:'여러 할 일 추가'})),todayFocusPriorityStrip(selected,priority),todayParetoStrip(selected),list);
+ root.replaceChildren(bar,div('summary today-summary',el('strong',{},done+'/'+all.length),span('muted','완료'),el('span',{class:'muted today-scheduled-count',title:'미완료 할 일의 캘린더 시간 배정 현황'},'미배정 '+all.filter(e=>!e.doneAt&&!scheduled.has(e.id)).length+' · 배정 '+all.filter(e=>!e.doneAt&&scheduled.has(e.id)).length),div('today-hide-controls',calendarReturnAllButton(selected),todayScheduleFilter(),el('label',{class:'muted'},hide,' 완료 숨김'))),progress,div('controls today-filters',todayFilterMenu(),sort,lineControl('todayMaxLines')),div('today-add',categorySelect(todayCat,v=>todayCat=v),draft,b('추가',addTodayDraft,'mobile-task-submit',{'aria-label':'오늘 할 일 추가'}),b('+',()=>draft.value.trim()?addTodayDraft():newTaskDialog(todayCat,true),'iconbtn',{title:'여러 할 일 추가'})),todayFocusPriorityStrip(selected,priority),todayParetoStrip(selected),list);
  root.scrollTop=scroll
 }
 function categorySelect(value,change){return select(data.categories.map(c=>[c.id,c.name]),value,change,{'aria-label':'분류'})}
@@ -3765,11 +3792,11 @@ function calTrack(date){
  track.addEventListener('pointerdown',ev=>{if(ev.button!==0||ev.target!==track)return;ev.preventDefault();const start=minute(ev),mark=div('cal-selection');track.append(mark);drag={start,end:Math.min(1440,start+30),mark,y:ev.clientY};mark.style.top=start*CAL_HOUR/60+'px';mark.style.height=(drag.end-start)*CAL_HOUR/60+'px';track.setPointerCapture(ev.pointerId)});
  track.addEventListener('pointermove',ev=>{if(!drag)return;const n=minute(ev),a=Math.min(drag.start,n),z=Math.max(drag.start,n)+CAL_STEP;drag.end=z;drag.min=a;drag.mark.style.top=a*CAL_HOUR/60+'px';drag.mark.style.height=(z-a)*CAL_HOUR/60+'px'});
  track.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;const anchor={rect:d.mark.getBoundingClientRect(),column:track.getBoundingClientRect()};d.mark.remove();const moved=Math.abs(ev.clientY-d.y)>5,a=moved?(d.min??d.start):d.start,z=moved?d.end:Math.min(1440,a+30);calDialog({date,start:a,end:z,anchor})});track.addEventListener('pointercancel',()=>{drag?.mark.remove();drag=null});
- for(const {event:visual,lane,count} of M.calLayout(calendarEventsForDate(date).filter(e=>!e.allDay).map(v=>({...v,end:Math.min(1440,Math.max(v.end,v.start+14*60/CAL_HOUR)),original:v})))){const v=visual.original;const short=(v.end-v.start)*CAL_HOUR/60<34;const n=div('cal-event'+(v.focusId?' focus-calendar-event':v.execId?'':' standalone')+(calDone(v)?' completed':'')+(short?' short-event':'')+paretoClass(v.date,v.execId),span('cal-event-time',short?M.calTime(v.start):M.calTime(v.start)+' – '+M.calTime(v.end)),div('cal-event-main',calCheck(v),paretoFlame(v.date,v.execId),el('strong',{},(v.routineId?'↻ ':'')+(v.execId?M.compactCalendarTitle(calTitle(v)):calTitle(v)))));n.dataset.actionType=M.calendarAction(data,v);n.tabIndex=0;n.title=M.calTime(v.start)+'–'+M.calTime(v.end)+' · '+calTitle(v)+' · '+actionLabels[M.calendarAction(data,v)];n.style.top=v.start*CAL_HOUR/60+'px';n.style.height=Math.max(13,(v.end-v.start)*CAL_HOUR/60-1)+'px';n.style.left='calc('+lane/count*100+'% + 2px)';n.style.width='calc('+100/count+'% - 4px)';calEventDrag(n,v,true);calResizeEvent(n,v);const arrow=calendarReturnArrow(v);if(arrow)n.append(arrow);track.append(n)}
+ for(const {event:visual,lane,count} of M.calLayout(calendarEventsForDate(date).filter(e=>!e.allDay).map(v=>({...v,end:Math.min(1440,Math.max(v.end,v.start+14*60/CAL_HOUR)),original:v})))){const v=visual.original;const short=(v.end-v.start)*CAL_HOUR/60<34;const n=div('cal-event'+(v.focusId?' focus-calendar-event':v.execId?'':' standalone')+(calDone(v)?' completed':'')+(short?' short-event':'')+paretoClass(v.date,v.execId||focusRankId(v.focusId)),span('cal-event-time',short?M.calTime(v.start):M.calTime(v.start)+' – '+M.calTime(v.end)),div('cal-event-main',calCheck(v),paretoFlame(v.date,v.execId||focusRankId(v.focusId)),el('strong',{},(v.routineId?'↻ ':'')+(v.execId?M.compactCalendarTitle(calTitle(v)):calTitle(v)))));n.dataset.actionType=M.calendarAction(data,v);n.tabIndex=0;n.title=M.calTime(v.start)+'–'+M.calTime(v.end)+' · '+calTitle(v)+' · '+actionLabels[M.calendarAction(data,v)];n.style.top=v.start*CAL_HOUR/60+'px';n.style.height=Math.max(13,(v.end-v.start)*CAL_HOUR/60-1)+'px';n.style.left='calc('+lane/count*100+'% + 2px)';n.style.width='calc('+100/count+'% - 4px)';calEventDrag(n,v,true);calResizeEvent(n,v);const arrow=calendarReturnArrow(v);if(arrow)n.append(arrow);track.append(n)}
  if(date===M.today()){const now=new Date(),n=div('cal-now');n.dataset.date=date;n.style.top=(now.getHours()*60+now.getMinutes())*CAL_HOUR/60+'px';track.append(n)}return track
 }
 function calendarChip(v){
- const n=el('div',{class:'cal-month-event'+(v.focusId?' focus-calendar-event':v.execId?'':' standalone')+(calDone(v)?' completed':'')+paretoClass(v.date,v.execId),tabindex:0},calCheck(v),paretoFlame(v.date,v.execId),span('cal-event-name',(v.allDay?'':M.calTime(v.start)+' ')+(v.routineId?'↻ ':'')+calTitle(v).replace(/\s+/g,' ')));
+ const n=el('div',{class:'cal-month-event'+(v.focusId?' focus-calendar-event':v.execId?'':' standalone')+(calDone(v)?' completed':'')+paretoClass(v.date,v.execId||focusRankId(v.focusId)),tabindex:0},calCheck(v),paretoFlame(v.date,v.execId||focusRankId(v.focusId)),span('cal-event-name',(v.allDay?'':M.calTime(v.start)+' ')+(v.routineId?'↻ ':'')+calTitle(v).replace(/\s+/g,' ')));
  n.dataset.actionType=M.calendarAction(data,v);n.title=(v.allDay?'종일':M.calTime(v.start)+'–'+M.calTime(v.end))+' · '+calTitle(v)+' · '+actionLabels[M.calendarAction(data,v)];calEventDrag(n,v);const arrow=calendarReturnArrow(v);if(arrow)n.append(arrow);return n
 }
 function calAllDay(date){
@@ -4003,6 +4030,7 @@ function setFocusStart(d,value,today=M.today(),makeId=detailId){
 function refreshFocusElapsed(){
  const root=$('bottleneck-panel'),item=currentFocus(data),today=M.today(),label=focusElapsedLabel(item,today);
  if(!root)return;
+ root.classList.toggle('pareto-highlight',!!item&&todayParetoId(data,selected)===focusRankId(item.id));
  const date=root.querySelector('input[aria-label="병목 시작일"]');if(date){date.max=today;if(document.activeElement!==date&&date.value!==focusStartDate(item))date.value=focusStartDate(item)}
  const count=root.querySelector('.focus-day-count');if(count)count.textContent=label||'시작일 미설정';refreshTodayFocus();scheduleExtraFit();
 
@@ -4020,7 +4048,8 @@ function renderFocusPanel(){
    if(before){pushUndo(before);session=true}save();refreshFocusElapsed();refreshFocusCalendarView();if(isFocusDetail(detailTarget))syncFocusTextField($('detail-drawer'),'.focus-detail-editor',v)
   },5);ta.setAttribute('aria-label','지금 병목 메모');ta.addEventListener('blur',()=>session=false);ta.addEventListener('input',scheduleExtraFit);
   return [ta]
- },[div('focus-date-row',span('focus-day-count',focusElapsedLabel(item)||'시작일 미설정'),el('label',{},'시작일 ',date)),noteButton({kind:'cell',key:'focus-bottleneck',label:'지금 병목'},'note-btn bottleneck-detail-btn')])
+ },[div('focus-date-row',span('focus-day-count',focusElapsedLabel(item)||'시작일 미설정'),el('label',{},'시작일 ',date)),noteButton({kind:'cell',key:'focus-bottleneck',label:'지금 병목'},'note-btn bottleneck-detail-btn')]);
+ $('bottleneck-panel').classList.toggle('pareto-highlight',!!item&&todayParetoId(data,selected)===focusRankId(item.id))
 }
 function renderScratchPanel(){
  extraPanel('scratch-panel','메모장','',()=>{
@@ -4729,10 +4758,11 @@ function todayFocusBox(){
  updateTodayFocusBox(root);return root
 }
 function updateTodayFocusBox(root){
- const item=currentFocus(data),value=item?.title||'',label=focusElapsedLabel(item);
- root.hidden=(todayHideScheduled(data.settings)&&todayScheduledFocus(data,selected,item?.id))||(!value.trim()&&!M.hasDetail(data,M.cellNoteKey('focus-bottleneck'))&&!focusCalendarEvent(data)&&document.activeElement!==root.querySelector('textarea'));root.querySelector('strong').textContent=extraPanelTitle(data,'bottleneck-panel','지금 병목')+(label?' · '+label:'');
+ const item=currentFocus(data),value=item?.title||'',label=focusElapsedLabel(item),id=focusRankId(item?.id),rank=todayPriorityState(data,selected).slots.indexOf(id),core=!!id&&todayParetoId(data,selected)===id,assigned=todayScheduledFocus(data,selected,item?.id);
+ root.classList.toggle('pareto-highlight',core);root.classList.toggle('today-calendar-assigned',assigned);
+ root.hidden=(todayHideScheduled(data.settings)&&todayScheduledFocus(data,selected,item?.id))||(!value.trim()&&!M.hasDetail(data,M.cellNoteKey('focus-bottleneck'))&&!focusCalendarEvent(data)&&document.activeElement!==root.querySelector('textarea'));root.querySelector('strong').textContent=(core?'🔥 ':'')+extraPanelTitle(data,'bottleneck-panel','지금 병목')+(label?' · '+label:'')+(id&&rank>=0?' · '+(rank+1)+'순위':'');
  const body=root.querySelector('.today-focus-text');if(body!==document.activeElement&&body.value!==value)body.value=value;body.hidden=todayFocusCollapsed;
- const event=focusCalendarEvent(data),schedule=root.querySelector('.today-focus-schedule');schedule.textContent=event?(event.allDay?'종일':M.calTime(event.start)):'◷';schedule.title=event?event.date+' · 시간 배정 수정':'병목 시간 배정';scheduleExtraFit();
+ const event=focusCalendarEvent(data),schedule=root.querySelector('.today-focus-schedule');schedule.textContent=assigned?todayScheduleLabel(event):event?(event.date.slice(5)+' '+(event.allDay?'종일':M.calTime(event.start))):'◷';schedule.classList.toggle('today-scheduled-badge',assigned);schedule.hidden=!M.workspaceLayout(data.settings).calendar&&!assigned;schedule.title=event?event.date+' · '+todayScheduleTitle(event):'병목 시간 배정';scheduleExtraFit();
  const toggle=root.querySelector('.today-focus-toggle');toggle.textContent=todayFocusCollapsed?'펼치기 ▾':'접기 ▴';toggle.setAttribute('aria-expanded',String(!todayFocusCollapsed))
 }
 function refreshTodayFocus(){const root=$('today')?.querySelector('.today-focus');if(root)updateTodayFocusBox(root)}
