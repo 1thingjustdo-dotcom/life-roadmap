@@ -2654,6 +2654,16 @@ body.dark #record .rec-auto-check{color:#82c7ac}
 .ai-brief-info{font-size:11px;line-height:1.4;color:var(--muted)}
 .dialog .ai-brief-preview{display:block;width:100%;min-height:180px;height:min(48vh,390px);max-height:60vh;font-size:12px;line-height:1.5;resize:vertical;overflow:auto;background:var(--surface);color:var(--ink)}
 .ai-brief-meta{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+/* V3.36: daily categories share the roadmap palette; retain flexible daily title height. */
+.daily-checklist:not(.weekly-checklist) .checklist-row{gap:3px;min-width:0}
+.daily-checklist:not(.weekly-checklist) .daily-category-field{width:clamp(62px,23%,108px);min-width:0;flex:0 0 clamp(62px,23%,108px);max-width:108px;height:21px;min-height:21px;box-sizing:border-box;margin:0;padding:1px 2px 1px 3px;border:1px solid var(--rule);border-radius:3px;background:var(--action-bg,var(--cell-alt));color:var(--ink);font-size:11px;font-weight:650;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.daily-checklist:not(.weekly-checklist) .daily-category-field[data-action-type]{box-shadow:inset 0 2px 0 color-mix(in srgb,var(--action-accent) 55%,var(--surface))}
+.daily-checklist:not(.weekly-checklist) .daily-category-field:disabled{opacity:1;cursor:default}
+.daily-checklist:not(.weekly-checklist) .daily-category-add{align-items:center;gap:3px;flex:none}
+.daily-checklist:not(.weekly-checklist) :is(.daily-category-add,.daily-category-insert)>.daily-category-field{height:24px;min-height:24px;flex:0 0 clamp(62px,28%,108px)}
+.daily-checklist:not(.weekly-checklist) .daily-category-add>textarea{width:0;min-width:0;flex:1 1 0;min-height:24px;border:1px solid var(--rule);border-radius:4px;padding:3px 5px}
+.daily-checklist:not(.weekly-checklist) .daily-category-add>button,.daily-checklist:not(.weekly-checklist) .daily-category-insert>button{display:inline-block;flex:none;min-width:23px;min-height:24px;padding:2px 4px}
+@media(pointer:coarse){.daily-checklist:not(.weekly-checklist) .daily-category-field{height:24px;min-height:24px}}
 /* V3.35: fixed one-line weekly rows with the live roadmap category palette. */
 .weekly-checklist .checklist-rows,#today>.weekly-checklist .checklist-rows{overflow-x:auto;min-width:0}
 .weekly-checklist .weekly-checklist-row{display:flex;flex-wrap:nowrap;align-items:center;gap:2px;min-width:330px;height:25px;min-height:25px;box-sizing:border-box;padding:2px 1px}
@@ -2688,7 +2698,7 @@ body.dark #record .rec-auto-check{color:#82c7ac}
 @media(pointer:coarse){.weekly-checklist .weekly-checklist-row{height:29px;min-height:29px}.weekly-checklist .weekly-fields>.weekly-category-field,.weekly-checklist .weekly-fields>.weekly-action-field{height:24px;min-height:24px;max-height:24px;line-height:18px}.weekly-checklist .weekly-checklist-row>.checklist-outcomes button{min-height:24px}}
 @media(max-width:800px),(pointer:coarse){.topbar>.ai-brief-trigger.nav-icon{flex:1 1 0;width:auto;min-width:0;max-width:44px;padding:3px 2px}.ai-brief-trigger .ai-brief-long{display:none}.dialog .ai-brief-preview{height:43vh;max-height:52vh;min-height:140px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.35 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.36 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section id="home-checklist-panel" class="home-dock-module" hidden aria-label="데일리 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">제작 타이머 · POMODORO</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -3377,7 +3387,7 @@ function cloudLabel(v){cloudStatus=v;const btn=$('cloud-sync');if(btn)btn.textCo
 async function cloudRequest(path,options={}){const r=await fetch(path,{credentials:'same-origin',cache:'no-store',redirect:'error',...options});if(!r.ok){const e=Error(r.status===409?'서버에 다른 버전의 기록이 있습니다. 기록 비교 / 충돌 해결에서 확인하세요.':r.status===413?'클라우드 스냅샷 크기 한도를 초과했습니다.':r.status===403?'접근 권한을 확인하세요.':'클라우드 요청 실패 ('+r.status+')');e.status=r.status;throw e}return r.json()}
 function cloudAutoIdle(){
  const a=document.activeElement,editing=a?.matches('textarea,[contenteditable]:not([contenteditable=false])')||(a?.matches('input:not([type=checkbox]):not([type=button]):not([type=date]):not([type=color])')&&a.value&&a.id!=='bank-search');
- return document.visibilityState==='visible'&&navigator.onLine!==false&&Date.now()>=cloudQuietUntil&&!activeFormat&&!pendingCellCut&&!detailTarget&&!detailEditBefore&&!todayDraft.trim()&&!bankDraft.trim()&&!$('dialog').open&&!rangeDrag&&!dragged&&!dragBank&&!calDragEvent&&!checklistDrag&&!weeklyChecklistDrag&&!document.body.classList.contains('resizing')&&!document.querySelector('.taskedit')&&!editing;
+ return document.visibilityState==='visible'&&navigator.onLine!==false&&Date.now()>=cloudQuietUntil&&!activeFormat&&!pendingCellCut&&!detailTarget&&!detailEditBefore&&!todayDraft.trim()&&!bankDraft.trim()&&!$('dialog').open&&!rangeDrag&&!dragged&&!dragBank&&!calDragEvent&&!checklistDrag&&!weeklyChecklistDrag&&!monthlyChecklistDrag&&!document.body.classList.contains('resizing')&&!document.querySelector('.taskedit')&&!editing;
 }
 function cloudPreserveView(next,local){for(const k of cloudViewKeys)if(Object.hasOwn(local.settings||{},k))next.settings[k]=structuredClone(local.settings[k]);return M.ensureRange(next)}
 async function cloudCycle(initial=false,manual=false){
@@ -4088,7 +4098,7 @@ let rolloverViewDay=M.today();
 function rolloverIdle(){
  const a=document.activeElement;
  const editing=a?.matches('textarea,[contenteditable]:not([contenteditable=false])')||(a?.matches('input:not([type=checkbox]):not([type=button]):not([type=date]):not([type=color])')&&a.value&&a.id!=='bank-search');
- return document.visibilityState==='visible'&&!activeFormat&&!detailTarget&&!detailEditBefore&&!todayDraft.trim()&&!bankDraft.trim()&&!$('dialog').open&&!rangeDrag&&!dragged&&!dragBank&&!calDragEvent&&!checklistDrag&&!weeklyChecklistDrag&&!document.body.classList.contains('resizing')&&!document.querySelector('.taskedit')&&!editing
+ return document.visibilityState==='visible'&&!activeFormat&&!detailTarget&&!detailEditBefore&&!todayDraft.trim()&&!bankDraft.trim()&&!$('dialog').open&&!rangeDrag&&!dragged&&!dragBank&&!calDragEvent&&!checklistDrag&&!weeklyChecklistDrag&&!monthlyChecklistDrag&&!document.body.classList.contains('resizing')&&!document.querySelector('.taskedit')&&!editing
 }
 function rolloverDateView(){
  const now=M.today(),old=rolloverViewDay;
@@ -4868,7 +4878,7 @@ function renderToday(){
  const draft=input(todayDraft,'오늘 할 일 입력 · Enter',v=>todayDraft=v,{class:'today-heading-draft','aria-label':'오늘 할 일 바로 입력',title:'새 할 일은 미분류로 추가됩니다.',enterkeyhint:'done',onkeydown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addTodayDraft()}}});
  function addTodayDraft(){todayDraft=draft.value;if(!todayDraft.trim()||!persistence||document.body.classList.contains('mobile-screen-locked'))return;run(()=>{addUncategorizedToday(data,selected,todayDraft);todayDraft=''});$('today').querySelector('textarea[aria-label="오늘 할 일 바로 입력"]')?.focus()}
  const layout=M.workspaceLayout(data.settings),home=layout.strategy;renderHomeChecklist(home);root.classList.toggle('focus-message-today',layout.focus);
- root.replaceChildren(...[bar].filter(Boolean),...[strategyActiveStrip()].filter(Boolean),...(home?[]:[checklistPanel(selected,'today'),weeklyChecklistPanel(selected)]),div('today-tasks-heading',todayHeadingField(),draft,b('+',addTodayDraft,'today-heading-add checklist-mobile-submit',{'aria-label':'오늘 할 일 추가',title:'할 일 추가'}),b('완료함'+(completed.length?' ('+completed.length+')':''),()=>todayCompletedDialog(selected),'today-completed-button',{'aria-label':'완료함',title:'성공·실패 결과 '+completed.length+'개 확인'})),todayOutcomeProgress(selected),todayFocusPriorityStrip(selected,priority),list,...(layout.focus?[div('focus-message-slot')]:[]));
+ root.replaceChildren(...[bar].filter(Boolean),...[strategyActiveStrip()].filter(Boolean),...(home?[]:[checklistPanel(selected,'today'),weeklyChecklistPanel(selected),monthlyChecklistPanel(selected)]),div('today-tasks-heading',todayHeadingField(),draft,b('+',addTodayDraft,'today-heading-add checklist-mobile-submit',{'aria-label':'오늘 할 일 추가',title:'할 일 추가'}),b('완료함'+(completed.length?' ('+completed.length+')':''),()=>todayCompletedDialog(selected),'today-completed-button',{'aria-label':'완료함',title:'성공·실패 결과 '+completed.length+'개 확인'})),todayOutcomeProgress(selected),todayFocusPriorityStrip(selected,priority),list,...(layout.focus?[div('focus-message-slot')]:[]));
  root.scrollTop=scroll;pomoExpireNow();pomoRenderView();decorateHomeLayout()
 }
 function categorySelect(value,change){return select(data.categories.map(c=>[c.id,c.name]),value,change,{'aria-label':'분류'})}
@@ -5557,7 +5567,7 @@ function pomoRenameEvent(d,id,initial,name,key){
  if(!text)throw Error('항목 내용을 입력하세요.');
  if(!v||M.calendarNoteKey(d,v)!==key||pomoEventTitle(d,v)!==initial)throw Error('다른 화면에서 항목이 변경되었습니다. 편집을 취소한 후 다시 열어 주세요.');
  if(initial===text)return false;
- if(v.checklistId){const today=M.today(),weekly=isWeeklyCalendarId(v.checklistId);if(weekly?weeklyStart(v.date)<weeklyStart(today):v.date<today)throw Error('지난 체크리스트 제목은 수정할 수 없습니다.');const rule=checklistCalendarRule(d,v);if(!rule)throw Error('연결된 체크리스트를 찾을 수 없습니다.');if(weekly){const id=v.checklistId.slice(7);if(!weeklyRules(d,today).some(x=>x.id===id))throw Error('이번 주 주간 항목을 찾을 수 없습니다.');weeklyWriteRule(d,id,{title:text},today)}else checklistWriteRule(d,v.checklistId,{title:text},today);}else if(v.focusId){const f=focusRecords(d).find(x=>x.id===v.focusId);if(!f)throw Error('연결된 병목을 찾을 수 없습니다.');f.title=text;for(const e of d.calendarEvents)if(e.focusId===f.id)e.title=text}
+ if(v.checklistId){const today=M.today(),weekly=isWeeklyCalendarId(v.checklistId),monthly=isMonthlyCalendarId(v.checklistId);if(monthly?monthlyStart(v.date)<monthlyStart(today):weekly?weeklyStart(v.date)<weeklyStart(today):v.date<today)throw Error('지난 체크리스트 제목은 수정할 수 없습니다.');const rule=checklistCalendarRule(d,v);if(!rule)throw Error('연결된 체크리스트를 찾을 수 없습니다.');if(monthly){const id=v.checklistId.slice(8);if(!monthlyRules(d,today).some(x=>x.id===id))throw Error('이번 달 월간 항목을 찾을 수 없습니다.');monthlyWriteRule(d,id,{title:text},today)}else if(weekly){const id=v.checklistId.slice(7);if(!weeklyRules(d,today).some(x=>x.id===id))throw Error('이번 주 주간 항목을 찾을 수 없습니다.');weeklyWriteRule(d,id,{title:text},today)}else checklistWriteRule(d,v.checklistId,{title:text},today);}else if(v.focusId){const f=focusRecords(d).find(x=>x.id===v.focusId);if(!f)throw Error('연결된 병목을 찾을 수 없습니다.');f.title=text;for(const e of d.calendarEvents)if(e.focusId===f.id)e.title=text}
  else if(v.execId)M.editExecution(d,v.execId,text);
  else v.title=text;
  return true
@@ -5729,7 +5739,7 @@ function calendarAttachControls(n,v){
  if(arrow)n.append(arrow);if(v.execId&&M.executionOutcome(data.executions.find(e=>e.id===v.execId))==='failure'){n.classList.add('cal-execution-failed');n.title+=' · 실패';const label=n.querySelector('.cal-event-main strong,.cal-event-name');if(label)label.prepend('실패 · ')}timetableEventDecorate(n,v)
 }
 function calTitle(v){return pomoEventTitle(data,v)}
-function calendarCategoryInfo(d,v){const e=v?.execId&&d.executions.find(x=>x.id===v.execId),t=e&&M.task(d,e.taskId),actionType=v?M.calendarAction(d,v):null;return {name:v?.checklistId?(isWeeklyCalendarId(v.checklistId)?'주간 체크리스트':'체크리스트'):v?.focusId?'지금 병목':t?d.categories.find(c=>c.id===t.category)?.name||'미분류':v?M.actionStyle(d,actionType)?.name||'독립 일정':'',actionType}}
+function calendarCategoryInfo(d,v){const e=v?.execId&&d.executions.find(x=>x.id===v.execId),t=e&&M.task(d,e.taskId),actionType=v?M.calendarAction(d,v):null;return {name:v?.checklistId?(isMonthlyCalendarId(v.checklistId)?'월간 체크리스트':isWeeklyCalendarId(v.checklistId)?'주간 체크리스트':'체크리스트'):v?.focusId?'지금 병목':t?d.categories.find(c=>c.id===t.category)?.name||'미분류':v?M.actionStyle(d,actionType)?.name||'독립 일정':'',actionType}}
 function calendarCategoryBadge(v,cls='cal-category-badge'){const info=calendarCategoryInfo(data,v);return el('span',{class:cls,'data-action-type':info.actionType,title:info.name},info.name)}
 // Local calendar display preference; independent of TODAY and cloud revisions.
 const calHideDoneKey='life-roadmap:calendar-hide-done:local';
@@ -5741,7 +5751,7 @@ function calendarEventsForDate(date){return visibleCalendarEvents(data,date,calH
 function calendarHideCompletedControl(){
  return el('label',{class:'cal-hide-completed',title:'완료된 일정만 화면에서 숨깁니다. 기록은 삭제되지 않습니다.'},el('input',{type:'checkbox',checked:calHideDone,'aria-label':'캘린더 완료 숨김',onchange:e=>{calHideDone=e.target.checked;try{localStorage.setItem(calHideDoneKey,calHideDone?'1':'0')}catch{}renderCalendar();$('calendar').querySelector('input[aria-label="캘린더 완료 숨김"]')?.focus({preventScroll:true})}}),'완료 숨김')
 }
-function calCheck(v){const rule=v.checklistId?checklistCalendarRule(data,v):null,weekly=isWeeklyCalendarId(v.checklistId);const n=el('input',{type:'checkbox',class:'cal-check',checked:calDone(v),disabled:!!v.checklistId&&(!rule||(!weekly&&rule.source!=='manual')||v.date>M.today()),'aria-label':calTitle(v)+' 완료',title:v.checklistId?(weekly?'배정된 일정 완료 · 주간 실적은 별도 관리':rule?.source==='manual'?'데일리 체크리스트와 완료 연동':'연동된 기록으로 자동 완료'):v.focusId?'병목 작업 시간 완료 · 병목 자체는 유지':v.execId?'TODAY와 완료 연동':'독립 일정 완료',onchange:()=>run(()=>M.calToggle(data,v))});if(v.execId&&M.executionOutcome(data.executions.find(e=>e.id===v.execId))==='failure'){n.indeterminate=true;n.setAttribute('aria-label',calTitle(v)+' 실패 · 평가 취소');n.title='TODAY 실패 · 클릭하면 미선택으로 돌아갑니다.'}n.addEventListener('click',e=>e.stopPropagation());n.addEventListener('pointerdown',e=>e.stopPropagation());return n}
+function calCheck(v){const rule=v.checklistId?checklistCalendarRule(data,v):null,weekly=isPeriodCalendarId(v.checklistId);const n=el('input',{type:'checkbox',class:'cal-check',checked:calDone(v),disabled:!!v.checklistId&&(!rule||(!weekly&&rule.source!=='manual')||v.date>M.today()),'aria-label':calTitle(v)+' 완료',title:v.checklistId?(weekly?'배정된 일정 완료 · 체크리스트 실적은 별도 관리':rule?.source==='manual'?'데일리 체크리스트와 완료 연동':'연동된 기록으로 자동 완료'):v.focusId?'병목 작업 시간 완료 · 병목 자체는 유지':v.execId?'TODAY와 완료 연동':'독립 일정 완료',onchange:()=>run(()=>M.calToggle(data,v))});if(v.execId&&M.executionOutcome(data.executions.find(e=>e.id===v.execId))==='failure'){n.indeterminate=true;n.setAttribute('aria-label',calTitle(v)+' 실패 · 평가 취소');n.title='TODAY 실패 · 클릭하면 미선택으로 돌아갑니다.'}n.addEventListener('click',e=>e.stopPropagation());n.addEventListener('pointerdown',e=>e.stopPropagation());return n}
 function calDateLabel(date){return date.slice(0,4)+'년 '+Number(date.slice(5,7))+'월 '+Number(date.slice(8,10))+'일'}
 function calTimeInput(minutes){const opts=[];for(let m=0;m<=1440;m+=5)opts.push([String(m),M.calTime(m)]);if(!opts.some(o=>o[0]===String(minutes)))opts.push([String(minutes),M.calTime(minutes)]);opts.sort((a,b)=>Number(a[0])-Number(b[0]));return select(opts,String(minutes),()=>{})}
 function calendarMemoEditor(onChange=null){
@@ -5780,7 +5790,7 @@ function checklistCalendarDialog({id=null,checklistId=null,date=selected,start=5
  const key=M.cellNoteKey('checklist:'+checklistId),memo=calendarMemoEditor();memo.switchTo(key);
  const actions=[b('저장',()=>run(()=>{const v=scheduleChecklistCalendar(data,checklistId,dt.value,Number(st.value),Number(en.value),!timed.checked,old?.id||null);memo.commit(v,key);selected=v.date;close()}),'primary')];
  if(old)actions.unshift(b('시간 배정 해제',()=>run(()=>{selected=returnChecklistCalendar(data,old.id);close()}),'',{title:'체크리스트와 완료 기록 및 메모 유지'}));
- dialog((isWeeklyCalendarId(checklistId)?'주간 체크리스트':'데일리 체크리스트')+' · 시간 배정',[el('strong',{},name),div('focus-cal-time-fields',dt,el('label',{},timed,' 시간 지정')),times,memo.root],actions);anchorCalendarPopup(anchor);queueCalendarFit()
+ dialog((isMonthlyCalendarId(checklistId)?'월간 체크리스트':isWeeklyCalendarId(checklistId)?'주간 체크리스트':'데일리 체크리스트')+' · 시간 배정',[el('strong',{},name),div('focus-cal-time-fields',dt,el('label',{},timed,' 시간 지정')),times,memo.root],actions);anchorCalendarPopup(anchor);queueCalendarFit()
 }
 function calDialog({id=null,execId=null,date=selected,start=540,end=570,allDay=false,anchor=null}={}){
  const old=id&&data.calendarEvents.find(x=>x.id===id),locked=!!(id||execId);if(old?.checklistId){checklistCalendarDialog({id,anchor});return}if(old?.focusId){focusCalendarDialog({id,anchor});return}if(old){execId=old.execId;date=old.date;start=old.start;end=old.end;allDay=!!old.allDay}
@@ -5998,9 +6008,9 @@ for(const destination of ['bank']){
  target.addEventListener('drop',ev=>{if(!M.workspaceLayout(data.settings).calendar||!isCalendarDrag(ev))return;const targetEvent=data.calendarEvents.find(x=>x.id===calendarDragId(ev));if(targetEvent?.checklistId){ev.preventDefault();ev.stopImmediatePropagation();calDragEvent=null;dragClear();toast('체크리스트 일정은 체크리스트에서 관리하세요.');return}ev.preventDefault();ev.stopImmediatePropagation();const id=calendarDragId(ev);calDragEvent=null;dragClear();target.querySelector('.workspace-return')?.classList.remove('dropzone');run(()=>{const result=M.returnCalendar(data,id,destination);if(destination==='today'){selected=result.date;if(data.settings.todayFilter!==null&&result.category&&!data.settings.todayFilter.includes(result.category))data.settings.todayFilter=[...data.settings.todayFilter,result.category];if(data.executions.find(e=>e.taskId===result.taskId&&e.date===result.date)?.doneAt)data.settings.hideDone=false}else revealBank(result.category);toast(destination==='today'?'시간 배정만 해제했습니다.':'미완료 할 일을 창고로 반환했습니다.')})},true)
 }
 function calDrop(node,date,timeFrom,mode='timed'){
- node.addEventListener('dragover',ev=>{if(dragged||dragBank||calDragEvent||ev.dataTransfer.types.includes('application/x-roadmap-bank')||ev.dataTransfer.types.includes('application/x-roadmap-execution')||ev.dataTransfer.types.includes('application/x-roadmap-calendar')||ev.dataTransfer.types.includes('application/x-roadmap-focus')||checklistDrag||weeklyChecklistDrag||ev.dataTransfer.types.includes('application/x-roadmap-checklist')||ev.dataTransfer.types.includes('application/x-roadmap-weekly-checklist')){ev.preventDefault();node.classList.add('drop-target')}});
+ node.addEventListener('dragover',ev=>{if(dragged||dragBank||calDragEvent||ev.dataTransfer.types.includes('application/x-roadmap-bank')||ev.dataTransfer.types.includes('application/x-roadmap-execution')||ev.dataTransfer.types.includes('application/x-roadmap-calendar')||ev.dataTransfer.types.includes('application/x-roadmap-focus')||checklistDrag||weeklyChecklistDrag||monthlyChecklistDrag||ev.dataTransfer.types.includes('application/x-roadmap-checklist')||ev.dataTransfer.types.includes('application/x-roadmap-weekly-checklist')||ev.dataTransfer.types.includes('application/x-roadmap-monthly-checklist')){ev.preventDefault();node.classList.add('drop-target')}});
  node.addEventListener('dragleave',ev=>{if(!node.contains(ev.relatedTarget))node.classList.remove('drop-target')});
- node.addEventListener('drop',ev=>{ev.preventDefault();ev.stopPropagation();node.classList.remove('drop-target');let item=checklistDrag,weeklyItem=weeklyChecklistDrag;try{item=item||JSON.parse(ev.dataTransfer.getData('application/x-roadmap-checklist')||'null')}catch{}try{weeklyItem=weeklyItem||JSON.parse(ev.dataTransfer.getData('application/x-roadmap-weekly-checklist')||'null')}catch{}if(weeklyItem?.id)item={id:weeklyCalendarId(weeklyItem.id)};if(item?.id){const old=checklistCalendarEvent(data,item.id,date),rule=checklistCalendarRule(data,{checklistId:item.id,date}),allDay=mode==='allDay'||(mode==='month'?(old?!!old.allDay:true):false),duration=old?old.end-old.start:!isWeeklyCalendarId(item.id)&&rule?.unit==='minutes'?Math.max(15,Math.min(1440,Math.ceil(rule.target/15)*15)):30,minute=Math.max(0,Math.min(1440-duration,timeFrom?timeFrom(ev):old?.start??540));checklistDrag=null;weeklyChecklistDrag=null;calDragEvent=null;dragClear();run(()=>{scheduleChecklistCalendar(data,item.id,date,minute,minute+duration,allDay);selected=date});return}const focusId=ev.dataTransfer.getData('application/x-roadmap-focus');if(focusId){const old=focusCalendarEvent(data,focusId),allDay=mode==='allDay'||(mode==='month'?(old?!!old.allDay:true):false),duration=old?old.end-old.start:30,minute=Math.max(0,Math.min(1440-duration,timeFrom?timeFrom(ev):old?.start??540));dragClear();calDragEvent=null;run(()=>{scheduleFocusCalendar(data,focusId,date,minute,minute+duration,allDay);selected=date});return}const eventId=calendarDragId(ev),eid=dragged||ev.dataTransfer.getData('application/x-roadmap-execution'),bankId=dragBank||ev.dataTransfer.getData('application/x-roadmap-bank'),old=eventId?data.calendarEvents.find(x=>x.id===eventId):data.calendarEvents.find(x=>x.execId===eid);const bankExec=bankId&&data.executions.find(x=>x.taskId===bankId&&!x.doneAt),prior=old||(bankExec&&data.calendarEvents.find(x=>x.execId===bankExec.id));const allDay=mode==='allDay'||(mode==='month'?(prior?!!prior.allDay:true):false);let minute=timeFrom?timeFrom(ev):prior?.start??540;if(eventId&&timeFrom)minute-=calDragEvent?.offset||0;const duration=prior?prior.end-prior.start:30;minute=Math.max(0,Math.min(1440-duration,minute));calDragEvent=null;dragClear();if(!old&&!eid&&!bankId)return;run(()=>{if(old?.checklistId){scheduleChecklistCalendar(data,old.checklistId,date,minute,minute+duration,allDay,old.id);selected=date;return}const v=bankId&&!eventId&&!eid?M.scheduleBank(data,bankId,date,minute,allDay):M.calSet(data,{id:old?.id,execId:old?.execId||eid||null,title:old?.title||'',date,start:minute,end:minute+duration,allDay});const e=v.execId&&data.executions.find(x=>x.id===v.execId),t=e&&M.task(data,e.taskId);if(t&&data.settings.todayFilter!==null&&!data.settings.todayFilter.includes(t.category))data.settings.todayFilter=[...data.settings.todayFilter,t.category];selected=date})})
+ node.addEventListener('drop',ev=>{ev.preventDefault();ev.stopPropagation();node.classList.remove('drop-target');let item=checklistDrag,weeklyItem=weeklyChecklistDrag,monthlyItem=monthlyChecklistDrag;try{item=item||JSON.parse(ev.dataTransfer.getData('application/x-roadmap-checklist')||'null')}catch{}try{weeklyItem=weeklyItem||JSON.parse(ev.dataTransfer.getData('application/x-roadmap-weekly-checklist')||'null')}catch{}try{monthlyItem=monthlyItem||JSON.parse(ev.dataTransfer.getData('application/x-roadmap-monthly-checklist')||'null')}catch{}if(monthlyItem?.id)item={id:monthlyCalendarId(monthlyItem.id)};else if(weeklyItem?.id)item={id:weeklyCalendarId(weeklyItem.id)};if(item?.id){const old=checklistCalendarEvent(data,item.id,date),rule=checklistCalendarRule(data,{checklistId:item.id,date}),allDay=mode==='allDay'||(mode==='month'?(old?!!old.allDay:true):false),duration=old?old.end-old.start:!isPeriodCalendarId(item.id)&&rule?.unit==='minutes'?Math.max(15,Math.min(1440,Math.ceil(rule.target/15)*15)):30,minute=Math.max(0,Math.min(1440-duration,timeFrom?timeFrom(ev):old?.start??540));checklistDrag=null;weeklyChecklistDrag=null;monthlyChecklistDrag=null;calDragEvent=null;dragClear();run(()=>{scheduleChecklistCalendar(data,item.id,date,minute,minute+duration,allDay);selected=date});return}const focusId=ev.dataTransfer.getData('application/x-roadmap-focus');if(focusId){const old=focusCalendarEvent(data,focusId),allDay=mode==='allDay'||(mode==='month'?(old?!!old.allDay:true):false),duration=old?old.end-old.start:30,minute=Math.max(0,Math.min(1440-duration,timeFrom?timeFrom(ev):old?.start??540));dragClear();calDragEvent=null;run(()=>{scheduleFocusCalendar(data,focusId,date,minute,minute+duration,allDay);selected=date});return}const eventId=calendarDragId(ev),eid=dragged||ev.dataTransfer.getData('application/x-roadmap-execution'),bankId=dragBank||ev.dataTransfer.getData('application/x-roadmap-bank'),old=eventId?data.calendarEvents.find(x=>x.id===eventId):data.calendarEvents.find(x=>x.execId===eid);const bankExec=bankId&&data.executions.find(x=>x.taskId===bankId&&!x.doneAt),prior=old||(bankExec&&data.calendarEvents.find(x=>x.execId===bankExec.id));const allDay=mode==='allDay'||(mode==='month'?(prior?!!prior.allDay:true):false);let minute=timeFrom?timeFrom(ev):prior?.start??540;if(eventId&&timeFrom)minute-=calDragEvent?.offset||0;const duration=prior?prior.end-prior.start:30;minute=Math.max(0,Math.min(1440-duration,minute));calDragEvent=null;dragClear();if(!old&&!eid&&!bankId)return;run(()=>{if(old?.checklistId){scheduleChecklistCalendar(data,old.checklistId,date,minute,minute+duration,allDay,old.id);selected=date;return}const v=bankId&&!eventId&&!eid?M.scheduleBank(data,bankId,date,minute,allDay):M.calSet(data,{id:old?.id,execId:old?.execId||eid||null,title:old?.title||'',date,start:minute,end:minute+duration,allDay});const e=v.execId&&data.executions.find(x=>x.id===v.execId),t=e&&M.task(data,e.taskId);if(t&&data.settings.todayFilter!==null&&!data.settings.todayFilter.includes(t.category))data.settings.todayFilter=[...data.settings.todayFilter,t.category];selected=date})})
 }
 /* V3.28: focused schedule blocks, keyboard deletion and two-edge resize. */
 let calSelectedEventId=null;
@@ -6188,7 +6198,7 @@ function placeHomeModules(l){
 function renderHomeChecklist(home){
  const root=$('home-checklist-panel');if(!home){root.hidden=true;root.replaceChildren();return}
  const check=checklistPanel(selected,'today');
- root.replaceChildren(check,weeklyChecklistPanel(selected))
+ root.replaceChildren(check,weeklyChecklistPanel(selected),monthlyChecklistPanel(selected))
 }
 function clearHomeDropMarks(){for(const n of document.querySelectorAll('.home-drop-target,.home-drop-before,.home-drop-after,.home-drop-vertical-before,.home-drop-vertical-after'))n.classList.remove('home-drop-target','home-drop-before','home-drop-after','home-drop-vertical-before','home-drop-vertical-after')}
 function finishHomeDrag(){homeLayoutDrag=null;clearHomeDropMarks();$('shell').classList.remove('home-layout-dragging')}
@@ -7506,7 +7516,7 @@ function checklistCleanRule(v){
  const source=STRATEGY_SOURCES.some(([k])=>k===v.source)?v.source:'manual',unit=source==='production'?'minutes':source.startsWith('upload:')?'count':['check','minutes','count'].includes(v.unit)?v.unit:'check';
  const title=strategyText(v.title),target=unit==='check'?1:Number(v.target),days=[...new Set(Array.isArray(v.days)?v.days:STRATEGY_DAYS)].filter(x=>Number.isInteger(x)&&x>=0&&x<=6).sort((a,b)=>a-b);
  if(!title||!Number.isSafeInteger(target)||target<1||target>(unit==='minutes'?1440:9999)||!days.length)throw Error('항목명, 목표, 반복 요일을 확인하세요.');
- return {title,source,unit,target,days,order:Number.isFinite(v.order)?v.order:0,archived:!!v.archived}
+ return {title,category:strategyText(v.category,80),categoryId:strategyText(v.categoryId,120),source,unit,target,days,order:Number.isFinite(v.order)?v.order:0,archived:!!v.archived}
 }
 function checklistVersion(rule,date){const versions=strategyMap(rule?.versions),key=Object.keys(versions).filter(k=>M.calDateOK(k)&&k<=date).sort().at(-1);return key?versions[key]:null}
 function checklistRules(d,date,includeArchived=false,scheduledOnly=true){
@@ -7532,11 +7542,14 @@ function checklistReorder(d,id,target,after=false,date=M.today()){
 /* Weekly calendar links share the existing checklistId field without altering its schema. */
 function weeklyCalendarId(id){return 'weekly:'+id}
 function isWeeklyCalendarId(id){return typeof id==='string'&&id.startsWith('weekly:')}
-function checklistCalendarRule(d,v){if(!v?.checklistId)return null;return isWeeklyCalendarId(v.checklistId)?weeklyRules(d,v.date).find(x=>x.id===v.checklistId.slice(7))||null:checklistRules(d,v.date).find(x=>x.id===v.checklistId)||null}
+function monthlyCalendarId(id){return 'monthly:'+id}
+function isMonthlyCalendarId(id){return typeof id==='string'&&id.startsWith('monthly:')}
+function isPeriodCalendarId(id){return isWeeklyCalendarId(id)||isMonthlyCalendarId(id)}
+function checklistCalendarRule(d,v){if(!v?.checklistId)return null;return isMonthlyCalendarId(v.checklistId)?monthlyRules(d,v.date).find(x=>x.id===v.checklistId.slice(8))||null:isWeeklyCalendarId(v.checklistId)?weeklyRules(d,v.date).find(x=>x.id===v.checklistId.slice(7))||null:checklistRules(d,v.date).find(x=>x.id===v.checklistId)||null}
 function checklistCalendarEvent(d,id,date){return (d.calendarEvents||[]).find(v=>v.checklistId===id&&v.date===date)}
-function checklistCalendarDone(d,v,active=null,now=Date.now()){if(isWeeklyCalendarId(v.checklistId))return !!v.doneAt;const x=checklistCalendarRule(d,v)||checklistRules(d,v.date,true,false).find(x=>x.id===v.checklistId);return x?checklistOutcome(d,x,v.date,active,now)==='success':!!v.doneAt}
+function checklistCalendarDone(d,v,active=null,now=Date.now()){if(isPeriodCalendarId(v.checklistId))return !!v.doneAt;const x=checklistCalendarRule(d,v)||checklistRules(d,v.date,true,false).find(x=>x.id===v.checklistId);return x?checklistOutcome(d,x,v.date,active,now)==='success':!!v.doneAt}
 function scheduleChecklistCalendar(d,id,date,start,end,allDay=false,moveId=null){
- const rule=checklistCalendarRule(d,{checklistId:id,date});if(!rule)throw Error(isWeeklyCalendarId(id)?'이 주에 등록된 주간 체크리스트 항목이 아닙니다.':'이 날짜에 반복하도록 설정된 체크리스트 항목이 아닙니다.');
+ const rule=checklistCalendarRule(d,{checklistId:id,date});if(!rule)throw Error(isMonthlyCalendarId(id)?'이 달에 등록된 월간 체크리스트 항목이 아닙니다.':isWeeklyCalendarId(id)?'이 주에 등록된 주간 체크리스트 항목이 아닙니다.':'이 날짜에 반복하도록 설정된 체크리스트 항목이 아닙니다.');
  const existing=checklistCalendarEvent(d,id,date),moving=moveId?(d.calendarEvents||[]).find(v=>v.id===moveId&&v.checklistId===id):null;
  if(moveId&&!moving)throw Error('배정된 체크리스트를 찾을 수 없습니다.');
  if(existing&&moving&&existing.id!==moving.id)throw Error('이 날짜에 이미 시간 배정된 체크리스트입니다.');
@@ -7548,7 +7561,7 @@ function returnChecklistCalendar(d,id){
 }
 function checklistToggleCalendar(d,v,today=M.today()){
  const x=checklistCalendarRule(d,v);if(!x||v.date>today)throw Error('이 항목은 직접 완료 처리할 수 없습니다.');
- if(isWeeklyCalendarId(v.checklistId)){v.doneAt=v.doneAt?null:new Date().toISOString();return}
+ if(isPeriodCalendarId(v.checklistId)){v.doneAt=v.doneAt?null:new Date().toISOString();return}
  if(x.source!=='manual')throw Error('이 항목은 직접 완료 처리할 수 없습니다.');
  checklistSetOutcome(d,x.id,v.date,checklistCalendarDone(d,v)?'pending':'success',today)
 }
@@ -7595,8 +7608,8 @@ function checklistPeriod(d,end,days,active=null,now=Date.now()){
 function checklistUnit(x){return x.unit==='minutes'?'분':x.unit==='count'?'개':''}
 function checklistCaption(x){return x.unit==='check'?checklistOutcomeLabel(x.outcome):x.actual+'/'+x.target+checklistUnit(x)}
 const STRATEGY_VIEW_KEY='life-roadmap:strategy-view:local';
-let checklistFold={today:false,timer:true,weekly:true},strategyDragId=null,checklistDrag=null,checklistDraft='',checklistAdding=false,strategyBackupPromise=null,strategyLiveMinute=-1;
-try{const v=JSON.parse(localStorage.getItem(STRATEGY_VIEW_KEY)||'{}');if(v.fold&&typeof v.fold==='object')checklistFold={today:!!v.fold.today,timer:v.fold.timer!==false,weekly:v.fold.weekly!==false}}catch{}
+let checklistFold={today:false,timer:true,weekly:true,monthly:true},strategyDragId=null,checklistDrag=null,checklistDraft='',checklistCategoryDraft={},checklistAdding=false,strategyBackupPromise=null,strategyLiveMinute=-1;
+try{const v=JSON.parse(localStorage.getItem(STRATEGY_VIEW_KEY)||'{}');if(v.fold&&typeof v.fold==='object')checklistFold={today:!!v.fold.today,timer:v.fold.timer!==false,weekly:v.fold.weekly!==false,monthly:v.fold.monthly!==false}}catch{}
 function strategyViewSave(){try{localStorage.setItem(STRATEGY_VIEW_KEY,JSON.stringify({road:'road',fold:checklistFold}))}catch{}}
 function strategyBackup(raw){if(!strategyBackupPromise)strategyBackupPromise=(async()=>{const rows=await recoveryList();if(!rows.some(x=>x.kind==='pre-v2.83'))await recoveryWrite(raw,'pre-v2.83')})().catch(e=>{strategyBackupPromise=null;throw e});return strategyBackupPromise}
 async function strategyChange(fn,after=null,render=true){
@@ -7715,19 +7728,29 @@ function strategyActiveStrip(){return null}
 function strategyCheckExamples(after=null){return strategyChange(()=>{if(checklistRules(data,M.today(),true,false).length||Object.keys(strategyData(data).rules).length)throw Error('기존 체크리스트가 있습니다.');STRATEGY_CHECK_EXAMPLES.forEach(([title,source,unit,target],i)=>checklistWriteRule(data,detailId(),{title,source,unit,target,days:STRATEGY_DAYS,order:i+1,archived:false}))},after)}
 function checklistEditDialog(id=null,back=checklistSettingsDialog){
  const today=M.today(),initial=id?checklistVersion(strategyData(data).rules[id],today):null;if(id&&!initial){toast('항목을 찾을 수 없습니다.');return}
- const title=el('input',{type:'text',value:initial?.title||'',maxlength:500,placeholder:'매일 반복할 행동','aria-label':'체크리스트 이름'}),source=select(STRATEGY_SOURCES,initial?.source||'manual',()=>sync(),{'aria-label':'기록 방식'}),unit=select([['check','성공/실패'],['minutes','분'],['count','개']],initial?.unit||'check',()=>sync(),{'aria-label':'목표 단위'}),target=el('input',{type:'number',min:1,max:9999,step:1,value:String(initial?.target||1),'aria-label':'목표 수량'});
+ const category=weeklyCategorySelect(data,initial||{},'데일리 카테고리',()=>{}),title=el('input',{type:'text',value:initial?.title||'',maxlength:500,placeholder:'매일 반복할 행동','aria-label':'체크리스트 이름'}),source=select(STRATEGY_SOURCES,initial?.source||'manual',()=>sync(),{'aria-label':'기록 방식'}),unit=select([['check','성공/실패'],['minutes','분'],['count','개']],initial?.unit||'check',()=>sync(),{'aria-label':'목표 단위'}),target=el('input',{type:'number',min:1,max:9999,step:1,value:String(initial?.target||1),'aria-label':'목표 수량'});
  const days=STRATEGY_DAYS.map(day=>el('input',{type:'checkbox',checked:(initial?.days||STRATEGY_DAYS).includes(day),'aria-label':STRATEGY_WEEKDAYS[day]}));
  function sync(){if(source.value==='production')unit.value='minutes';else if(source.value.startsWith('upload:'))unit.value='count';unit.disabled=source.value!=='manual';target.disabled=unit.value==='check';if(target.disabled)target.value='1';target.max=unit.value==='minutes'?'1440':'9999'}sync();
- const form=div('strategy-form',el('label',{},'항목명',title),el('label',{},'기록 방식',source),div('strategy-form-row',el('label',{},'목표',target),el('label',{},'단위',unit)),div('strategy-repeat-head',el('strong',{},'반복 요일'),b('매일',()=>days.forEach(x=>x.checked=true)),b('평일',()=>days.forEach((x,i)=>x.checked=i>=1&&i<=5))),div('strategy-weekdays',...days.map((x,i)=>el('label',{},x,STRATEGY_WEEKDAYS[i]))),span('muted','변경된 목표는 오늘부터 적용됩니다. 과거 날짜의 목표는 유지됩니다.'));
- const save=b('저장',()=>{try{const rule=checklistCleanRule({title:title.value,source:source.value,unit:unit.value,target:target.value,days:days.flatMap((x,i)=>x.checked?[i]:[]),archived:false,order:initial?.order});strategyChange(()=>{if(id&&JSON.stringify(checklistVersion(strategyData(data).rules[id],today))!==JSON.stringify(initial))throw Error('다른 화면에서 항목이 변경되었습니다. 다시 열어 주세요.');const {order,...rest}=rule;checklistWriteRule(data,id||detailId(),rest,today)},back)}catch(e){toast(e.message)}},'primary');
+ const form=div('strategy-form',el('label',{},'카테고리',category),el('label',{},'항목명',title),el('label',{},'기록 방식',source),div('strategy-form-row',el('label',{},'목표',target),el('label',{},'단위',unit)),div('strategy-repeat-head',el('strong',{},'반복 요일'),b('매일',()=>days.forEach(x=>x.checked=true)),b('평일',()=>days.forEach((x,i)=>x.checked=i>=1&&i<=5))),div('strategy-weekdays',...days.map((x,i)=>el('label',{},x,STRATEGY_WEEKDAYS[i]))),span('muted','변경된 목표는 오늘부터 적용됩니다. 과거 날짜의 목표는 유지됩니다.'));
+ const save=b('저장',()=>{try{const rule=checklistCleanRule({title:title.value,...weeklyCategoryPatch(data,category.value,initial||{}),source:source.value,unit:unit.value,target:target.value,days:days.flatMap((x,i)=>x.checked?[i]:[]),archived:false,order:initial?.order});strategyChange(()=>{if(id&&JSON.stringify(checklistVersion(strategyData(data).rules[id],today))!==JSON.stringify(initial))throw Error('다른 화면에서 항목이 변경되었습니다. 다시 열어 주세요.');const {order,...rest}=rule;checklistWriteRule(data,id||detailId(),rest,today)},back)}catch(e){toast(e.message)}},'primary');
  dialog(id?'체크리스트 설정':'체크리스트 추가',[form],[save],back)
 }
 function checklistSettingsDialog(){
  const today=M.today(),items=checklistRules(data,today,false,false),archived=checklistRules(data,today,true,false).filter(x=>x.archived),list=div('strategy-manage-list');
- for(const [i,x] of items.entries())list.append(div('strategy-manage-row',div('strategy-manage-main',el('strong',{},x.title),span('muted',(x.unit==='check'?'성공/실패':x.target+checklistUnit(x))+' · '+(x.days.length===7?'매일':x.days.map(v=>STRATEGY_WEEKDAYS[v]).join(' '))+' · '+(STRATEGY_SOURCES.find(([k])=>k===x.source)?.[1]||''))),b('↑',()=>strategyChange(()=>checklistMove(data,x.id,-1),checklistSettingsDialog),'',{disabled:i===0}),b('↓',()=>strategyChange(()=>checklistMove(data,x.id,1),checklistSettingsDialog),'',{disabled:i===items.length-1}),b('수정',()=>checklistEditDialog(x.id)),b('보관',()=>{if(!confirm('오늘부터 이 항목을 보관할까요? 이전 날짜 기록은 유지됩니다.'))return;strategyChange(()=>checklistWriteRule(data,x.id,{archived:true}),checklistSettingsDialog)})));
+ for(const [i,x] of items.entries())list.append(div('strategy-manage-row',div('strategy-manage-main',el('strong',{},weeklyLabel(x)),span('muted',(x.unit==='check'?'성공/실패':x.target+checklistUnit(x))+' · '+(x.days.length===7?'매일':x.days.map(v=>STRATEGY_WEEKDAYS[v]).join(' '))+' · '+(STRATEGY_SOURCES.find(([k])=>k===x.source)?.[1]||''))),b('↑',()=>strategyChange(()=>checklistMove(data,x.id,-1),checklistSettingsDialog),'',{disabled:i===0}),b('↓',()=>strategyChange(()=>checklistMove(data,x.id,1),checklistSettingsDialog),'',{disabled:i===items.length-1}),b('수정',()=>checklistEditDialog(x.id)),b('보관',()=>{if(!confirm('오늘부터 이 항목을 보관할까요? 이전 날짜 기록은 유지됩니다.'))return;strategyChange(()=>checklistWriteRule(data,x.id,{archived:true}),checklistSettingsDialog)})));
  if(!items.length)list.append(div('empty','체크리스트 항목이 없습니다.'));
- const old=archived.length?el('details',{},el('summary',{},'보관 항목 ('+archived.length+')'),...archived.map(x=>div('strategy-manage-row',span('',x.title),b('복구',()=>strategyChange(()=>checklistWriteRule(data,x.id,{archived:false}),checklistSettingsDialog))))):null;
+ const old=archived.length?el('details',{},el('summary',{},'보관 항목 ('+archived.length+')'),...archived.map(x=>div('strategy-manage-row',span('',weeklyLabel(x)),b('복구',()=>strategyChange(()=>checklistWriteRule(data,x.id,{archived:false}),checklistSettingsDialog))))):null;
  dialog('데일리 체크리스트 설정',[list,old,div('strategy-settings-actions',b('+ 항목 추가',()=>checklistEditDialog()))],[])
+}
+function dailyCategorySelect(x,date,editable){
+ const field=weeklyCategorySelect(data,x,'데일리 카테고리 수정',async patch=>{
+  const live=checklistRules(data,date).find(v=>v.id===x.id);
+  if(!live||!persistence||document.body.classList.contains('mobile-screen-locked')||date!==M.today()){if(live)weeklySyncCategoryControl(field,data,live);return}
+  if(live.category===patch.category&&live.categoryId===patch.categoryId)return;
+  await strategyChange(()=>{if(date!==M.today())throw Error('오늘 화면을 다시 열어 주세요.');checklistWriteRule(data,x.id,patch,date)},()=>checklistLiveTick(true),false);
+  const current=checklistRules(data,date).find(v=>v.id===x.id);if(current)weeklySyncCategoryControl(field,data,current)
+ },!editable);
+ field.classList.add('daily-category-field');return field
 }
 function checklistInlineTitle(x,date){
  const edit=date===M.today()&&!document.body.classList.contains('mobile-screen-locked'),field=edit?el('input',{class:'checklist-title checklist-inline-title',value:x.title,maxlength:500,'aria-label':x.title+' 이름 수정',spellcheck:'false',title:'클릭하여 이름 수정 · Shift+Enter 줄바꿈'}):el('div',{class:'checklist-title',title:x.title},x.title);let before=null;
@@ -7737,48 +7760,49 @@ function checklistInlineTitle(x,date){
 }
 /* V3.15: insert a checklist item relative to stable neighbor IDs. */
 function checklistInsertAt(d,mode,title,anchor,date,today=M.today(),category={}){
- const weekly=mode==='weekly',period=weekly?weeklyStart(date):date,current=weekly?weeklyStart(today):today;
+ const weekly=mode==='weekly',monthly=mode==='monthly',period=monthly?monthlyStart(date):weekly?weeklyStart(date):date,current=monthly?monthlyStart(today):weekly?weeklyStart(today):today;
  if(!period||period!==current)throw Error('현재 날짜의 체크리스트에 추가할 수 있습니다.');
- const items=weekly?weeklyRules(d,date):checklistRules(d,date),before=items.find(x=>x.id===anchor.beforeId),after=items.find(x=>x.id===anchor.afterId);
+ const items=monthly?monthlyRules(d,date):weekly?weeklyRules(d,date):checklistRules(d,date),before=items.find(x=>x.id===anchor.beforeId),after=items.find(x=>x.id===anchor.afterId);
  if((anchor.beforeId||anchor.afterId)&&!before&&!after)throw Error('삽입할 위치가 변경되었습니다. 다른 + 버튼을 눌러 주세요.');
  const id=detailId();
- if(weekly){weeklyWriteRule(d,id,{title,...category,source:'manual',unit:'count',target:1,archived:false},date);if(before)weeklyReorder(d,id,before.id,false,date,today);else if(after)weeklyReorder(d,id,after.id,true,date,today)}
- else{checklistWriteRule(d,id,{title,source:'manual',unit:'check',target:1,days:STRATEGY_DAYS,archived:false},date);if(before)checklistReorder(d,id,before.id,false,date);else if(after)checklistReorder(d,id,after.id,true,date)}
+ if(monthly){monthlyWriteRule(d,id,{title,...category,source:'manual',unit:'count',target:1,archived:false},date);if(before)monthlyReorder(d,id,before.id,false,date,today);else if(after)monthlyReorder(d,id,after.id,true,date,today)}
+ else if(weekly){weeklyWriteRule(d,id,{title,...category,source:'manual',unit:'count',target:1,archived:false},date);if(before)weeklyReorder(d,id,before.id,false,date,today);else if(after)weeklyReorder(d,id,after.id,true,date,today)}
+ else{checklistWriteRule(d,id,{title,...category,source:'manual',unit:'check',target:1,days:STRATEGY_DAYS,archived:false},date);if(before)checklistReorder(d,id,before.id,false,date);else if(after)checklistReorder(d,id,after.id,true,date)}
  return id
 }
-const checklistInsertDrafts={today:null,timer:null,weekly:null},checklistInsertAdding=new Set();
+const checklistInsertDrafts={today:null,timer:null,weekly:null,monthly:null},checklistInsertAdding=new Set();
 function checklistInsertIndex(items,draft){const before=items.findIndex(x=>x.id===draft.beforeId);if(before>=0)return before;const after=items.findIndex(x=>x.id===draft.afterId);return after>=0?after+1:items.length}
 function checklistInsertGap(items,index,date,mode){
- const weekly=mode==='weekly',period=weekly?weeklyStart(date):date,beforeId=items[index]?.id||null,afterId=items[index-1]?.id||null,draft=checklistInsertDrafts[mode],open=draft?.period===period&&checklistInsertIndex(items,draft)===index;
+ const weekly=mode==='weekly',monthly=mode==='monthly',period=monthly?monthlyStart(date):weekly?weeklyStart(date):date,beforeId=items[index]?.id||null,afterId=items[index-1]?.id||null,draft=checklistInsertDrafts[mode],open=draft?.period===period&&checklistInsertIndex(items,draft)===index;
  const gap=el('div',{class:'checklist-insert-gap'+(index===0?' is-first':index===items.length?' is-last':'')+(open?' is-open':''),'data-insert-index':index});
- const editable=()=>persistence&&!document.body.classList.contains('mobile-screen-locked')&&(weekly?weeklyStart(M.today()):M.today())===period;
- const kind=weekly?'주간':'데일리',label=index===0?'맨 앞에 '+kind+' 항목 추가':index===items.length?'맨 뒤에 '+kind+' 항목 추가':index+'번과 '+(index+1)+'번 사이에 '+kind+' 항목 추가';
+ const editable=()=>persistence&&!document.body.classList.contains('mobile-screen-locked')&&(monthly?monthlyStart(M.today()):weekly?weeklyStart(M.today()):M.today())===period;
+ const kind=monthly?'월간':weekly?'주간':'데일리',label=index===0?'맨 앞에 '+kind+' 항목 추가':index===items.length?'맨 뒤에 '+kind+' 항목 추가':index+'번과 '+(index+1)+'번 사이에 '+kind+' 항목 추가';
  function redraw(focus=false){const host=gap.parentElement;if(!host)return;for(const node of [...host.querySelectorAll(':scope > .checklist-insert-gap')])node.replaceWith(checklistInsertGap(items,Number(node.dataset.insertIndex),date,mode));if(focus){const field=host.querySelector('.checklist-insert-form textarea');field?.focus({preventScroll:true});field?.scrollIntoView({block:'nearest',inline:'nearest'})}}
- if(!open){gap.append(b('+',()=>{if(!editable()||checklistInsertAdding.has(mode))return;checklistInsertDrafts[mode]={period,beforeId,afterId,text:draft?.period===period?draft.text:'',...(weekly?{category:draft?.period===period?draft.category||'':'',categoryId:draft?.period===period?draft.categoryId||'':''}:{})};redraw(true)},'checklist-insert-plus',{'aria-label':label,title:label}));}
+ if(!open){gap.append(b('+',()=>{if(!editable()||checklistInsertAdding.has(mode))return;checklistInsertDrafts[mode]={period,beforeId,afterId,text:draft?.period===period?draft.text:'',category:draft?.period===period?draft.category||'':'',categoryId:draft?.period===period?draft.categoryId||'':''};redraw(true)},'checklist-insert-plus',{'aria-label':label,title:label}));}
  else{
-  const field=el('input',{type:'text',class:weekly?'weekly-action-field':'',maxlength:500,value:draft.text,placeholder:weekly?'이번 주 실행 내용':'이 위치에 입력 · Enter','aria-label':kind+' 체크리스트 삽입 입력',enterkeyhint:'done'});
-  if(weekly)field.setAttribute('wrap','off');
-  const category=weekly?weeklyCategoryDraftField(draft,v=>Object.assign(draft,v),field,'주간 삽입 카테고리'):null;
-  async function add(){if(!editable()||checklistInsertAdding.has(mode)||checklistInsertDrafts[mode]!==draft)return;const title=strategyText(field.value);if(!title){field.focus();return}checklistInsertAdding.add(mode);let id=null;try{await strategyChange(()=>{id=checklistInsertAt(data,mode,title,draft,date,M.today(),weekly?weeklyCategoryPatch(data,category.value,draft):{});checklistInsertDrafts[mode]=null},()=>{const host=document.querySelector(mode==='timer'?'#pomodoro':M.workspaceLayout(data.settings).strategy?'#home-checklist-panel':'#today');const row=host?.querySelector(weekly?'[data-weekly-id="'+id+'"]':'[data-checklist-id="'+id+'"]');row?.scrollIntoView({block:'nearest',inline:'nearest'})})}finally{checklistInsertAdding.delete(mode)}}
+  const field=el('input',{type:'text',class:weekly||monthly?'weekly-action-field':'',maxlength:500,value:draft.text,placeholder:monthly?'이번 달 실행 내용':weekly?'이번 주 실행 내용':'이 위치에 입력 · Enter','aria-label':kind+' 체크리스트 삽입 입력',enterkeyhint:'done'});
+  if(weekly||monthly)field.setAttribute('wrap','off');
+  const category=weeklyCategorySelect(data,draft,kind+' 삽입 카테고리',v=>Object.assign(draft,v));if(!weekly&&!monthly)category.classList.add('daily-category-field');
+  async function add(){if(!editable()||checklistInsertAdding.has(mode)||checklistInsertDrafts[mode]!==draft)return;const title=strategyText(field.value);if(!title){field.focus();return}checklistInsertAdding.add(mode);let id=null;try{await strategyChange(()=>{id=checklistInsertAt(data,mode,title,draft,date,M.today(),weeklyCategoryPatch(data,category.value,draft));checklistInsertDrafts[mode]=null},()=>{const host=document.querySelector(mode==='timer'?'#pomodoro':M.workspaceLayout(data.settings).strategy?'#home-checklist-panel':'#today');const row=host?.querySelector(monthly?'[data-monthly-id="'+id+'"]':weekly?'[data-weekly-id="'+id+'"]':'[data-checklist-id="'+id+'"]');row?.scrollIntoView({block:'nearest',inline:'nearest'})})}finally{checklistInsertAdding.delete(mode)}}
   function cancel(){if(checklistInsertAdding.has(mode))return;checklistInsertDrafts[mode]=null;redraw()}
   field.addEventListener('input',()=>draft.text=field.value);
   field.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();add()}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cancel()}});
-  gap.append(div('checklist-insert-form'+(weekly?' weekly-insert-form':''),weekly?div('weekly-fields',category,field):field,b('+',add,'checklist-mobile-submit',{'aria-label':kind+' 항목 삽입'}),b('×',cancel,'',{'aria-label':'삽입 취소',title:'취소'})))
+  gap.append(div('checklist-insert-form'+(weekly||monthly?' weekly-insert-form':' daily-category-insert'),...(weekly||monthly?[div('weekly-fields',category,field)]:[category,field]),b('+',add,'checklist-mobile-submit',{'aria-label':kind+' 항목 삽입'}),b('×',cancel,'',{'aria-label':'삽입 취소',title:'취소'})))
  }
- const source=()=>weekly?weeklyChecklistDrag?.week===period?weeklyChecklistDrag.id:null:checklistDrag?.date===date?checklistDrag.id:null;
+ const source=()=>monthly?monthlyChecklistDrag?.month===period?monthlyChecklistDrag.id:null:weekly?weeklyChecklistDrag?.week===period?weeklyChecklistDrag.id:null:checklistDrag?.date===date?checklistDrag.id:null;
  gap.addEventListener('dragover',e=>{const id=source();if(!editable()||!id||(!beforeId&&!afterId)||open)return;e.preventDefault();e.stopPropagation();gap.classList.add('is-drop-target');e.dataTransfer.dropEffect='move'});
  gap.addEventListener('dragleave',e=>{if(!gap.contains(e.relatedTarget))gap.classList.remove('is-drop-target')});
- gap.addEventListener('drop',e=>{const id=source(),target=beforeId||afterId;if(!editable()||!id||!target||open)return;e.preventDefault();e.stopPropagation();if(weekly)weeklyChecklistDrag=null;else checklistDrag=null;document.querySelectorAll('.checklist-insert-gap.is-drop-target,.checklist-drop-before,.checklist-drop-after,.checklist-dragging').forEach(n=>n.classList.remove('is-drop-target','checklist-drop-before','checklist-drop-after','checklist-dragging'));if(id!==target)strategyChange(()=>weekly?weeklyReorder(data,id,target,!beforeId,date):checklistReorder(data,id,target,!beforeId,date))});
+ gap.addEventListener('drop',e=>{const id=source(),target=beforeId||afterId;if(!editable()||!id||!target||open)return;e.preventDefault();e.stopPropagation();if(monthly)monthlyChecklistDrag=null;else if(weekly)weeklyChecklistDrag=null;else checklistDrag=null;document.querySelectorAll('.checklist-insert-gap.is-drop-target,.checklist-drop-before,.checklist-drop-after,.checklist-dragging').forEach(n=>n.classList.remove('is-drop-target','checklist-drop-before','checklist-drop-after','checklist-dragging'));if(id!==target)strategyChange(()=>monthly?monthlyReorder(data,id,target,!beforeId,date):weekly?weeklyReorder(data,id,target,!beforeId,date):checklistReorder(data,id,target,!beforeId,date))});
  return gap
 }
 function checklistDetailInfo(d,target){
- const linkId=target.key.slice('checklist:'.length),weekly=isWeeklyCalendarId(linkId),date=M.calDateOK(target.date)?target.date:M.today(),id=weekly?linkId.slice(7):linkId,rule=weekly?checklistVersion(weeklyRuleMap(d)[id],weeklyStart(date)):checklistVersion(strategyData(d).rules[id],date);
- return {title:rule?.title||target.label||'체크리스트',meta:(weekly?'주간':'데일리')+' 체크리스트 · 상세 메모'}
+ const linkId=target.key.slice('checklist:'.length),weekly=isWeeklyCalendarId(linkId),monthly=isMonthlyCalendarId(linkId),date=M.calDateOK(target.date)?target.date:M.today(),id=monthly?linkId.slice(8):weekly?linkId.slice(7):linkId,rule=monthly?checklistVersion(monthlyRuleMap(d)[id],monthlyStart(date)):weekly?checklistVersion(weeklyRuleMap(d)[id],weeklyStart(date)):checklistVersion(strategyData(d).rules[id],date);
+ return {title:rule?.title||target.label||'체크리스트',meta:(monthly?'월간':weekly?'주간':'데일리')+' 체크리스트 · 상세 메모'}
 }
 function checklistItemActions(x,date,weekly,editable){
- const linkId=weekly?weeklyCalendarId(x.id):x.id,target={kind:'cell',key:'checklist:'+linkId,label:x.title,date};
+ const monthly=weekly==='monthly',linkId=monthly?monthlyCalendarId(x.id):weekly?weeklyCalendarId(x.id):x.id,target={kind:'cell',key:'checklist:'+linkId,label:x.title,date};
  const memo=noteButton(target,'note-btn checklist-memo');memo.setAttribute('aria-label',x.title+' 상세 메모');memo.setAttribute('data-checklist-memo-id',linkId);
- const del=editable?b('×',()=>strategyChange(()=>{const now=M.today();if(weekly){if(weeklyStart(date)!==weeklyStart(now))throw Error('이번 주 항목만 삭제할 수 있습니다.');weeklyWriteRule(data,x.id,{archived:true},date)}else{if(date!==now)throw Error('오늘의 항목만 삭제할 수 있습니다.');checklistWriteRule(data,x.id,{archived:true},date)}}),'iconbtn checklist-delete',{'aria-label':x.title+' 삭제',title:'삭제 · 이전 기록 보존, 통계 → 항목 관리에서 복구'}):null;
+ const del=editable?b('×',()=>strategyChange(()=>{const now=M.today();if(monthly){if(monthlyStart(date)!==monthlyStart(now))throw Error('이번 달 항목만 삭제할 수 있습니다.');monthlyWriteRule(data,x.id,{archived:true},date)}else if(weekly){if(weeklyStart(date)!==weeklyStart(now))throw Error('이번 주 항목만 삭제할 수 있습니다.');weeklyWriteRule(data,x.id,{archived:true},date)}else{if(date!==now)throw Error('오늘의 항목만 삭제할 수 있습니다.');checklistWriteRule(data,x.id,{archived:true},date)}}),'iconbtn checklist-delete',{'aria-label':x.title+' 삭제',title:'삭제 · 이전 기록 보존, 통계 → 항목 관리에서 복구'}):null;
  return div('checklist-row-actions',del,memo)
 }
 
@@ -7820,19 +7844,21 @@ function checklistPanel(date,mode='today'){
   else if(x.unit==='check')value=null;
   else{const field=el('input',{type:'number',class:'checklist-value',min:0,max:x.unit==='minutes'?1440:99999,step:1,value:String(x.actual),disabled:future,'aria-label':x.title+' 실적',onchange:e=>{const val=e.target.value;if(String(val).trim()===''||!Number.isSafeInteger(Number(val))||Number(val)<0||Number(val)>(x.unit==='minutes'?1440:99999)){toast('실적을 확인하세요.');e.target.value=String(x.actual);return}strategyChange(()=>checklistSetActual(data,x.id,date,val))}});value=div('checklist-number',field,span('muted','/ '+x.target+checklistUnit(x)))}
   const plan=canSchedule?b(todayScheduleLabel(ce),()=>checklistCalendarDialog({id:ce?.id,checklistId:x.id,date,start:ce?.start??540,end:ce?.end??Math.min(1440,540+(x.unit==='minutes'?Math.max(15,Math.ceil(x.target/15)*15):30)),allDay:ce?.allDay}),'cal-plan-button'+(ce?' today-scheduled-badge':''),{title:todayScheduleTitle(ce),'aria-label':x.title+' 시간 배정'}):ce?span('today-scheduled-badge',todayScheduleLabel(ce)):null;
-  row.append(grip,el('span',{class:'checklist-rank',title:(i+1)+'번 항목'},String(i+1)),check,checklistInlineTitle(x,date));if(value)row.append(value);if(auto)row.append(span('checklist-auto','자동'));if(plan)row.append(plan);if(scoreRule?.id===x.id)row.append(lifeScoreEntryButton(date));row.append(checklistItemActions(x,date,false,editable));rows.append(row)
+  row.append(grip,el('span',{class:'checklist-rank',title:(i+1)+'번 항목'},String(i+1)),check,dailyCategorySelect(x,date,editable&&persistence),checklistInlineTitle(x,date));if(value)row.append(value);if(auto)row.append(span('checklist-auto','자동'));if(plan)row.append(plan);if(scoreRule?.id===x.id)row.append(lifeScoreEntryButton(date));row.append(checklistItemActions(x,date,false,editable));rows.append(row)
  }
  if(editable&&q.rows.length)rows.append(checklistInsertGap(q.rows,q.rows.length,date,mode));
  if(!scoreRule)rows.append(div('life-score-fallback',span('','삶의 방향 점수'),lifeScoreEntryButton(date)));
  if(!q.rows.length&&!editable)rows.append(div('empty','이 날짜에 반복할 항목이 없습니다.'));
+ panel.append(rows);
  if(editable){
   const field=el('input',{type:'text',value:checklistDraft,maxlength:500,placeholder:'매일 할 일 입력 · Enter','aria-label':'체크리스트 바로 입력',enterkeyhint:'done'});
+  const category=weeklyCategorySelect(data,checklistCategoryDraft,'데일리 카테고리 입력',v=>checklistCategoryDraft=v);category.classList.add('daily-category-field');
   field.addEventListener('input',()=>checklistDraft=field.value);
-  async function add(){const title=strategyText(field.value);if(!title||checklistAdding)return;checklistAdding=true;try{const ok=await strategyChange(()=>{checklistWriteRule(data,detailId(),{title,source:'manual',unit:'check',target:1,days:STRATEGY_DAYS,archived:false});checklistDraft=''});if(ok){const selector=mode==='timer'?'#pomodoro':M.workspaceLayout(data.settings).strategy?'#home-checklist-panel':'#today';document.querySelector(selector+' [aria-label="체크리스트 바로 입력"]')?.focus({preventScroll:true})}}finally{checklistAdding=false}}
+  async function add(){const title=strategyText(field.value);if(!title||checklistAdding)return;checklistAdding=true;try{const ok=await strategyChange(()=>{checklistWriteRule(data,detailId(),{title,...weeklyCategoryPatch(data,category.value,checklistCategoryDraft),source:'manual',unit:'check',target:1,days:STRATEGY_DAYS,archived:false});checklistDraft='';checklistCategoryDraft={}});if(ok){const selector=mode==='timer'?'#pomodoro':M.workspaceLayout(data.settings).strategy?'#home-checklist-panel':'#today';document.querySelector(selector+' [aria-label="체크리스트 바로 입력"]')?.focus({preventScroll:true})}}finally{checklistAdding=false}}
   field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();add()}});
-  panel.querySelector('.strategy-heading>strong').after(div('checklist-add checklist-heading-add',field,b('+',add,'checklist-mobile-submit',{'aria-label':'체크리스트 추가'})));
+  panel.append(div('checklist-add daily-category-add',category,field,b('+',add,'',{'aria-label':'체크리스트 추가'})));
  }
- panel.append(rows);return panel
+ return panel
 }
 /* Weekly checklist: independent, versioned rules and Monday-keyed totals.
    Existing executionSystem snapshot, backup and cloud merge cover these maps. */
@@ -7907,6 +7933,82 @@ function weeklyChecklistPeriod(d,end,weeks,active=null,now=Date.now(),today=M.to
 }
 function weeklyUnit(x){return x.unit==='minutes'?'분':x.unit==='days'?'일':'회'}
 function weeklyCaption(x){return x.actual+'/'+x.target+weeklyUnit(x)}
+/* V3.36: Gregorian month-keyed rules, outcomes and actuals, independent of weekly records. */
+function monthlyStart(date){return M.calDateOK(date)?date.slice(0,7)+'-01':null}
+function monthlyShift(date,n){const base=monthlyStart(date);if(!base)return null;const [year,month]=base.split('-').map(Number),d=new Date(Date.UTC(year,month-1+n,1));return d.toISOString().slice(0,10)}
+function monthlyEnd(date){return M.shift(monthlyShift(date,1),-1)}
+function monthlyDays(date){return Number(monthlyEnd(date).slice(8))}
+function monthlyRuleMap(d){return strategyMap(d.executionSystem?.monthlyRules)}
+function monthlyValueMap(d){return strategyMap(d.executionSystem?.monthlyActual)}
+function monthlySourceUnit(source){return source==='production'?'minutes':source.startsWith('record:')||source.startsWith('daily:')?'days':'count'}
+function monthlyCleanRule(v){
+ const source=typeof v.source==='string'&&(STRATEGY_SOURCES.some(([k])=>k===v.source)||/^(record|daily):.+$/.test(v.source))?v.source:'manual';
+ const unit=source==='manual'?(['count','minutes','days'].includes(v.unit)?v.unit:'count'):monthlySourceUnit(source),title=strategyText(v.title),target=Number(v.target);
+ const max=unit==='days'?31:unit==='minutes'?44640:9999;
+ if(!title||String(v.target).trim()===''||!Number.isSafeInteger(target)||target<1||target>max)throw Error('항목명과 월간 목표 수량을 확인하세요.');
+ return {title,category:strategyText(v.category,80),categoryId:strategyText(v.categoryId,120),source,unit,target,order:Number.isFinite(v.order)?v.order:0,archived:!!v.archived}
+}
+function monthlyRules(d,date,includeArchived=false){
+ const month=monthlyStart(date);if(!month)return [];const out=[];
+ for(const [id,rule] of Object.entries(monthlyRuleMap(d))){const raw=checklistVersion(rule,month);if(!raw)continue;try{const x=monthlyCleanRule(raw);if(includeArchived||!x.archived)out.push({...x,id})}catch{}}
+ return out.sort((a,b)=>a.order-b.order||a.id.localeCompare(b.id))
+}
+function monthlyWriteRule(d,id,patch,date=M.today()){
+ const month=monthlyStart(date);if(!month)throw Error('월간 날짜를 확인하세요.');
+ const rules=monthlyRuleMap(d),old=rules[id],prior=checklistVersion(old,month),order=prior?.order??Math.max(0,...monthlyRules(d,month,true).map(x=>x.order))+1,x=monthlyCleanRule({...prior,order,...patch});
+ strategyWrite(d,'monthlyRules',{...rules,[id]:{...strategyMap(old),versions:{...strategyMap(old?.versions),[month]:x}}});if(Object.hasOwn(patch,'title'))for(const v of d.calendarEvents||[])if(v.checklistId===monthlyCalendarId(id)&&monthlyStart(v.date)>=month){const item=checklistVersion(monthlyRuleMap(d)[id],monthlyStart(v.date));if(item?.title)v.title=item.title}return x
+}
+function monthlyMove(d,id,delta,date=M.today()){
+ const items=monthlyRules(d,date),i=items.findIndex(x=>x.id===id),j=i+delta;if(i<0||j<0||j>=items.length)return false;
+ [items[i],items[j]]=[items[j],items[i]];items.forEach((x,k)=>monthlyWriteRule(d,x.id,{order:k+1},date));return true
+}
+function monthlyReorder(d,id,target,after=false,date=M.today(),today=M.today()){
+ if(monthlyStart(date)!==monthlyStart(today))throw Error('이번 달의 체크리스트 순서만 변경할 수 있습니다.');
+ const items=monthlyRules(d,date),i=items.findIndex(x=>x.id===id);if(i<0||id===target||!items.some(x=>x.id===target))return false;
+ const [item]=items.splice(i,1);items.splice(items.findIndex(x=>x.id===target)+(after?1:0),0,item);
+ items.forEach((x,k)=>{if(x.order!==k+1)monthlyWriteRule(d,x.id,{order:k+1},date)});return true
+}
+function monthlyActual(d,x,month,active=null,now=Date.now(),today=M.today()){
+ if(x.source==='manual'){const n=monthlyValueMap(d)[month]?.[x.id];return Number.isSafeInteger(n)&&n>=0?n:0}
+ const dates=Array.from({length:monthlyDays(month)},(_,i)=>M.shift(month,i)).filter(date=>date<=today);
+ if(x.source==='production')return Math.floor(dates.reduce((sum,date)=>sum+productionTotal(d,date,active,now),0)/60000);
+ if(x.source.startsWith('upload:'))return dates.reduce((sum,date)=>sum+checklistActual(d,x,date,active,now),0);
+ if(x.source.startsWith('record:')){const id=x.source.slice(7);return dates.filter(date=>M.cellText(d,date,id).trim()).length}
+ if(x.source.startsWith('daily:')){const id=x.source.slice(6);return dates.filter(date=>{const rule=checklistRules(d,date).find(v=>v.id===id);return rule&&checklistOutcome(d,rule,date,active,now)==='success'}).length}
+ return 0
+}
+function monthlyLimit(x){return x.unit==='days'?31:x.unit==='minutes'?44640:99999}
+function monthlySetActual(d,id,date,v,today=M.today(),resetOutcome=true){
+ const month=monthlyStart(date),x=monthlyRules(d,date).find(r=>r.id===id),n=Number(v);
+ if(!month||month!==monthlyStart(today)||!x||x.source!=='manual'||String(v).trim()===''||!Number.isSafeInteger(n)||n<0||n>monthlyLimit(x))throw Error('이번 달의 유효한 실적을 입력하세요.');
+ const values=monthlyValueMap(d);strategyWrite(d,'monthlyActual',{...values,[month]:{...strategyMap(values[month]),[id]:n}});if(resetOutcome)checklistWriteOutcome(d,'monthlyOutcome',month,id,null)
+}
+
+function monthlySetOutcome(d,id,date,choice,today=M.today()){
+ const month=monthlyStart(date),x=monthlyRules(d,date).find(v=>v.id===id);if(!x||month!==monthlyStart(today)||x.source!=='manual'||!['success','failure','pending'].includes(choice))throw Error('이번 달의 결과를 선택하세요.');
+ const actual=monthlyActual(d,x,month),prior=checklistOutcomeValue(d,'monthlyOutcome',month,x,actual),state=choice==='pending'||prior===choice?'pending':choice;
+ if(state==='success'&&actual<x.target)monthlySetActual(d,id,date,x.target,today,false);
+ checklistWriteOutcome(d,'monthlyOutcome',month,id,state)
+}
+function monthlyTargetLimit(x){return x.unit==='days'?31:x.unit==='minutes'?44640:9999}
+function monthlySetTarget(d,id,date,value,today=M.today()){
+ const month=monthlyStart(date),x=monthlyRules(d,date).find(r=>r.id===id),n=Number(value);
+ if(!month||month!==monthlyStart(today)||!x||String(value).trim()===''||!Number.isSafeInteger(n)||n<1||n>monthlyTargetLimit(x))throw Error('이번 달의 목표 수량을 확인하세요.');
+ const updated=monthlyWriteRule(d,id,{target:n},date);if(x.source==='manual'&&n!==x.target)checklistWriteOutcome(d,'monthlyOutcome',month,id,null);return updated
+}
+function monthlyStats(d,date,active=null,now=Date.now(),today=M.today()){
+ const month=monthlyStart(date),rows=monthlyRules(d,date).map(x=>{const actual=monthlyActual(d,x,month,active,now,today),outcome=checklistOutcomeValue(d,'monthlyOutcome',month,x,actual);return {...x,actual,outcome,done:outcome==='success'}});
+ const total=rows.length,done=rows.filter(x=>x.done).length,failed=rows.filter(x=>x.outcome==='failure').length;return {month,rows,total,done,failed,pending:total-done-failed,pct:total?Math.round(done/total*100):0}
+}
+/* Calendar-month history preserves each month’s effective rules and outcomes. */
+function monthlyChecklistPeriod(d,end,months,active=null,now=Date.now(),today=M.today()){
+ const last=monthlyStart(end),rows=Array.from({length:months},(_,i)=>monthlyStats(d,monthlyShift(last,-i),active,now,today));
+ const total=rows.reduce((n,r)=>n+r.total,0),done=rows.reduce((n,r)=>n+r.done,0),failed=rows.reduce((n,r)=>n+r.failed,0);
+ return {rows,total,done,failed,pending:total-done-failed,pct:total?Math.round(done/total*100):0,perfect:rows.filter(r=>r.total&&r.done===r.total).length}
+}
+function monthlyUnit(x){return x.unit==='minutes'?'분':x.unit==='days'?'일':'회'}
+function monthlyCaption(x){return x.actual+'/'+x.target+monthlyUnit(x)}
+
 /* Stable goal IDs preserve links across title changes; unmatched legacy text is never destroyed. */
 function weeklyCategoryKey(value){return String(value||'').normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu,'').toLocaleLowerCase('ko')}
 function weeklyCategoryInfo(d,x={}){
@@ -8067,6 +8169,127 @@ function weeklyChecklistLiveTick(){
  }
 }
 
+function monthlySources(d,today=M.today()){
+ return [...STRATEGY_SOURCES,...M.dailyCategories(d).map(c=>['record:'+c.id,'DAILY RECORD · '+c.name+' (기록 일수)']),...checklistRules(d,today,false,false).map(x=>['daily:'+x.id,'데일리 체크 · '+x.title+' (완료 일수)'])]
+}
+function monthlySourceLabel(x){return monthlySources(data).find(([id])=>id===x.source)?.[1]||'연동 항목 (보관됨)'}
+function monthlyEditable(){return persistence&&!document.body.classList.contains('mobile-screen-locked')}
+function monthlyEditDialog(id=null,back=monthlySettingsDialog){
+ if(!monthlyEditable())return;
+ const today=M.today(),month=monthlyStart(today),initial=id?checklistVersion(monthlyRuleMap(data)[id],month):null;if(id&&!initial){toast('항목을 찾을 수 없습니다.');return}
+ const options=monthlySources(data);if(initial&&!options.some(([k])=>k===initial.source))options.push([initial.source,'기존 연동 항목 (보관됨)']);
+ const category=weeklyCategorySelect(data,initial||{},'월간 카테고리',()=>{}),title=el('input',{type:'text',value:initial?.title||'',maxlength:500,placeholder:'이번 달 실행할 내용','aria-label':'월간 실행 내용'}),source=select(options,initial?.source||'manual',()=>sync(),{'aria-label':'월간 기록 방식'}),unit=select([['count','횟수'],['minutes','분'],['days','일']],initial?.unit||'count',()=>sync(),{'aria-label':'월간 목표 단위'}),target=el('input',{type:'number',min:1,max:9999,step:1,value:String(initial?.target||1),'aria-label':'월간 목표 수량'});
+ function sync(){if(source.value!=='manual')unit.value=monthlySourceUnit(source.value);unit.disabled=source.value!=='manual';target.max=unit.value==='days'?'31':unit.value==='minutes'?'44640':'9999'}sync();
+ const saveBtn=b('저장',()=>{try{const next=monthlyCleanRule({title:title.value,...weeklyCategoryPatch(data,category.value,initial||{}),source:source.value,unit:unit.value,target:target.value,archived:false,order:initial?.order});strategyChange(()=>{if(monthlyStart(M.today())!==month)throw Error('주차가 변경되었습니다. 다시 설정해 주세요.');if(id&&JSON.stringify(checklistVersion(monthlyRuleMap(data)[id],month))!==JSON.stringify(initial))throw Error('다른 화면에서 항목이 변경되었습니다. 다시 열어 주세요.');const {order,...rest}=next;monthlyWriteRule(data,id||detailId(),rest,today)},back)}catch(e){toast(e.message)}},'primary');
+ dialog(id?'월간 체크리스트 수정':'월간 체크리스트 추가',[div('strategy-form',el('label',{},'카테고리',category),el('label',{},'이번 달 실행 내용',title),el('label',{},'기록 방식',source),div('strategy-form-row',el('label',{},'목표',target),el('label',{},'단위',unit)))],[saveBtn],back)
+}
+function monthlySettingsDialog(){
+ if(!monthlyEditable())return;
+ const items=monthlyRules(data,M.today()),archived=monthlyRules(data,M.today(),true).filter(x=>x.archived),list=div('strategy-manage-list');
+ for(const [i,x] of items.entries())list.append(div('strategy-manage-row',div('strategy-manage-main',el('strong',{},weeklyLabel(x)),span('muted',x.target+monthlyUnit(x)+' · '+monthlySourceLabel(x))),b('↑',()=>strategyChange(()=>monthlyMove(data,x.id,-1),monthlySettingsDialog),'',{disabled:i===0}),b('↓',()=>strategyChange(()=>monthlyMove(data,x.id,1),monthlySettingsDialog),'',{disabled:i===items.length-1}),b('수정',()=>monthlyEditDialog(x.id)),b('보관',()=>strategyChange(()=>monthlyWriteRule(data,x.id,{archived:true}),monthlySettingsDialog))));
+ if(!items.length)list.append(div('empty','월간 체크리스트 항목이 없습니다.'));
+ const old=archived.length?el('details',{},el('summary',{},'보관 항목 ('+archived.length+')'),...archived.map(x=>div('strategy-manage-row',span('',weeklyLabel(x)),b('복구',()=>strategyChange(()=>monthlyWriteRule(data,x.id,{archived:false}),monthlySettingsDialog))))):null;
+ dialog('월간 체크리스트 설정',[list,old,div('strategy-settings-actions',b('+ 항목 추가',()=>monthlyEditDialog()))],[])
+}
+let monthlyDraft='',monthlyCategoryDraft={},monthlyAdding=false,monthlyChecklistDrag=null;
+function monthlyCategoryDraftField(item,onInput,next,label='월간 체크리스트 카테고리 입력'){
+ const field=weeklyCategorySelect(data,item,label,onInput);
+ return field
+}
+function monthlyInlineCategory(x,date,editable){
+ const field=weeklyCategorySelect(data,x,'카테고리 수정',async patch=>{
+  const live=monthlyRules(data,date).find(v=>v.id===x.id);
+  if(!live||!monthlyEditable()||monthlyStart(date)!==monthlyStart(M.today())){if(live)weeklySyncCategoryControl(field,data,live);return}
+  if(live.category===patch.category&&live.categoryId===patch.categoryId)return;
+  await strategyChange(()=>{if(monthlyStart(date)!==monthlyStart(M.today()))throw Error('이번 달 화면을 다시 열어 주세요.');monthlyWriteRule(data,x.id,patch,date)},monthlyChecklistLiveTick,false);
+  const current=monthlyRules(data,date).find(v=>v.id===x.id);if(current)weeklySyncCategoryControl(field,data,current)
+ },!editable);
+ return field
+}
+function monthlyFullActionEditor(id,date){
+ const x=monthlyRules(data,date).find(v=>v.id===id);if(!x)return;
+ const editable=monthlyEditable()&&monthlyStart(date)===monthlyStart(M.today()),field=el('textarea',{value:x.title,rows:4,maxlength:500,'aria-label':'이번 달 실행 내용 전체',readonly:editable?null:''});
+ const actions=editable?[b('저장',async()=>{const title=strategyText(field.value),current=monthlyRules(data,date).find(v=>v.id===id);if(!title){toast('실행 내용을 입력하세요.');return}if(!current||current.title!==x.title||monthlyStart(date)!==monthlyStart(M.today())){toast('항목이 변경되었습니다. 다시 열어 주세요.');return}if(await strategyChange(()=>monthlyWriteRule(data,id,{title},date)))close()},'primary')]:[];
+ dialog('이번 달 실행 내용',[field],actions)
+}
+function monthlyInlineAction(x,date,editable){
+ const month=monthlyStart(date),field=editable?el('input',{class:'checklist-title checklist-inline-title weekly-action-field',value:x.title,maxlength:500,wrap:'off',placeholder:'실행 내용','aria-label':'이번 달 실행 내용 수정',spellcheck:'false',title:x.title+'\nF2 또는 더블클릭: 전체 내용 편집'}):el('div',{class:'checklist-title weekly-action-field',title:x.title},x.title);let before=null;
+ function update(e){
+  if(!editable||e?.isComposing||!monthlyEditable()||month!==monthlyStart(M.today()))return;
+  const name=strategyText(field.value),live=monthlyRules(data,date).find(v=>v.id===x.id);
+  if(!name||!live||live.title===name)return;
+  if(!before)before=M.snapshot(data);monthlyWriteRule(data,x.id,{title:name},date);save()
+ }
+ function full(){field.blur?.();monthlyFullActionEditor(x.id,date)}
+ field.addEventListener('input',update);field.addEventListener('compositionend',update);
+ field.addEventListener('blur',()=>{
+  const live=monthlyRules(data,date).find(v=>v.id===x.id);
+  if(live&&editable){field.value=live.title;field.title=live.title+'\nF2 또는 더블클릭: 전체 내용 편집'}
+  if(before){pushUndo(before);before=null;renderCalendar()}
+  monthlyChecklistLiveTick()
+ });
+ field.addEventListener('keydown',e=>{if(e.key==='F2'){e.preventDefault();e.stopPropagation();full()}else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();field.blur()}});
+ field.addEventListener('dblclick',full);return field
+}
+function monthlyChecklistPanel(date){
+ const q=monthlyStats(data,date,productionActive),fold=checklistFold.monthly,editable=q.month===monthlyStart(M.today())&&monthlyEditable(),canSchedule=M.workspaceLayout(data.settings).calendar,rows=div('checklist-rows'),end=monthlyEnd(q.month),period=q.month.slice(5).replace('-','.')+'~'+end.slice(5).replace('-','.');
+ const toggle=b(fold?'펼치기 ▾':'접기 ▴',()=>{checklistFold.monthly=!fold;strategyViewSave();renderToday()},'checklist-fold',{'aria-expanded':String(!fold)});
+ const panel=el('section',{class:'daily-checklist weekly-checklist monthly-checklist'+(fold?' checklist-folded':''),'data-monthly-checklist-date':date,'aria-label':'월간 체크리스트'},div('strategy-heading',el('strong',{title:'기간 '+period},'월간 체크리스트'),b('통계',()=>monthlyChecklistHistoryDialog(),'checklist-history-button',{title:'월간 체크리스트 통계'}),toggle),el('div',{class:'strategy-meter checklist-meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':q.pct,'aria-label':'월간 체크리스트 완료율','aria-valuetext':checklistSummaryTitle(q)},el('i',{style:{width:q.pct+'%'}})));
+ if(fold)return panel;
+ function clearDrag(){monthlyChecklistDrag=null;document.querySelectorAll('.monthly-checklist .checklist-drop-before,.monthly-checklist .checklist-drop-after,.monthly-checklist .checklist-dragging,.checklist-insert-gap.is-drop-target,.drop-target').forEach(n=>n.classList.remove('checklist-drop-before','checklist-drop-after','checklist-dragging','is-drop-target','drop-target'))}
+ if(editable&&q.rows.length)rows.classList.add('has-insert-gaps');
+ for(const [i,x] of q.rows.entries()){
+  if(editable)rows.append(checklistInsertGap(q.rows,i,date,'monthly'));
+  const auto=x.source!=='manual',ce=checklistCalendarEvent(data,monthlyCalendarId(x.id),date),row=el('div',{class:'checklist-row weekly-checklist-row monthly-checklist-row'+(x.done?' checklist-done':'')+(x.outcome==='failure'?' checklist-failed':'')+(ce?' checklist-calendar-assigned':''),'data-monthly-id':x.id,'data-monthly-auto':String(auto)});
+  const grip=el('button',{type:'button',class:'checklist-grip',draggable:editable||canSchedule,disabled:!editable&&!canSchedule,title:'드래그하여 순서 변경'+(canSchedule?' 또는 캘린더에 배정':''),'aria-label':x.title+' 순서 또는 시간 배정'},'⠿');
+  grip.addEventListener('dragstart',ev=>{if((!editable&&!canSchedule)||!monthlyEditable()){ev.preventDefault();return}monthlyChecklistDrag={id:x.id,month:q.month};ev.dataTransfer.setData('application/x-roadmap-monthly-checklist',JSON.stringify(monthlyChecklistDrag));ev.dataTransfer.effectAllowed='move';row.classList.add('checklist-dragging')});
+  grip.addEventListener('dragend',clearDrag);grip.addEventListener('keydown',ev=>{if(!editable||!monthlyEditable()||!['ArrowUp','ArrowDown'].includes(ev.key))return;ev.preventDefault();strategyChange(()=>{if(q.month!==monthlyStart(M.today()))throw Error('이번 달 화면을 다시 열어 주세요.');monthlyMove(data,x.id,ev.key==='ArrowUp'?-1:1,date)})});
+  const canReorder=()=>editable&&monthlyEditable()&&monthlyChecklistDrag&&monthlyChecklistDrag.month===q.month&&monthlyChecklistDrag.id!==x.id;
+  const after=ev=>ev.clientY>=row.getBoundingClientRect().top+row.getBoundingClientRect().height/2;
+  row.addEventListener('dragover',ev=>{if(!canReorder())return;ev.preventDefault();ev.stopPropagation();row.classList.toggle('checklist-drop-before',!after(ev));row.classList.toggle('checklist-drop-after',after(ev))});
+  row.addEventListener('dragleave',ev=>{if(!row.contains(ev.relatedTarget))row.classList.remove('checklist-drop-before','checklist-drop-after')});
+  row.addEventListener('drop',ev=>{if(!canReorder())return;ev.preventDefault();ev.stopPropagation();const src=monthlyChecklistDrag.id,atEnd=after(ev);clearDrag();strategyChange(()=>monthlyReorder(data,src,x.id,atEnd,date))});
+  const check=checklistOutcomeControl(x,!editable,async state=>{const ok=await strategyChange(()=>monthlySetOutcome(data,x.id,date,state),monthlyChecklistLiveTick,false);if(!ok)monthlyChecklistLiveTick()});
+  const actual=el('input',{type:'number',class:'checklist-value monthly-actual-value',min:0,max:monthlyLimit(x),step:1,value:String(x.actual),readonly:auto||!editable?'':null,'aria-label':x.title+' 월간 누적 실적',title:(auto?'자동 연동 실적':'누적 실적')+' · '+monthlyUnit(x)});
+  const target=el('input',{type:'number',class:'checklist-value monthly-target-value',min:1,max:monthlyTargetLimit(x),step:1,value:String(x.target),readonly:!editable?'':null,'aria-label':x.title+' 월간 목표 수량',title:'월간 목표 · '+monthlyUnit(x)});
+  function bindNumber(field,kind,canEdit){
+   if(!canEdit)return;
+   field.addEventListener('change',async()=>{const raw=field.value,n=Number(raw),live=monthlyRules(data,date).find(v=>v.id===x.id);if(!live)return;const isTarget=kind==='target',min=isTarget?1:0,max=isTarget?monthlyTargetLimit(live):monthlyLimit(live),prior=isTarget?live.target:monthlyActual(data,live,q.month,productionActive);
+    if(!raw.trim()||!Number.isSafeInteger(n)||n<min||n>max){toast(isTarget?'목표 수량을 확인하세요.':'실적을 확인하세요.');field.value=String(prior);return}
+    if(n===prior){field.value=String(prior);return}const ok=await strategyChange(()=>isTarget?monthlySetTarget(data,x.id,date,n):monthlySetActual(data,x.id,date,n),monthlyChecklistLiveTick,false);if(!ok){field.value=String(prior);monthlyChecklistLiveTick()}
+   });
+   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();field.blur()}})
+  }
+  bindNumber(actual,'actual',editable&&!auto);bindNumber(target,'target',editable);
+  const plan=canSchedule?b(ce?(ce.allDay?'종일':M.calTime(ce.start)):'◷',()=>checklistCalendarDialog({id:ce?.id,checklistId:monthlyCalendarId(x.id),date,start:ce?.start??540,end:ce?.end??570,allDay:ce?.allDay}),'cal-plan-button'+(ce?' today-scheduled-badge':''),{title:todayScheduleTitle(ce),'aria-label':x.title+' 시간 배정'}):ce?span('today-scheduled-badge',todayScheduleLabel(ce)):null;
+  const fields=div('weekly-fields',monthlyInlineCategory(x,date,editable),monthlyInlineAction(x,date,editable));
+   const controls=div('weekly-row-controls',div('checklist-number',actual,span('weekly-divider','/'),target));if(auto)controls.append(el('span',{class:'checklist-auto',title:'자동 연동'},'자동'));if(plan)controls.append(plan);controls.append(checklistItemActions(x,date,'monthly',editable));row.append(grip,el('span',{class:'checklist-rank',title:(i+1)+'번 항목'},String(i+1)),check,fields,controls);rows.append(row)
+ }
+ if(editable&&q.rows.length)rows.append(checklistInsertGap(q.rows,q.rows.length,date,'monthly'));
+ if(!q.rows.length&&!editable)rows.append(div('empty','이 달의 월간 목표가 없습니다.'));
+ panel.append(rows);
+ if(editable){
+  const field=el('input',{type:'text',class:'weekly-action-field',value:monthlyDraft,maxlength:500,wrap:'off',placeholder:'이번 달 실행 내용 · Enter','aria-label':'월간 체크리스트 바로 입력',enterkeyhint:'done'});
+  const category=monthlyCategoryDraftField(monthlyCategoryDraft,v=>monthlyCategoryDraft=v,field);
+  field.addEventListener('input',()=>monthlyDraft=field.value);
+  async function add(){const title=strategyText(field.value);if(!title||monthlyAdding){field.focus();return}monthlyAdding=true;try{const ok=await strategyChange(()=>{if(monthlyStart(M.today())!==q.month)throw Error('이번 달 화면을 다시 열어 주세요.');monthlyWriteRule(data,detailId(),{title,...weeklyCategoryPatch(data,category.value,monthlyCategoryDraft),source:'manual',unit:'count',target:1,archived:false});monthlyDraft='';monthlyCategoryDraft={}});if(ok)document.querySelector('[aria-label="월간 체크리스트 카테고리 입력"]')?.focus({preventScroll:true})}finally{monthlyAdding=false}}
+  field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();add()}});
+  panel.append(div('checklist-add weekly-add-form',div('weekly-fields',category,field),b('+',add,'',{'aria-label':'월간 체크리스트 추가'})));
+ }
+ return panel
+}
+function monthlyChecklistLiveTick(){
+ for(const node of document.querySelectorAll('[data-monthly-checklist-date]')){
+  const q=monthlyStats(data,node.dataset.monthlyChecklistDate,productionActive),summary=node.querySelector('.checklist-summary'),meter=node.querySelector('.checklist-meter i');
+  if(summary){summary.textContent=checklistSummary(q);summary.title=checklistSummaryTitle(q)}if(meter){meter.style.width=q.pct+'%';meter.parentElement?.setAttribute('aria-valuenow',String(q.pct));meter.parentElement?.setAttribute('aria-valuetext',checklistSummaryTitle(q))}
+  for(const row of node.querySelectorAll('[data-monthly-id]')){const x=q.rows.find(v=>v.id===row.dataset.monthlyId);if(!x)continue;checklistRefreshOutcome(row,x);
+   const actual=row.querySelector('.monthly-actual-value'),target=row.querySelector('.monthly-target-value'),title=row.querySelector('.weekly-action-field'),category=row.querySelector('.weekly-category-field'),grip=row.querySelector('.checklist-grip');
+   if(category&&category!==document.activeElement)weeklySyncCategoryControl(category,data,x);if(title&&title!==document.activeElement){if(title.matches('textarea')){if(title.value!==x.title)title.value=x.title;title.title=x.title+'\nF2 또는 더블클릭: 전체 내용 편집'}else{if(title.textContent!==x.title)title.textContent=x.title;title.title=x.title}}if(grip)grip.setAttribute('aria-label',x.title+' 순서 또는 시간 배정');if(actual)actual.setAttribute('aria-label',x.title+' 월간 누적 실적');if(target)target.setAttribute('aria-label',x.title+' 월간 목표 수량');if(actual&&actual!==document.activeElement&&actual.value!==String(x.actual))actual.value=String(x.actual);if(target&&target!==document.activeElement&&target.value!==String(x.target))target.value=String(x.target)
+  }
+ }
+}
+
+
 function dailyRecordChecklistText(q,date){return date>M.today()?'목표 '+q.total+'개':'체크 '+q.done+'/'+q.total}
 function dailyRecordChecklistBadge(date){
  const q=checklistStats(data,date,productionActive);if(!q.total)return null;
@@ -8075,15 +8298,15 @@ function dailyRecordChecklistBadge(date){
 }
 function dailyRecordChecklistDialog(date){
  const q=checklistStats(data,date,productionActive),rows=div('strategy-manage-list');
- for(const x of q.rows)rows.append(div('strategy-manage-row',div('strategy-manage-main',el('strong',{},x.title),span('muted',STRATEGY_SOURCES.find(([k])=>k===x.source)?.[1]||'직접 기록')),span(x.done?'daily-record-achieved':'muted',(x.source!=='manual'&&!x.done?'자동 미달':checklistOutcomeLabel(x.outcome))+(x.unit==='check'?'':' · '+checklistCaption(x)))));
+ for(const x of q.rows)rows.append(div('strategy-manage-row',div('strategy-manage-main',el('strong',{},weeklyLabel(x)),span('muted',STRATEGY_SOURCES.find(([k])=>k===x.source)?.[1]||'직접 기록')),span(x.done?'daily-record-achieved':'muted',(x.source!=='manual'&&!x.done?'자동 미달':checklistOutcomeLabel(x.outcome))+(x.unit==='check'?'':' · '+checklistCaption(x)))));
  dialog(date+' · 데일리 체크리스트',[div('strategy-heading',el('strong',{},date>M.today()?'예정 '+q.total+'개':checklistSummaryTitle(q)+' · '+q.pct+'%')),div('strategy-meter',el('i',{style:{width:q.pct+'%'}})),rows],[])
 }
 function checklistLiveTick(force=false){
- const minute=Math.floor(Date.now()/(productionActive?1000:60000));if(!force&&minute===strategyLiveMinute)return;strategyLiveMinute=minute;weeklyChecklistLiveTick();
+ const minute=Math.floor(Date.now()/(productionActive?1000:60000));if(!force&&minute===strategyLiveMinute)return;strategyLiveMinute=minute;weeklyChecklistLiveTick();monthlyChecklistLiveTick();
  for(const node of document.querySelectorAll('[data-daily-checklist-date="'+M.today()+'"]')){const date=node.dataset.dailyChecklistDate,q=checklistStats(data,date,productionActive);node.textContent=dailyRecordChecklistText(q,date);node.classList.toggle('all-done',q.total>0&&q.done===q.total);node.title=date+' · '+checklistSummaryTitle(q);node.setAttribute('aria-label',date+' 데일리 체크리스트 상세 '+checklistSummaryTitle(q))}
  for(const eventNode of document.querySelectorAll('[data-checklist-calendar-id]')){const v=data.calendarEvents.find(x=>x.id===eventNode.dataset.checklistCalendarId);if(v){const done=checklistCalendarDone(data,v,productionActive),check=eventNode.querySelector('.cal-check');eventNode.classList.toggle('completed',done);if(check)check.checked=done}}
  for(const node of document.querySelectorAll('[data-checklist-date]')){const date=node.dataset.checklistDate,q=checklistStats(data,date,productionActive),summary=node.querySelector('.checklist-summary'),meter=node.querySelector('.checklist-meter i');if(summary){summary.textContent=checklistSummary(q);summary.title=checklistSummaryTitle(q)}if(meter){meter.style.width=q.pct+'%';meter.parentElement?.setAttribute('aria-valuenow',String(q.pct));meter.parentElement?.setAttribute('aria-valuetext',checklistSummaryTitle(q))}
-  for(const row of node.querySelectorAll('[data-checklist-id]')){const x=q.rows.find(v=>v.id===row.dataset.checklistId);if(!x)continue;checklistRefreshOutcome(row,x);const v=row.querySelector('.checklist-actual');if(v)v.textContent=checklistCaption(x)}
+  for(const row of node.querySelectorAll('[data-checklist-id]')){const x=q.rows.find(v=>v.id===row.dataset.checklistId);if(!x)continue;checklistRefreshOutcome(row,x);const category=row.querySelector('.daily-category-field');if(category&&category!==document.activeElement)weeklySyncCategoryControl(category,data,x);const v=row.querySelector('.checklist-actual');if(v)v.textContent=checklistCaption(x)}
  }
 }
 /* Daily scoring is autosaved per goal; the checklist outcome remains independently selectable. */
@@ -8196,6 +8419,18 @@ function checklistHistoryDialog(back=null,weekly=false){
  dialog(heading+' 통계',[tabs,root],weekly?manage:[...manage,b('삶의 방향 통계',()=>lifeScoreStatsDialog(today,()=>checklistHistoryDialog(back)))],back)
 }
 function weeklyChecklistHistoryDialog(back=null){return checklistHistoryDialog(back,true)}
+function monthlyChecklistHistoryDialog(back=null){
+ const today=M.today(),latest=monthlyStart(today),root=div('checklist-history'),tabs=div('checklist-history-tabs'),options=[[3,'3개월'],[6,'6개월'],[12,'12개월']];let count=3,end=latest;
+ function draw(){
+  const q=monthlyChecklistPeriod(data,end,count,productionActive);
+  tabs.replaceChildren(...options.map(([n,label])=>b(label,()=>{count=n;draw()},n===count?'primary':'')));
+  const table=el('table',{class:'strategy-stat-table'},el('thead',{},el('tr',{},...['월간 기간','성공','실패','미선택/미달','달성률'].map(t=>el('th',{},t)))),el('tbody',{},...q.rows.map(r=>el('tr',{},el('td',{},r.month.slice(0,7)+(r.month===latest?' (이번 달)':'')),el('td',{class:'checklist-history-outcome'},r.total?r.done+'/'+r.total:'—'),el('td',{class:'checklist-history-outcome'},r.total?String(r.failed):'—'),el('td',{class:'checklist-history-outcome'},r.total?String(r.pending):'—'),el('td',{},r.total?div('strategy-stat-percent',span('',r.pct+'%'),div('strategy-meter',el('i',{style:{width:r.pct+'%'}}))):'—')))));
+  const start=monthlyShift(end,-(count-1));
+  root.replaceChildren(div('strategy-form-row',div('strategy-stat-card',span('muted','기간 달성률'),el('strong',{},q.total?q.pct+'%':'—')),div('strategy-stat-card',span('muted','완전 달성 월'),el('strong',{},q.perfect+'개월')),div('strategy-stat-card',span('muted','성공 / 목표'),el('strong',{},q.done+'/'+q.total))),div('strategy-history-range',b('‹',()=>{end=monthlyShift(end,-count);draw()}),span('',start+' ~ '+monthlyEnd(end)),b('›',()=>{const next=monthlyShift(end,count);end=next>latest?latest:next;draw()},'',{disabled:end>=latest})),div('strategy-stats-scroll',table))
+ }
+ draw();const manage=persistence&&!document.body.classList.contains('mobile-screen-locked')?[b('항목 관리',monthlySettingsDialog,'',{title:'보관 항목 복구 및 기존 연동 설정 관리'})]:[];
+ dialog('월간 체크리스트 통계',[tabs,root],manage,back)
+}
 
 
 function renderAll(){if(persistence&&M.detachDailyRecord(data))save();if(!todayDraft.trim())todayCat=defaultTaskCat();if(!bankDraft.trim())bankCat=defaultTaskCat();const focus=document.activeElement?.classList.contains('sheet-cell');if(activeFormat)activeFormat.finish();clearTimeout(refreshTimer);const routineChanged=M.materializeRoutines(data,routineVisibleDates());if(M.materializeRoutines(data,[...M.ttDates(M.today()),...M.ttDates(selected)],r=>r.timetable===true)||routineChanged)save();applyTheme();applySize();sheetNodes.clear();renderLabels();renderRoad();renderToday();renderBank();renderRecord();renderCalendar();renderExtraPanels();renderPrinciples();fitRoad();refreshSheetContrast();restoreSelection(focus);updateUndo();if(detailTarget)renderDetail();if(mobileMemoTarget)renderMobileMemoReader()}
@@ -8264,9 +8499,10 @@ function aiBriefBuild(d,{scope='all',intent='priority',includeNotes=false,date=M
  group('TODAY · 미완료',pending.map(e=>(e.id===core?'🔥 ':'')+(ranks.has(e.id)?ranks.get(e.id)+'순위 · ':'')+taskLabel(taskMap.get(e.taskId))),30);
  const resolved=taskRows.filter(e=>M.executionOutcome(e)!=='pending');
  group('TODAY · 평가한 할 일',resolved.map(e=>outcomeLabel(M.executionOutcome(e))+' · '+taskLabel(taskMap.get(e.taskId))),30);
- const daily=checklistStats(d,date,active),weekly=weeklyStats(d,date,active);
- group('데일리 체크리스트 · 오늘',daily.rows.map(x=>outcomeLabel(x.outcome)+' · '+aiBriefText(x.title)+(x.unit!=='check'?' ('+x.actual+'/'+x.target+checklistUnit(x)+')':'')),25);
- group('주간 체크리스트 · 이번 주',weekly.rows.map(x=>outcomeLabel(x.outcome)+' · '+aiBriefText(weeklyLabel(x,d))+' ('+x.actual+'/'+x.target+(x.unit==='minutes'?'분':x.unit==='days'?'일':x.unit==='count'?'회':'')+')'),20);
+ const daily=checklistStats(d,date,active),weekly=weeklyStats(d,date,active),monthly=monthlyStats(d,date,active);
+ group('데일리 체크리스트 · 오늘',daily.rows.map(x=>outcomeLabel(x.outcome)+' · '+aiBriefText(weeklyLabel(x,d))+(x.unit!=='check'?' ('+x.actual+'/'+x.target+checklistUnit(x)+')':'')),25);
+ group('주간 체크리스트 · 이번 주',weekly.rows.map(x=>outcomeLabel(x.outcome)+' · '+aiBriefText(weeklyLabel(x,d))+' ('+x.actual+'/'+x.target+weeklyUnit(x)+')'),20);
+ group('월간 체크리스트 · 이번 달',monthly.rows.map(x=>outcomeLabel(x.outcome)+' · '+aiBriefText(weeklyLabel(x,d))+' ('+x.actual+'/'+x.target+monthlyUnit(x)+')'),20);
  const pendingIds=new Set(d.executions.filter(e=>!e.doneAt).map(e=>e.taskId)),doneIds=new Set(d.executions.filter(e=>M.executionOutcome(e)==='success').map(e=>e.taskId));
  const waiting=d.tasks.filter(t=>!t.archivedAt&&!pendingIds.has(t.id)&&!doneIds.has(t.id)).map((t,i)=>({t,i,match:aiBriefScopeMatches(scope,t,catMap.get(t.category))})).sort((a,b)=>Number(b.match)-Number(a.match)||a.i-b.i);
  group('TASK BANK · 대기 작업'+(scope==='all'?'':' (대상 사업 관련 후보 우선, 다른 항목도 포함)'),waiting.map(({t})=>taskLabel(t)),30);
@@ -8276,7 +8512,7 @@ function aiBriefBuild(d,{scope='all',intent='priority',includeNotes=false,date=M
  for(let i=0;i<7;i++){
   const day=M.shift(date,-i),q=M.executionStats(d,day),c=i===0?daily:checklistStats(d,day,active);
   if(q.total||c.total)summaries.push(day+' · 할 일 성공 '+q.success+' / 실패 '+q.failed+' / 미선택 '+q.pending+' · 체크리스트 성공 '+c.done+' / 실패 '+c.failed+' / 미선택 '+c.pending);
-  if(i>0)for(const x of c.rows)if(x.outcome!=='pending')checkResults.push(day+' · '+outcomeLabel(x.outcome)+' · '+aiBriefText(x.title,180))
+  if(i>0)for(const x of c.rows)if(x.outcome!=='pending')checkResults.push(day+' · '+outcomeLabel(x.outcome)+' · '+aiBriefText(weeklyLabel(x,d),180))
  }
  group('최근 7일 · 날짜별 실행 집계',summaries,7);
  group('이전 날짜 체크리스트 평가',checkResults,35);
