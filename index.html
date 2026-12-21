@@ -2562,8 +2562,60 @@ body.dark #today .today-outcome-progress .today-outcome-fail{color:#f0a18d}
 #calendar .cal-event.short-event .cal-category-badge{display:none}
 #calendar .cal-event.short-event.cal-event-tiny .cal-event-time{display:none}
 #calendar .cal-event.short-event.cal-event-tiny .cal-event-main strong{line-height:13px}
+/* V3.29: compact life vision, daily scoring and readable period statistics. */
+.life-vision-card{flex:none;min-width:0;border:1px solid var(--rule);border-radius:4px;background:var(--surface);overflow:hidden}
+.life-vision-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 6px;background:var(--road-heading-bg);color:#eef3f8}
+.life-vision-head strong{font-size:var(--road-font,12px);font-weight:700;min-width:0}
+.life-vision-head button{flex:none;min-height:20px;font-size:10px;padding:2px 5px;color:var(--ink)}
+.life-vision-text{display:block;max-height:min(28vh,220px);min-height:2.5em;overflow:auto;padding:5px 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.life-score-entry{flex:none;white-space:nowrap;padding:2px 5px;font-size:10px;min-height:21px;color:var(--ink)}
+.life-score-fallback{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:11px;padding:3px 2px;border-top:1px solid var(--rule)}
+.life-score-dialog,.life-score-stats{display:grid;gap:9px;min-width:0}
+.life-score-nav,.life-score-range{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.life-score-nav input{flex:0 1 156px;width:auto;min-width:110px;margin:0;padding:4px 6px}
+.life-score-nav button,.life-score-range button{flex:none}
+.life-score-range strong{font-size:12px;flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums;white-space:normal}
+.life-score-status{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:6px 8px;background:var(--cell);border:1px solid var(--rule);border-radius:4px;font-size:12px}
+.life-score-save-state{margin-left:auto;font-size:11px;color:var(--muted)}
+.life-score-legend{font-size:11px;color:var(--muted);line-height:1.45}
+.life-score-vision{padding:6px 8px;border:1px solid var(--rule);border-radius:4px;font-size:12px;background:var(--surface)}
+.life-score-vision summary{font-weight:700;cursor:pointer}
+.life-score-vision-text{white-space:pre-wrap;overflow-wrap:anywhere;max-height:135px;overflow:auto;padding-top:5px}
+.life-score-list{display:grid;gap:8px;max-height:55vh;overflow:auto;overscroll-behavior:contain}
+.life-score-group{border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:4px;min-width:0;overflow:hidden}
+.life-score-group h3{font-size:12px;margin:0;padding:5px 7px;background:var(--cell)}
+.life-score-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 7px;border-top:1px solid var(--rule)}
+.life-score-goal-label{display:grid;gap:3px;min-width:0}
+.life-score-goal-label strong{font-size:12px;overflow-wrap:anywhere}
+.life-score-goal-text{font-size:11px;line-height:1.35;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.life-score-options{display:flex;gap:3px;flex-wrap:nowrap;align-items:center}
+.life-score-option{font-variant-numeric:tabular-nums;min-width:27px;padding:3px 4px;font-size:12px}
+.life-score-option[aria-pressed=true]{background:#438d76;color:white;border-color:#337760;font-weight:700}
+.life-score-option.score-clear[aria-pressed=true]{background:var(--cell);color:var(--muted);border-color:var(--rule)}
+.life-score-stats-content{display:grid;gap:9px;min-width:0}
+.life-score-stats-content h3{font-size:13px;margin:3px 0 0}
+.life-score-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.life-score-bars{display:grid;gap:5px;padding:7px 9px;border:1px solid var(--rule);border-radius:5px;background:var(--surface)}
+.life-score-bar-row{display:grid;grid-template-columns:minmax(80px,35%) minmax(0,1fr) 32px;gap:7px;align-items:center;min-width:0;font-size:11px}
+.life-score-bar-label{min-width:0;overflow-wrap:anywhere}
+.life-score-bar-track{height:9px;border-radius:4px;background:var(--cell-alt);overflow:hidden;border:1px solid var(--rule)}
+.life-score-bar-track i{height:100%;display:block;border-radius:3px}
+.life-score-bar-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.life-score-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.life-score-chart{display:grid;align-content:start;gap:5px;min-width:0;border:1px solid var(--rule);border-radius:5px;padding:7px;background:var(--surface);font-size:12px}
+.life-score-chart-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.life-score-chart-heading select{width:auto;min-width:90px;max-width:100%;font-size:11px}
+.life-score-canvas{display:block;width:100%;min-width:0;color:var(--ink)}
+.life-score-group-summary{display:grid;gap:3px;font-size:11px}
+.life-score-group-summary>div{display:grid;grid-template-columns:8px minmax(0,1fr) 30px;gap:4px;align-items:center}
+.life-score-group-summary i,.life-score-table-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.life-score-group-summary strong{text-align:right}
+.life-score-table-scroll{overflow:auto;max-height:43vh}
+.life-score-table td:first-child,.life-score-table th:first-child{text-align:left}
+.life-score-table-dot{margin-right:5px}
+@media(max-width:560px){.life-score-item{grid-template-columns:1fr;gap:5px}.life-score-options{justify-content:flex-end}.life-score-option{flex:1;min-width:23px}.life-score-chart-grid{grid-template-columns:1fr}.life-score-summary .strategy-stat-card strong{font-size:16px}.life-score-bar-row{grid-template-columns:minmax(70px,43%) minmax(0,1fr) 28px;gap:4px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.28 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.29 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="category-edit-top" title="분류 및 행동 유형 편집">분류 편집</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section id="home-checklist-panel" class="home-dock-module" hidden aria-label="데일리 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">제작 타이머 · POMODORO</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="daily-structure-edit" title="대분류 및 세부 항목 구조 편집">구조 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -3892,6 +3944,17 @@ function desktopRoadProfiles(width){
  }return result
 }
 
+let lifeVisionExpanded=false;try{lifeVisionExpanded=localStorage.getItem('life-roadmap:life-vision-open:local')==='1'}catch{}
+function lifeVisionPanel(){
+ const card=div('life-vision-card'),header=div('life-vision-head');
+ const toggle=b(lifeVisionExpanded?'접기 ▴':'펼치기 ▾',()=>{lifeVisionExpanded=!lifeVisionExpanded;try{localStorage.setItem('life-roadmap:life-vision-open:local',lifeVisionExpanded?'1':'0')}catch{}renderRoad()},'',{'aria-expanded':String(lifeVisionExpanded),'aria-label':'내가 최종적으로 원하는 삶 펼치기 또는 접기'});
+ header.append(el('strong',{},'내가 최종적으로 원하는 삶'),toggle);card.append(header);
+ if(lifeVisionExpanded){
+  const field=roadField('div',lifeVisionText(data),'원하는 삶의 모습을 작성하세요.',v=>{if(v.length>20000)throw Error('20,000자 이내로 작성해 주세요.');if(v!==lifeVisionText(data))strategyWrite(data,'lifeVision',v)},5,'ultimate-life-vision','life-vision-text');
+  card.append(field)
+ }
+ return card
+}
 function renderRoad(){
  const root=$('roadmap'),scroll=root.scrollTop;$('sheet-archive').hidden=!data.sheetArchive;
  const grid=div('goalgrid road-section-grid'),main=data.roadmap.goals.filter(g=>g.group!=='공통 기반'),common=data.roadmap.goals.filter(g=>g.group==='공통 기반');
@@ -3905,7 +3968,7 @@ function renderRoad(){
  for(let i=0;i<3;i++)grid.append(el('div',{class:'road-section-outline road-section-'+i,'aria-hidden':'true',style:{gridColumn:(i+1)+' / '+(i+2),gridRow:'1 / '+commonStart}}));
  grid.append(el('div',{class:'road-section-outline road-section-3','aria-hidden':'true',style:{gridColumn:'1 / 4',gridRow:commonStart+' / '+end}}));
  const life=vision('vision'),day=vision('idealDay');life.classList.add('road-section-4');day.classList.add('road-section-5');
- root.replaceChildren(div('road-fit-content',grid,div('visions road-section-visions',life,day)));
+ root.replaceChildren(div('road-fit-content',lifeVisionPanel(),grid,div('visions road-section-visions',life,day)));
  $('sheet-archive').hidden=!data.sheetArchive;fitRoad();root.scrollTop=scroll
 }
 function showSheetArchive(){const a=data.sheetArchive;if(!a)return;const pre=el('pre',{class:'source-archive'},JSON.stringify(a,null,2));dialog('시트 이전 원본 보관',[div('muted','기존 로드맵 목표, 분류, 만다라트, 날짜 없는 기록 및 셀 메모의 원본입니다. 공개 저장소에 업로드되지 않습니다.'),pre],[])}
@@ -7089,6 +7152,60 @@ const STRATEGY_SOURCES=[['manual','직접 기록'],['production','콘텐츠 제�
 function strategyMap(v){return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}
 function strategyData(d){const x=strategyMap(d.executionSystem);return {dominos:strategyMap(x.dominos),activeId:typeof x.activeId==='string'?x.activeId:null,rules:strategyMap(x.rules),daily:strategyMap(x.daily)}}
 function strategyWrite(d,key,value){d.executionSystem={...strategyMap(d.executionSystem),[key]:value}}
+/* V3.29: independent life-direction scores and ultimate vision.
+   Keep these fields inside the existing versioned executionSystem snapshot and recursive cloud merge. */
+const LIFE_SCORE_GROUPS=['생계와 경제적 자립','사랑과 관계','재미와 행복','공통 기반'];
+const LIFE_SCORE_COLORS=['#63869b','#a58b9e','#a49770','#6a9686','#8291a0'];
+function lifeScoreMap(d){return strategyMap(d.executionSystem?.lifeScores)}
+function lifeScoreValid(v){return !!v&&Number.isInteger(v.score)&&v.score>=0&&v.score<=5}
+function lifeScoreGoals(d){
+ return (d.roadmap?.goals||[]).filter(g=>typeof g.id==='string'&&typeof g.title==='string').map(g=>({id:g.id,title:g.title,group:g.group||'기타',text:g.text||''}))
+}
+function lifeScoreGroupLabel(d,group){
+ const i=LIFE_SCORE_GROUPS.indexOf(group);return i>=0?(d.roadmap?.groupLabels?.[i]||group):group
+}
+function lifeScoreColor(group){return LIFE_SCORE_COLORS[LIFE_SCORE_GROUPS.indexOf(group)]||LIFE_SCORE_COLORS[4]}
+function lifeScoreDateState(d,date){
+ const all=lifeScoreGoals(d),bucket=strategyMap(lifeScoreMap(d)[date]),scores=all.map(g=>bucket[g.id]).filter(lifeScoreValid),sum=scores.reduce((n,x)=>n+x.score,0);
+ return {total:all.length,count:scores.length,average:scores.length?sum/scores.length:null}
+}
+function lifeScoreWrite(d,date,id,score,today=M.today()){
+ if(!M.calDateOK(date)||date>today)throw Error('오늘 이전의 날짜만 기록할 수 있습니다.');
+ const goal=lifeScoreGoals(d).find(g=>g.id===id);if(!goal)throw Error('로드맵 항목을 찾을 수 없습니다.');
+ if(score!==null&&(!Number.isInteger(score)||score<0||score>5))throw Error('0~5점 중 선택해 주세요.');
+ const all=lifeScoreMap(d),bucket={...strategyMap(all[date])};
+ if(score===null){if(!Object.hasOwn(bucket,id))return;delete bucket[id]}
+ else Object.defineProperty(bucket,id,{value:{score,title:goal.title,group:goal.group},enumerable:true,writable:true,configurable:true});
+ // Retain the day bucket even when empty, allowing disjoint goal edits to merge without deleting a whole day.
+ strategyWrite(d,'lifeScores',{...all,[date]:bucket})
+}
+function lifeScoreRange(mode,date){
+ if(mode==='week'){const start=weeklyStart(date);return {start,end:M.shift(start,6)}}
+ if(mode==='month'){const [y,m]=date.split('-').map(Number),start=date.slice(0,7)+'-01',next=String(m===12?y+1:y).padStart(4,'0')+'-'+String(m===12?1:m+1).padStart(2,'0')+'-01';return {start,end:M.shift(next,-1)}}
+ return {start:date.slice(0,4)+'-01-01',end:date.slice(0,4)+'-12-31'}
+}
+function lifeScorePeriod(d,mode,date,today=M.today()){
+ const range=lifeScoreRange(mode,date),goals=new Map(lifeScoreGoals(d).map(g=>[g.id,g])),entries=[];
+ for(const [day,bucket] of Object.entries(lifeScoreMap(d))){
+  if(!M.calDateOK(day)||day<range.start||day>range.end||day>today)continue;
+  for(const [id,v] of Object.entries(strategyMap(bucket)))if(lifeScoreValid(v)){
+   if(!goals.has(id))goals.set(id,{id,title:typeof v.title==='string'?v.title:id,group:typeof v.group==='string'?v.group:'기타',text:''});
+   entries.push({date:day,id,score:v.score})
+  }
+ }
+ const records=new Map();for(const e of entries){if(!records.has(e.id))records.set(e.id,[]);records.get(e.id).push(e)}
+ const rows=[...goals.values()].map(g=>{const e=records.get(g.id)||[],sum=e.reduce((n,r)=>n+r.score,0);return {...g,sum,count:e.length,avg:e.length?sum/e.length:null}});
+ const groupIds=[...new Set(rows.map(r=>r.group))],groups=groupIds.map(group=>{const items=rows.filter(r=>r.group===group),count=items.reduce((n,r)=>n+r.count,0),sum=items.reduce((n,r)=>n+r.sum,0);return {group,count,sum,avg:count?sum/count:null}});
+ const sum=entries.reduce((n,e)=>n+e.score,0);return {...range,rows,groups,entries,days:new Set(entries.map(e=>e.date)).size,count:entries.length,avg:entries.length?sum/entries.length:null}
+}
+function lifeScoreTrend(q,mode,goalId='all'){
+ const keys=mode==='year'?Array.from({length:12},(_,i)=>q.start.slice(0,4)+'-'+String(i+1).padStart(2,'0')):Array.from({length:mode==='week'?7:Number(q.end.slice(8))},(_,i)=>M.shift(q.start,i));
+ const map=new Map(keys.map(k=>[k,[]]));
+ for(const e of q.entries)if(goalId==='all'||goalId===e.id)map.get(mode==='year'?e.date.slice(0,7):e.date)?.push(e.score);
+ return keys.map(key=>{const values=map.get(key);return {key,label:mode==='year'?Number(key.slice(5))+'월':Number(key.slice(8))+'일',count:values.length,avg:values.length?values.reduce((n,v)=>n+v,0)/values.length:null}})
+}
+function lifeScoreRoutine(title){const v=String(title||'').toLowerCase().replace(/\s+/g,'');return /삶의방향|라이프로드맵|liferoadmap/.test(v)&&/점수|평가|채점|회고|score/.test(v)}
+function lifeVisionText(d){const v=d.executionSystem?.lifeVision;return typeof v==='string'?v:''}
 function strategyText(v,max=500){return typeof v==='string'?v.trim().slice(0,max):''}
 function dominoItems(d,completed=false){return Object.entries(strategyData(d).dominos).filter(([id,x])=>x&&typeof x==='object'&&strategyText(x.title)&&!!(x.archived||x.completedDate)===completed).map(([id,x])=>({...x,id})).sort((a,b)=>(a.order||0)-(b.order||0)||a.id.localeCompare(b.id))}
 function dominoActive(d){const s=strategyData(d),items=dominoItems(d).filter(x=>!x.completedDate);return items.find(x=>x.id===s.activeId)||items[0]||null}
@@ -7576,7 +7693,7 @@ function checklistRefreshOutcome(row,x){
  const auto=row.querySelector('.checklist-outcome-auto');if(auto){auto.dataset.state=x.outcome;auto.textContent=x.done?'성공':'미달';auto.setAttribute('aria-label',x.title+' 자동 판정 '+auto.textContent)}
 }
 function checklistPanel(date,mode='today'){
- const q=checklistStats(data,date,productionActive),fold=!!checklistFold[mode],rows=div('checklist-rows'),future=date>M.today(),editable=date===M.today()&&!document.body.classList.contains('mobile-screen-locked'),canSchedule=M.workspaceLayout(data.settings).calendar,period=checklistPeriod(data,M.today(),7,productionActive);
+ const q=checklistStats(data,date,productionActive),fold=!!checklistFold[mode],rows=div('checklist-rows'),future=date>M.today(),editable=date===M.today()&&!document.body.classList.contains('mobile-screen-locked'),canSchedule=M.workspaceLayout(data.settings).calendar,period=checklistPeriod(data,M.today(),7,productionActive),scoreRule=q.rows.find(x=>lifeScoreRoutine(x.title));
  const toggle=b(fold?'펼치기 ▾':'접기 ▴',()=>{checklistFold[mode]=!fold;strategyViewSave();if(mode==='timer'){pomoSignature='';pomoRenderView()}else renderToday()},'checklist-fold',{'aria-expanded':String(!fold)});
  const panel=el('section',{class:'daily-checklist'+(fold?' checklist-folded':''),'data-checklist-date':date,'aria-label':'데일리 체크리스트'},div('strategy-heading',el('strong',{title:date},'데일리 체크리스트'),b('통계',()=>checklistHistoryDialog(),'checklist-history-button',{title:'최근 7일 체크리스트 '+(period.total?period.pct+'%':'—')}),toggle),el('div',{class:'strategy-meter checklist-meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':q.pct,'aria-label':'체크리스트 완료율','aria-valuetext':checklistSummaryTitle(q)},el('i',{style:{width:q.pct+'%'}})));
  if(fold)return panel;
@@ -7599,9 +7716,10 @@ function checklistPanel(date,mode='today'){
   else if(x.unit==='check')value=null;
   else{const field=el('input',{type:'number',class:'checklist-value',min:0,max:x.unit==='minutes'?1440:99999,step:1,value:String(x.actual),disabled:future,'aria-label':x.title+' 실적',onchange:e=>{const val=e.target.value;if(String(val).trim()===''||!Number.isSafeInteger(Number(val))||Number(val)<0||Number(val)>(x.unit==='minutes'?1440:99999)){toast('실적을 확인하세요.');e.target.value=String(x.actual);return}strategyChange(()=>checklistSetActual(data,x.id,date,val))}});value=div('checklist-number',field,span('muted','/ '+x.target+checklistUnit(x)))}
   const plan=canSchedule?b(todayScheduleLabel(ce),()=>checklistCalendarDialog({id:ce?.id,checklistId:x.id,date,start:ce?.start??540,end:ce?.end??Math.min(1440,540+(x.unit==='minutes'?Math.max(15,Math.ceil(x.target/15)*15):30)),allDay:ce?.allDay}),'cal-plan-button'+(ce?' today-scheduled-badge':''),{title:todayScheduleTitle(ce),'aria-label':x.title+' 시간 배정'}):ce?span('today-scheduled-badge',todayScheduleLabel(ce)):null;
-  row.append(grip,el('span',{class:'checklist-rank',title:(i+1)+'번 항목'},String(i+1)),check,checklistInlineTitle(x,date));if(value)row.append(value);if(auto)row.append(span('checklist-auto','자동'));if(plan)row.append(plan);row.append(checklistItemActions(x,date,false,editable));rows.append(row)
+  row.append(grip,el('span',{class:'checklist-rank',title:(i+1)+'번 항목'},String(i+1)),check,checklistInlineTitle(x,date));if(value)row.append(value);if(auto)row.append(span('checklist-auto','자동'));if(plan)row.append(plan);if(scoreRule?.id===x.id)row.append(lifeScoreEntryButton(date));row.append(checklistItemActions(x,date,false,editable));rows.append(row)
  }
  if(editable&&q.rows.length)rows.append(checklistInsertGap(q.rows,q.rows.length,date,mode));
+ if(!scoreRule)rows.append(div('life-score-fallback',span('','삶의 방향 점수'),lifeScoreEntryButton(date)));
  if(!q.rows.length&&!editable)rows.append(div('empty','이 날짜에 반복할 항목이 없습니다.'));
  if(editable){
   const field=el('input',{type:'text',value:checklistDraft,maxlength:500,placeholder:'매일 할 일 입력 · Enter','aria-label':'체크리스트 바로 입력',enterkeyhint:'done'});
@@ -7802,6 +7920,101 @@ function checklistLiveTick(force=false){
   for(const row of node.querySelectorAll('[data-checklist-id]')){const x=q.rows.find(v=>v.id===row.dataset.checklistId);if(!x)continue;checklistRefreshOutcome(row,x);const v=row.querySelector('.checklist-actual');if(v)v.textContent=checklistCaption(x)}
  }
 }
+/* Daily scoring is autosaved per goal; the checklist outcome remains independently selectable. */
+function lifeScoreEntryButton(date){
+ const q=lifeScoreDateState(data,date);
+ return b(q.count?'점수 '+q.count+'/'+q.total:'점수 기록',()=>lifeScoreDialog(date),'life-score-entry',{'data-life-score-entry':date,'aria-label':date+' 삶의 방향 점수 기록','title':'삶의 방향 점수 기록 · '+q.count+'/'+q.total,disabled:date>M.today()})
+}
+function lifeScoreRefreshEntries(){
+ for(const node of document.querySelectorAll('[data-life-score-entry]')){
+  const q=lifeScoreDateState(data,node.dataset.lifeScoreEntry);
+  node.textContent=q.count?'점수 '+q.count+'/'+q.total:'점수 기록';node.title='삶의 방향 점수 기록 · '+q.count+'/'+q.total
+ }
+}
+function lifeScoreFmt(v){return v===null?'—':v.toFixed(1)}
+function lifeScoreDialog(date=M.today()){
+ let current=M.calDateOK(date)&&date<=M.today()?date:M.today(),busy=false;
+ const root=div('life-score-dialog'),nav=div('life-score-nav'),status=div('life-score-status'),list=div('life-score-list');
+ function draw(){
+  const today=M.today(),editable=persistence&&!document.body.classList.contains('mobile-screen-locked')&&current<=today;
+  const q=lifeScoreDateState(data,current),goals=lifeScoreGoals(data),bucket=strategyMap(lifeScoreMap(data)[current]),oldScroll=list.scrollTop;
+  const dt=el('input',{type:'date',value:current,max:today,'aria-label':'점수 기록 날짜',disabled:busy,onchange:e=>{const v=e.target.value;if(M.calDateOK(v)&&v<=today){current=v;draw()}else{e.target.value=current;toast('오늘 이전 날짜를 선택하세요.')}}});
+  nav.replaceChildren(b('‹',()=>{current=M.shift(current,-1);draw()},'',{disabled:busy,'aria-label':'전날 점수'}),dt,b('›',()=>{current=M.shift(current,1);draw()},'',{disabled:busy||current>=today,'aria-label':'다음 날 점수'}),b('오늘',()=>{current=today;draw()},'',{disabled:busy||current===today}));
+  status.replaceChildren(el('strong',{},q.count+'/'+q.total+'개 기록'),span('muted','평균 '+lifeScoreFmt(q.average)+(q.average===null?'':' / 5')),span('life-score-save-state',busy?'저장 중':!persistence?'저장 오류':q.count?'자동 저장됨':'미기록'));
+  list.replaceChildren(...[...new Set(goals.map(g=>g.group))].map(group=>el('section',{class:'life-score-group',style:{borderLeftColor:lifeScoreColor(group)}},el('h3',{},lifeScoreGroupLabel(data,group)),...goals.filter(g=>g.group===group).map(goal=>{
+   const v=bucket[goal.id],score=lifeScoreValid(v)?v.score:null;
+   const controls=el('div',{class:'life-score-options',role:'group','aria-label':goal.title+' 점수'},...[0,1,2,3,4,5,null].map(n=>b(n===null?'—':String(n),()=>write(goal.id,n),'life-score-option'+(n===null?' score-clear':''),{'aria-pressed':String(score===n),'aria-label':goal.title+' '+(n===null?'미기록':n+'점'),title:n===null?'미기록으로 지우기':['관련 행동 없음','아주 조금 실행','일부 실행','의미 있는 실행','충분히 집중','매우 만족스러운 실행'][n],disabled:!editable||busy})));
+   const label=div('life-score-goal-label',el('strong',{},goal.title),goal.text?span('life-score-goal-text',goal.text):null);
+   return div('life-score-item',label,controls)
+  }))));
+  list.scrollTop=oldScroll
+ }
+ async function write(id,score){
+  if(busy||!persistence||document.body.classList.contains('mobile-screen-locked'))return;
+  const date=current,prior=lifeScoreMap(data)[date]?.[id];if((lifeScoreValid(prior)?prior.score:null)===score)return;
+  busy=true;draw();
+  try{await strategyChange(()=>lifeScoreWrite(data,date,id,score),null,false)}finally{busy=false;lifeScoreRefreshEntries();if(root.isConnected)draw()}
+ }
+ const vision=lifeVisionText(data);
+ root.append(nav,status);if(vision)root.append(el('details',{class:'life-score-vision'},el('summary',{},'내가 최종적으로 원하는 삶'),div('life-score-vision-text',vision)));root.append(div('life-score-legend','0: 행동 없음 · 1~2: 일부 실행 · 3: 의미 있는 실행 · 4~5: 충분히 집중 · —: 미기록'),list);
+ draw();dialog('삶의 방향 점수 기록',[root],[b('통계',()=>lifeScoreStatsDialog(current,()=>lifeScoreDialog(current)))]);
+ $('dialog').style.width='min(760px,96vw)';$('dialog').style.maxHeight='90vh'
+}
+function lifeScoreCanvas(label,height,draw){
+ const canvas=el('canvas',{class:'life-score-canvas',role:'img','aria-label':label,style:{height:height+'px'}});
+ requestAnimationFrame(()=>{
+  if(!canvas.isConnected)return;
+  const w=Math.max(200,canvas.clientWidth||320),h=height,dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext('2d');if(!ctx)return;
+  ctx.scale(dpr,dpr);const style=getComputedStyle(canvas),ink=style.color||'#344b53',rule=getComputedStyle(document.body).getPropertyValue('--rule').trim()||'#9ba8a8';
+  draw(ctx,w,h,ink,rule)
+ });
+ return canvas
+}
+function lifeScoreLine(points){
+ return lifeScoreCanvas('기간별 평균 점수 추이',200,(ctx,w,h,ink,rule)=>{
+  const left=30,right=w-13,top=15,bottom=h-30,dx=(right-left)/Math.max(1,points.length-1),y=v=>bottom-(bottom-top)*v/5,x=i=>left+i*dx;
+  ctx.font='10px sans-serif';ctx.textBaseline='middle';ctx.lineWidth=1;ctx.textAlign='right';
+  for(let n=0;n<=5;n++){ctx.strokeStyle=rule;ctx.beginPath();ctx.moveTo(left,y(n));ctx.lineTo(right,y(n));ctx.stroke();ctx.fillStyle=ink;ctx.fillText(String(n),left-7,y(n))}
+  const stride=Math.max(1,Math.ceil(points.length/Math.max(3,Math.floor((right-left)/37))));
+  ctx.textAlign='center';for(let i=0;i<points.length;i++)if(i%stride===0||i===points.length-1){ctx.fillStyle=ink;ctx.fillText(points[i].label,x(i),bottom+15)}
+  const color='#438d76';ctx.strokeStyle=color;ctx.lineWidth=2;let prev=false;ctx.beginPath();for(let i=0;i<points.length;i++){if(points[i].avg===null){prev=false;continue}if(prev)ctx.lineTo(x(i),y(points[i].avg));else ctx.moveTo(x(i),y(points[i].avg));prev=true}ctx.stroke();
+  ctx.fillStyle=color;for(let i=0;i<points.length;i++)if(points[i].avg!==null){ctx.beginPath();ctx.arc(x(i),y(points[i].avg),3,0,Math.PI*2);ctx.fill()}
+  if(!points.some(p=>p.avg!==null)){ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.fillText('아직 기록이 없습니다.',(left+right)/2,(top+bottom)/2)}
+ })
+}
+function lifeScoreRadar(groups){
+ return lifeScoreCanvas('삶의 영역별 평균 점수 균형',238,(ctx,w,h,ink,rule)=>{
+  const g=groups.length?groups:[],n=g.length;if(n<3){ctx.fillStyle=ink;ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('비교할 영역이 부족합니다.',w/2,h/2);return}
+  const cx=w/2,cy=h/2,r=Math.min(82,(w-90)/2,(h-47)/2),coord=(i,v)=>{const angle=-Math.PI/2+i*2*Math.PI/n;return [cx+Math.cos(angle)*r*v/5,cy+Math.sin(angle)*r*v/5]};
+  ctx.lineWidth=1;ctx.strokeStyle=rule;
+  for(let k=1;k<=5;k++){ctx.beginPath();for(let i=0;i<n;i++){const [x,y]=coord(i,k);if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.stroke()}
+  for(let i=0;i<n;i++){const [x,y]=coord(i,5);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke()}
+  const complete=g.every(x=>x.avg!==null);ctx.strokeStyle='#438d76';ctx.lineWidth=2;
+  if(complete){ctx.beginPath();for(let i=0;i<n;i++){const [x,y]=coord(i,g[i].avg);if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.closePath();ctx.fillStyle='#438d7635';ctx.fill();ctx.stroke()}
+  else for(let i=0;i<n;i++){const j=(i+1)%n;if(g[i].avg===null||g[j].avg===null)continue;ctx.beginPath();ctx.moveTo(...coord(i,g[i].avg));ctx.lineTo(...coord(j,g[j].avg));ctx.stroke()}
+  ctx.font='10px sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
+  for(let i=0;i<n;i++){const [x,y]=coord(i,5.85),label=lifeScoreGroupLabel(data,g[i].group);ctx.fillStyle=ink;let text=label.length>12?label.slice(0,11)+'…':label;const xx=Math.max(38,Math.min(w-38,x));ctx.fillText(text,xx,y);if(g[i].avg!==null){const [px,py]=coord(i,g[i].avg);ctx.fillStyle=lifeScoreColor(g[i].group);ctx.beginPath();ctx.arc(px,py,4,0,Math.PI*2);ctx.fill()}}
+ })
+}
+function lifeScoreStatsDialog(date=M.today(),back=null){
+ const today=M.today();let anchor=M.calDateOK(date)&&date<=today?date:today,mode='week',trendId='all';
+ const root=div('life-score-stats'),tabs=div('checklist-history-tabs'),content=div('life-score-stats-content');
+ function draw(){
+  const q=lifeScorePeriod(data,mode,anchor,today),ordered=q.rows.slice().sort((a,b)=>(a.avg??Infinity)-(b.avg??Infinity)||a.title.localeCompare(b.title,'ko'));
+  tabs.replaceChildren(...[['week','주간'],['month','월간'],['year','연간']].map(([k,label])=>b(label,()=>{mode=k;draw()},k===mode?'primary':'',{'aria-pressed':String(mode===k)})));
+  const nav=div('life-score-range',b('‹',()=>{anchor=M.shift(q.start,-1);draw()},'',{'aria-label':'이전 기간'}),el('strong',{},q.start+' ~ '+q.end),b('›',()=>{anchor=M.shift(q.end,1);draw()},'',{disabled:q.end>=today,'aria-label':'다음 기간'}),b('현재',()=>{anchor=today;draw()},'',{disabled:today>=q.start&&today<=q.end}));
+  const summary=div('life-score-summary',div('strategy-stat-card',span('muted','평균 점수'),el('strong',{},lifeScoreFmt(q.avg)+(q.avg===null?'':' /5'))),div('strategy-stat-card',span('muted','기록한 날'),el('strong',{},q.days+'일')),div('strategy-stat-card',span('muted','항목별 기록 수'),el('strong',{},q.count+'건')));
+  const bars=div('life-score-bars',...ordered.map(r=>div('life-score-bar-row',span('life-score-bar-label',r.title),el('div',{class:'life-score-bar-track',role:'progressbar','aria-label':r.title+' 평균 점수','aria-valuemin':0,'aria-valuemax':5,'aria-valuenow':r.avg===null?null:r.avg,'aria-valuetext':r.avg===null?'미기록':lifeScoreFmt(r.avg)+'점'},r.avg===null?null:el('i',{style:{width:r.avg/5*100+'%',background:lifeScoreColor(r.group)}})),span('life-score-bar-value',lifeScoreFmt(r.avg)))));
+  if(!q.rows.some(r=>r.id===trendId))trendId='all';
+  const trendSelect=select([['all','전체 평균'],...q.rows.map(r=>[r.id,r.title])],trendId,v=>{trendId=v;draw()},{'aria-label':'점수 추이 항목'});
+  const trend=div('life-score-chart',div('life-score-chart-heading',el('strong',{},'기간별 추이'),trendSelect),lifeScoreLine(lifeScoreTrend(q,mode,trendId)));
+  const balance=div('life-score-chart',el('strong',{},'삶의 영역 균형'),lifeScoreRadar(q.groups),div('life-score-group-summary',...q.groups.map(g=>div('',el('i',{style:{background:lifeScoreColor(g.group)}}),span('',lifeScoreGroupLabel(data,g.group)),el('strong',{},lifeScoreFmt(g.avg))))));
+  const table=el('table',{class:'strategy-stat-table life-score-table'},el('thead',{},el('tr',{},...['항목','누적 점수','평균','기록 일수'].map(k=>el('th',{},k)))),el('tbody',{},...ordered.map(r=>el('tr',{},el('td',{title:lifeScoreGroupLabel(data,r.group)},el('span',{class:'life-score-table-dot',style:{background:lifeScoreColor(r.group)}}),r.title),el('td',{},r.count?String(r.sum):'—'),el('td',{},lifeScoreFmt(r.avg)),el('td',{},r.count+'일')))));
+  content.replaceChildren(nav,summary,div('life-score-legend','평균은 실제 기록한 점수만 계산합니다. 0점과 미기록은 구분되며, 이 점수는 실제 소요 시간이 아닌 자기평가입니다.'),el('h3',{},'항목별 평균 점수'),bars,div('life-score-chart-grid',trend,balance),el('h3',{},'항목별 기록'),div('life-score-table-scroll',table))
+ }
+ root.append(tabs,content);draw();dialog('삶의 방향 점수 통계',[root],[],back);$('dialog').style.width='min(940px,96vw)';$('dialog').style.maxHeight='90vh'
+}
 function checklistHistoryDialog(back=null,weekly=false){
  const today=M.today(),latest=weekly?weeklyStart(today):today,root=div('checklist-history'),tabs=div('checklist-history-tabs'),options=weekly?[[4,'4주'],[12,'12주'],[52,'52주']]:[[7,'7일'],[30,'30일'],[90,'90일']],step=weekly?7:1;let count=options[0][0],end=latest;
  const heading=weekly?'주간 체크리스트':'데일리 체크리스트';
@@ -7814,7 +8027,7 @@ function checklistHistoryDialog(back=null,weekly=false){
  }
  draw();
  const manage=persistence&&!document.body.classList.contains('mobile-screen-locked')?[b('항목 관리',weekly?weeklySettingsDialog:checklistSettingsDialog,'',{title:'보관 항목 복구 및 기존 반복·연동 설정 관리'})]:[];
- dialog(heading+' 통계',[tabs,root],manage,back)
+ dialog(heading+' 통계',[tabs,root],weekly?manage:[...manage,b('삶의 방향 통계',()=>lifeScoreStatsDialog(today,()=>checklistHistoryDialog(back)))],back)
 }
 function weeklyChecklistHistoryDialog(back=null){return checklistHistoryDialog(back,true)}
 
