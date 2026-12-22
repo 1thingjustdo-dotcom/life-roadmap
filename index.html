@@ -123,7 +123,7 @@
 /* V1.7 spreadsheet selection, fixed formatting strip, balanced layout and themes */
 :root{--surface:#fff;--canvas:#edf1f3;--cell:#e4edf2;--cell-alt:#f5f8fa;--hover:#e6eff4;--select:#2f79b7;--header:#3c525f;--control:#fff;--rule:#c5d2d9;--shadow:#142a3520}
 body{background:var(--canvas)}
-.shell{height:calc(100vh - 82px);padding:7px;gap:6px}
+.shell{height:calc(100vh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,36px));padding:7px;gap:6px}
 .topbar{height:46px}
 .sheet-toolbar{height:36px;display:flex;align-items:center;gap:5px;padding:3px 12px;border-bottom:1px solid var(--line);background:var(--surface);overflow-x:auto;white-space:nowrap;font-size:11px}
 .sheet-toolbar button,.sheet-toolbar select{padding:3px 6px;border:1px solid var(--line);border-radius:3px;font-size:11px;background:var(--control)}
@@ -365,7 +365,7 @@ body.selecting-cells,body.selecting-cells *{user-select:none!important;cursor:ce
 
 /* V1.14 independent Daily visibility and TODAY-only focus */
 .shell.full-upper .upper{flex:1;min-height:0}
-.shell.focus-only{height:calc(100vh - 46px);min-height:0}
+.shell.focus-only{height:calc(100vh - var(--roadmap-topbar-height,46px));min-height:0}
 .shell.focus-only .upper{height:100%;justify-content:center}
 .shell.focus-only #today-panel{max-width:1120px;width:100%;margin:0 auto}
 .shell.focus-only #today{padding:14px 18px}
@@ -845,7 +845,7 @@ body.dark .cal-time-line.minor{border-top-color:color-mix(in srgb,var(--rule) 50
 
  .sheet-toolbar:not([hidden]){position:relative;z-index:60;height:auto;min-height:36px;width:100%;max-width:100%;flex-wrap:wrap;overflow:visible;gap:4px;padding:5px 6px;white-space:normal;background:var(--surface)}
  #mobile-workspace-scroll{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
- #mobile-workspace-scroll #shell{margin-top:0;min-width:1000px;width:max(1000px,100vw);zoom:var(--workspace-zoom,1);height:calc((100vh - 46px - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));height:calc((100dvh - 46px - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1))}
+ #mobile-workspace-scroll #shell{margin-top:0;min-width:1000px;width:max(1000px,100vw);zoom:var(--workspace-zoom,1);height:calc((100vh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));height:calc((100dvh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1))}
  .mobile-zoom-controls{display:inline-flex;align-items:center;gap:3px;margin-left:auto;flex:none}
  .mobile-zoom-break{display:block;flex-basis:100%;height:0;margin-top:-4px}
  #sheet-toolbar .mobile-zoom-controls button{min-width:30px;min-height:27px;padding:2px 5px}
@@ -855,7 +855,7 @@ body.dark .cal-time-line.minor{border-top-color:color-mix(in srgb,var(--rule) 50
  .sheet-toolbar>button,.sheet-toolbar>select{flex:0 0 auto;max-width:100%;min-height:29px;white-space:nowrap}
  #selection-label{min-width:0;max-width:100%;flex:1 1 45%;white-space:nowrap}
  .sheet-toolbar .toolbar-hint{display:none}
- .shell:not(.focus-only){height:calc(100vh - 46px - var(--mobile-toolbar-height,90px));height:calc(100dvh - 46px - var(--mobile-toolbar-height,90px))}
+ .shell:not(.focus-only){height:calc(100vh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px));height:calc(100dvh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px))}
  #today .today-add :is(input,textarea.roadmap-multiline),#bank .bank-add :is(input,textarea.roadmap-multiline){min-width:0}
  #today .today-add select,#bank .bank-add select{flex:0 1 35%;max-width:35%}
  /* Use zoomable artwork rather than Android's fixed-size native indicators.
@@ -1003,8 +1003,8 @@ body.dark #bottleneck-panel .focus-day-count{color:#f2dfb7;border-color:#9e8557;
  #mobile-screen-lock{position:fixed;left:auto;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;z-index:100;width:42px;height:42px;min-width:42px;border-radius:50%;padding:0;box-shadow:0 2px 9px #0004}
  #mobile-screen-lock span{display:none}
  #mobile-screen-lock svg{width:20px;height:20px}
- #mobile-workspace-scroll:has(#shell.mobile-road-flow){max-height:calc(100vh - 46px - var(--mobile-toolbar-height,90px));max-height:calc(100dvh - 46px - var(--mobile-toolbar-height,90px));overflow-y:auto;overscroll-behavior-y:contain}
- #mobile-workspace-scroll #shell.mobile-road-flow{--mobile-available:calc((100vh - 46px - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));--mobile-available:calc((100dvh - 46px - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));height:auto;min-height:var(--mobile-available)}
+ #mobile-workspace-scroll:has(#shell.mobile-road-flow){max-height:calc(100vh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px));max-height:calc(100dvh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px));overflow-y:auto;overscroll-behavior-y:contain}
+ #mobile-workspace-scroll #shell.mobile-road-flow{--mobile-available:calc((100vh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));--mobile-available:calc((100dvh - var(--roadmap-topbar-height,46px) - var(--mobile-toolbar-height,90px)) / var(--workspace-zoom,1));height:auto;min-height:var(--mobile-available)}
  #shell.mobile-road-flow #upper{flex:0 0 auto;height:max(calc(var(--mobile-available) * var(--mobile-upper-share,.57)),var(--mobile-road-min,260px))!important;min-height:260px}
  #shell.mobile-road-flow.full-upper #upper{height:max(var(--mobile-available),var(--mobile-road-min,260px))!important;flex:none}
  #shell.mobile-road-flow #record-panel:not([hidden]){flex:1 0 auto;min-height:max(100px,calc(var(--mobile-available) * (1 - var(--mobile-upper-share,.57)) - 24px));height:max(100px,calc(var(--mobile-available) * (1 - var(--mobile-upper-share,.57)) - 24px))}
@@ -1078,9 +1078,9 @@ body.dark #bottleneck-panel .focus-day-count{background:#423d32;border-color:#89
 }
 
 /* V2.32: principles occupy spare toolbar width, not a new desktop panel. */
-#sheet-toolbar #principles-strip{display:flex;align-items:center;gap:4px;min-width:100px;flex:1 1 0;margin-left:auto;justify-content:flex-end;white-space:nowrap;overflow:hidden}
+.topbar #principles-strip{display:flex;align-items:center;gap:4px;min-width:100px;flex:1 1 0;margin-left:auto;justify-content:flex-end;white-space:nowrap;overflow:hidden}
 
-#sheet-toolbar #principles-strip .principle-text{min-width:0;flex:0 1 auto;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-align:left;border:1px solid #bdab80;border-radius:5px;background:#f6eedc;font-size:12px;font-weight:800;color:#574323;padding:4px 9px;line-height:16px;height:26px;box-sizing:border-box;box-shadow:inset 3px 0 #b08a4d}
+.topbar #principles-strip .principle-text{min-width:0;flex:0 1 auto;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-align:left;border:1px solid #bdab80;border-radius:5px;background:#f6eedc;font-size:12px;font-weight:800;color:#574323;padding:4px 9px;line-height:16px;height:26px;box-sizing:border-box;box-shadow:inset 3px 0 #b08a4d}
 #principles-strip .principle-viewport{display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
 #principles-strip .principle-track{display:inline-block;white-space:nowrap;max-width:none;will-change:auto;transform:translateX(0)}
 #principles-strip .principle-text.is-moving .principle-track{will-change:transform}
@@ -1088,10 +1088,10 @@ body.dark #bottleneck-panel .focus-day-count{background:#423d32;border-color:#89
 .principle-hover-full{position:fixed;z-index:95;max-width:min(460px,calc(100vw - 20px));padding:10px 12px;border:1px solid #bdab80;border-radius:6px;background:#f6eedc;color:#574323;font-size:13px;font-weight:700;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 4px 14px #0002;pointer-events:none}
 body.dark .principle-hover-full{background:#3b362d;border-color:#89764f;color:#f0dfb7}
 .principle-full-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65;font-weight:700;padding:12px;border:1px solid var(--rule);border-radius:5px;background:var(--cell-alt)}
-body.dark #sheet-toolbar #principles-strip .principle-text{background:#3b362d;border-color:#89764f;color:#f0dfb7;box-shadow:inset 3px 0 #b99a61}
-#sheet-toolbar #principles-strip .principle-nav{flex:none;padding:2px 5px;min-width:19px;line-height:1.4}
-#sheet-toolbar #principles-strip .principle-text:hover{background:#f0e3c7;border-color:#9d8450}
-body.dark #sheet-toolbar #principles-strip .principle-text:hover{background:#494032;border-color:#b99a61}
+body.dark .topbar #principles-strip .principle-text{background:#3b362d;border-color:#89764f;color:#f0dfb7;box-shadow:inset 3px 0 #b99a61}
+.topbar #principles-strip .principle-nav{flex:none;padding:2px 5px;min-width:19px;line-height:1.4}
+.topbar #principles-strip .principle-text:hover{background:#f0e3c7;border-color:#9d8450}
+body.dark .topbar #principles-strip .principle-text:hover{background:#494032;border-color:#b99a61}
 .principle-row{display:flex;flex-direction:column;gap:5px;border-bottom:1px solid var(--rule);padding:6px 0}
 .principle-row textarea{min-height:56px;width:100%}
 .principle-list{max-height:45vh;overflow:auto}
@@ -1107,8 +1107,8 @@ body.dark #today .today-focus-head strong{background:#423d32;border-color:#89764
 #today .today-focus[hidden],#today .today-focus-text[hidden]{display:none!important}
 body.dark #today .today-focus{border-color:#89764f;border-left-color:#a99162}
 @media(max-width:800px),(pointer:coarse){
- #sheet-toolbar #principles-strip{flex:1 0 100%;width:100%;min-width:0;justify-content:flex-start;margin:0}
- #sheet-toolbar #principles-strip .principle-text{flex:1 1 auto}
+ .topbar #principles-strip{flex:1 0 100%;width:100%;min-width:0;justify-content:flex-start;margin:0}
+ .topbar #principles-strip .principle-text{flex:1 1 auto}
 }
 
 /* V2.37: content-sized panels, editable TODAY focus, and focus calendar blocks. */
@@ -2181,6 +2181,7 @@ body.dark{--dashboard-main-heading:#244d43}
 }
 .shell #bottleneck-panel .extra-panel-head,
 .shell #current-situation-panel .extra-panel-head,
+.shell #ai-prompt-panel .extra-panel-head,
 .shell #domino-panel .domino-board > .strategy-heading,
 .shell #producer-panel .extra-panel-head,
 .shell .daily-checklist > .strategy-heading,
@@ -2964,9 +2965,37 @@ body.dark #dialog .life-score-road-grid .life-score-memo-toggle.has-memo{color:#
 .checklist-row.pareto-highlight:not(.checklist-done):not(.checklist-failed) :is(.checklist-title,.weekly-action-field){color:var(--pareto-ink);font-weight:700}
 .weekly-checklist .weekly-fields.has-checklist-flame{grid-template-columns:clamp(50px,39%,102px) 16px minmax(0,1fr);gap:3px}
 @media(pointer:coarse){.checklist-row .checklist-flame-btn{height:25px}}
+
+/* V3.63: readable DAILY RECORD controls across expanded/collapsed and both themes.
+   Explicit foreground + background pairs avoid inheriting white text on a white button. */
+body:not(.dark){--muted:#586b76;--select:#256499;--record-control-bg:#526c7c;--record-control-ink:#fff;--record-control-border:#a9bdc8;--record-control-hover:#405b6b;--record-control-active:#e4edf1;--record-control-active-ink:#30434d;--record-control-focus:#fff}
+body.dark{--record-control-bg:#253341;--record-control-ink:#e8eff5;--record-control-border:#71869a;--record-control-hover:#405268;--record-control-active:#496476;--record-control-active-ink:#fff;--record-control-focus:#b6d7f4}
+#record-panel>.panel-head :is(button,select),#daily-collapsed>button{background:var(--record-control-bg);color:var(--record-control-ink);border:1px solid var(--record-control-border);border-radius:4px;font-size:11px;white-space:nowrap;line-height:1.35}
+#daily-collapsed>button{padding:3px 7px;flex:none;min-height:23px;background:transparent;color:var(--record-control-ink)}
+#record-panel>.panel-head :is(button,select):hover,#daily-collapsed>button:hover{background:var(--record-control-hover);color:var(--record-control-ink)}
+#record-panel>.panel-head :is(button[aria-pressed="true"],select[aria-pressed="true"]){background:var(--record-control-active);color:var(--record-control-active-ink);border-color:var(--record-control-border)}
+#record-panel>.panel-head :is(button,select):focus-visible,#daily-collapsed>button:focus-visible{outline:2px solid var(--record-control-focus);outline-offset:1px}
+#record-panel>.panel-head select option{background:var(--surface);color:var(--ink)}
+body:not(.dark) #calendar{--cal-red:#9d3d43;--cal-blue:#35678f}
+/* V3.64: keep the quote in the shared top bar, separate from collapsible formatting. */
+.topbar #principles-strip{min-width:0;flex:1 1 0;margin:0;justify-content:center}
+.topbar #principles-strip .principle-nav{color:inherit;border-color:#8197a4}
+.topbar #principles-strip .principle-text{max-width:100%;flex:0 1 auto}
+.topbar #format-toolbar-toggle{flex:none;white-space:nowrap;font-size:11px;padding:3px 6px}
+#ai-prompt-panel{flex:0 1 auto;min-height:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+#ai-prompt-panel .extra-panel-head{padding:3px 5px;min-height:27px}
+#ai-prompt-panel .ai-prompt-body{padding:5px;max-height:clamp(100px,21vh,200px)}
+#ai-prompt-panel .ai-prompt-input{display:block;width:100%;min-height:76px;height:clamp(86px,12vh,145px);max-height:170px;resize:vertical;font:inherit;font-size:11px;line-height:1.45;border:1px solid var(--rule);border-radius:4px;padding:5px;background:var(--surface);color:var(--ink)}
+#ai-prompt-panel .ai-prompt-input::placeholder{color:var(--muted);opacity:1}
+@media(max-width:800px),(pointer:coarse){
+ .topbar{height:auto;min-height:46px;flex-wrap:wrap;padding:3px 5px}
+ .topbar #principles-strip{order:99;flex:1 0 100%;max-width:100%;width:100%;min-width:0;justify-content:flex-start}
+ .topbar #principles-strip .principle-text{flex:1 1 auto}
+ .topbar #format-toolbar-toggle{min-height:28px;font-size:10px;padding:2px 3px}
+}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.62 · CLOUD PREVIEW</span><span class="spacer"></span><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button><div id="principles-strip" aria-label="사고 원칙"></div></div><div class="warn" id="warn"></div>
-<div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><section class="extra-panel" id="current-situation-panel" hidden aria-label="현재 상황 및 제약조건"></section><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section id="home-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="일간 체크리스트"></section><section id="home-weekly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="주간 체크리스트"></section><section id="home-monthly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="월간 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">포모도로</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="category-edit-record" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="category-edit-collapsed" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.64 · CLOUD PREVIEW</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status">로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
+<div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><section class="extra-panel" id="current-situation-panel" hidden aria-label="현재 상황 및 제약조건"></section><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section class="extra-panel" id="ai-prompt-panel" hidden aria-label="AI 프롬프트"></section><section id="home-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="일간 체크리스트"></section><section id="home-weekly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="주간 체크리스트"></section><section id="home-monthly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="월간 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">포모도로</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="category-edit-record" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="category-edit-collapsed" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
   const schemaVersion=1;
@@ -3577,28 +3606,33 @@ function installModel(M){
   M.homeRoadBlocks=['road-ultimate','road-goals','road-vision','road-ideal-day'];
   M.homeRoadPreferred=['road-ultimate','road-vision','road-ideal-day','road-goals'];
   M.homeChecklistBlocks=['home-checklist-panel','home-weekly-checklist-panel','home-monthly-checklist-panel'];
-  M.homeBlockDefaults=()=>({'road-panel':M.homeRoadPreferred.slice(),'strategy-panel':['current-situation-panel','bottleneck-panel','domino-panel','producer-panel'],'today-panel':['home-checklist-panel','today','home-weekly-checklist-panel','home-monthly-checklist-panel'],'calendar-panel':['calendar'],'bank-panel':['bank','scratch-panel']});
+  M.homeBlockDefaults=()=>({'road-panel':M.homeRoadPreferred.slice(),'strategy-panel':['current-situation-panel','bottleneck-panel','domino-panel','ai-prompt-panel','producer-panel'],'today-panel':['home-checklist-panel','today','home-weekly-checklist-panel','home-monthly-checklist-panel'],'calendar-panel':['calendar'],'bank-panel':['bank','scratch-panel']});
   M.homeBlockIds=Object.values(M.homeBlockDefaults()).flat();
   M.homeInsertSituation=out=>{
     if(M.homeDockHosts.some(h=>out[h].includes('current-situation-panel')))return out;
     const host=M.homeDockHosts.find(h=>out[h].includes('bottleneck-panel'))||'strategy-panel',lane=out[host],at=lane.indexOf('bottleneck-panel');
     lane.splice(Math.max(0,at),0,'current-situation-panel');return out
   };
+  M.homeInsertPrompt=out=>{
+    if(M.homeDockHosts.some(h=>out[h].includes('ai-prompt-panel')))return out;
+    const host=M.homeDockHosts.find(h=>out[h].includes('domino-panel'))||'strategy-panel',lane=out[host],at=lane.indexOf('domino-panel');
+    lane.splice(at<0?lane.length:at+1,0,'ai-prompt-panel');return out
+  };
   M.homeBlockLegacy=s=>{
     const d=M.homeDockLayout(s),main={'road-panel':M.homeRoadPreferred,'strategy-panel':['domino-panel'],'today-panel':['today'],'calendar-panel':['calendar'],'bank-panel':['bank','scratch-panel']},expand=a=>a.flatMap(id=>id==='home-checklist-panel'?M.homeChecklistBlocks:[id]),out={};
     for(const host of M.homeDockHosts)out[host]=[...expand(d[host].top),...main[host],...expand(d[host].bottom)];
     const dailyHost=M.homeDockHosts.find(h=>out[h].includes('home-checklist-panel'));if(dailyHost){const today=out['today-panel'];today.splice(today.indexOf('today'),1);const lane=out[dailyHost];lane.splice(lane.indexOf('home-checklist-panel')+1,0,'today')}
-    return M.homeInsertSituation(out);
+    return M.homeInsertPrompt(M.homeInsertSituation(out));
   };
   M.homeBlockLayout=s=>{
     const fallback=M.homeBlockLegacy(s),v=s.homeLayoutBlocks;if(!v||typeof v!=='object'||Array.isArray(v))return fallback;
     const out=Object.fromEntries(M.homeDockHosts.map(h=>[h,[]])),seen=new Set();
     for(const h of M.homeDockHosts)if(Array.isArray(v[h]))for(const id of v[h])if(M.homeBlockIds.includes(id)&&!seen.has(id)){out[h].push(id);seen.add(id)}
-    for(const h of M.homeDockHosts)for(const id of fallback[h])if(id!=='current-situation-panel'&&!seen.has(id)){out[h].push(id);seen.add(id)}
-    return M.homeInsertSituation(out);
+    for(const h of M.homeDockHosts)for(const id of fallback[h])if(!['current-situation-panel','ai-prompt-panel'].includes(id)&&!seen.has(id)){out[h].push(id);seen.add(id)}
+    return M.homeInsertPrompt(M.homeInsertSituation(out));
   };
   // Keep shared arrangement optional on legacy snapshots, so old cloud hashes stay valid.
-  M.validHomePreference=p=>!!p&&Number.isSafeInteger(p.changedAt)&&p.changedAt>=0&&Array.isArray(p.order)&&p.order.length===M.homePanelIds.length&&new Set(p.order).size===p.order.length&&p.order.every(id=>M.homePanelIds.includes(id))&&!!p.blocks&&M.homeDockHosts.every(h=>Array.isArray(p.blocks[h]))&&(()=>{const all=M.homeDockHosts.flatMap(h=>p.blocks[h]);return (all.length===M.homeBlockIds.length||all.length===M.homeBlockIds.length-1&&!all.includes('current-situation-panel'))&&new Set(all).size===all.length&&all.every(id=>M.homeBlockIds.includes(id))})();
+  M.validHomePreference=p=>!!p&&Number.isSafeInteger(p.changedAt)&&p.changedAt>=0&&Array.isArray(p.order)&&p.order.length===M.homePanelIds.length&&new Set(p.order).size===p.order.length&&p.order.every(id=>M.homePanelIds.includes(id))&&!!p.blocks&&M.homeDockHosts.every(h=>Array.isArray(p.blocks[h]))&&(()=>{const all=M.homeDockHosts.flatMap(h=>p.blocks[h]);return new Set(all).size===all.length&&all.every(id=>M.homeBlockIds.includes(id))&&M.homeBlockIds.filter(id=>!['current-situation-panel','ai-prompt-panel'].includes(id)).every(id=>all.includes(id))})();
   M.captureHomePreference=d=>{const prior=M.validHomePreference(d.homeLayoutPreference)?d.homeLayoutPreference.changedAt:0;d.homeLayoutPreference={order:M.homeColumnOrder(d.settings),blocks:M.homeBlockLayout(d.settings),changedAt:Math.max(Date.now(),prior+1),calendarPlacement:354};return d.homeLayoutPreference};
   M.applyHomePreference=d=>{
     if(M.validHomePreference(d.homeLayoutPreference)){d.settings.homeLayoutOrder=d.homeLayoutPreference.calendarPlacement===354?d.homeLayoutPreference.order.slice():M.calendarBetweenOrder(d.homeLayoutPreference.order);d.settings.homeLayoutBlocks=M.homeBlockLayout({...d.settings,homeLayoutBlocks:d.homeLayoutPreference.blocks})}
@@ -3675,7 +3709,9 @@ function installModel(M){
 
 const M=LifeModel, $=id=>document.getElementById(id), adapter=M.localAdapter();
 installModel(M);
-let homeLayoutEditing=false,homeLayoutDrag=null;let data, persistence=true, selected=M.today(), recordAnchor=selected, recordSelected=selected, timer, dragged=null, bankQuery='', bankDraft='', bankCat='', bankScroll=0, refreshTimer, dragBank=null, undoStack=[], todayDraft='', todayCat='', todayFilterOpen=false;
+let homeLayoutEditing=false,homeLayoutDrag=null;let sheetToolbarCollapsed=false;
+try{sheetToolbarCollapsed=localStorage.getItem('life-roadmap:format-toolbar:collapsed')==='1'}catch{}
+let data, persistence=true, selected=M.today(), recordAnchor=selected, recordSelected=selected, timer, dragged=null, bankQuery='', bankDraft='', bankCat='', bankScroll=0, refreshTimer, dragBank=null, undoStack=[], todayDraft='', todayCat='', todayFilterOpen=false;
 let cloudNewDevice=false;try{const existing=adapter.load();cloudNewDevice=existing===null;data=M.ensureRange(existing||M.ensure(structuredClone(INITIAL_DATA)))}catch(e){data=M.ensureRange(M.fresh());persistence=false;warn('기존 데이터를 읽지 못했습니다. 자동 저장을 중지했습니다. 백업 복원 또는 내보내기로 데이터를 보호하세요.');}
 function warn(t){$('warn').style.display='block';$('warn').textContent=t;}
 function toast(t,undo){const x=$('toast');x.replaceChildren(document.createTextNode(t));if(undo)x.append(b('실행 취소',()=>{run(undo);x.classList.add('hide')}));x.classList.remove('hide');clearTimeout(timer);timer=setTimeout(()=>x.classList.add('hide'),undo?8500:3500)}
@@ -5563,15 +5599,24 @@ function categoryManager(focusId=null){
  if(focusId)[...list.children].find(r=>r.dataset.cat===focusId)?.scrollIntoView({block:'nearest'})
 }
 
-function renderBank(){
- const root=$('bank'),scroll=root.querySelector('.bank-list')?.scrollTop||0;if(!cat(bankCat))bankCat=defaultTaskCat();
- const waiting=data.tasks.filter(t=>M.bankState(data,t)==='waiting').length;
- const statuses=[['waiting','대기'],['planned','오늘·다른 날짜 계획'],['done','완료'],['all','전체']];
- const f=select([['all','전체 분류'],...data.categories.map(c=>[c.id,c.name])],data.settings.bankFilter,v=>run(()=>{data.settings.bankFilter=v;data.settings.bankCollapsed=[]}),{'aria-label':'누적 할 일 분류 필터'});
- const st=select(statuses,data.settings.bankStatus,v=>run(()=>data.settings.bankStatus=v),{'aria-label':'상태 필터'});
- const search=input(bankQuery,'할 일 검색',v=>{bankQuery=v;data.settings.bankCollapsed=[];renderBank();const x=$('bank-search');x.focus();x.setSelectionRange(v.length,v.length)},{id:'bank-search','aria-label':'할 일 검색'});
- const list=div('bank-list');
- const shown=data.tasks.filter(t=>!t.archivedAt&&(data.settings.bankStatus==='all'||M.bankState(data,t)===data.settings.bankStatus)&&(data.settings.bankFilter==='all'||t.category===data.settings.bankFilter)&&(!bankQuery||[t.title,title(t),M.detailText(data,M.taskNoteKey(t.id))].join(' ').toLowerCase().includes(bankQuery.toLowerCase())));
+/* V3.63: keep the live search control intact while Korean/other IMEs compose text.
+   Search updates only replace the results list; full renders also preserve the search DOM. */
+function bankSearchInput(){
+ const field=el('input',{type:'text',id:'bank-search',value:bankQuery,placeholder:'할 일 검색','aria-label':'할 일 검색',autocomplete:'off'});
+ function update(){
+  if(field.value===bankQuery)return;
+  bankQuery=field.value;data.settings.bankCollapsed=[];renderBank(true)
+ }
+ field.addEventListener('compositionstart',()=>{field.dataset.bankComposing='true'});
+ field.addEventListener('compositionend',()=>{delete field.dataset.bankComposing;update()});
+ field.addEventListener('input',e=>{if(e.isComposing){field.dataset.bankComposing='true';return}if(field.dataset.bankComposing!=='true')update()});
+ field.addEventListener('blur',()=>{if(field.dataset.bankComposing==='true'){delete field.dataset.bankComposing;update()}});
+ return field
+}
+function renderBank(searchOnly=false){
+ const root=$('bank'),previousList=root.querySelector('.bank-list'),scroll=previousList?.scrollTop||0;if(!cat(bankCat))bankCat=defaultTaskCat();
+ const list=div('bank-list'),query=bankQuery.normalize('NFC').toLowerCase();
+ const shown=data.tasks.filter(t=>!t.archivedAt&&(data.settings.bankStatus==='all'||M.bankState(data,t)===data.settings.bankStatus)&&(data.settings.bankFilter==='all'||t.category===data.settings.bankFilter)&&(!query||[t.title,title(t),M.detailText(data,M.taskNoteKey(t.id))].join(' ').normalize('NFC').toLowerCase().includes(query)));
  for(const c of data.categories){
  const ts=shown.filter(t=>t.category===c.id);if(!ts.length)continue;
  const open=!data.settings.bankCollapsed.includes(c.id)&&(!!bankQuery||data.settings.bankFilter!=='all'||data.settings.bankExpanded.includes(c.id));
@@ -5595,9 +5640,22 @@ function renderBank(){
  }list.append(det)
  }
  if(!list.children.length)list.append(div('empty','해당하는 할 일이 없습니다.'));
+ if(searchOnly&&previousList){previousList.replaceWith(list);list.scrollTop=scroll;return}
+ const waiting=data.tasks.filter(t=>M.bankState(data,t)==='waiting').length;
+ const statuses=[['waiting','대기'],['planned','오늘·다른 날짜 계획'],['done','완료'],['all','전체']];
+ const f=select([['all','전체 분류'],...data.categories.map(c=>[c.id,c.name])],data.settings.bankFilter,v=>run(()=>{data.settings.bankFilter=v;data.settings.bankCollapsed=[]}),{'aria-label':'누적 할 일 분류 필터'});
+ const st=select(statuses,data.settings.bankStatus,v=>run(()=>data.settings.bankStatus=v),{'aria-label':'상태 필터'});
+ const search=root.querySelector('#bank-search')||bankSearchInput();
+ if(search.dataset.bankComposing!=='true'&&search.value!==bankQuery)search.value=bankQuery;
+ const searchBar=search.closest('.bank-search-controls')||div('controls bank-search-controls',search,span('compact-count',''));
+ searchBar.querySelector('.compact-count').textContent=waiting+' 대기';
  const draft=input(bankDraft,'할 일 입력 · Enter',v=>bankDraft=v,{'aria-label':'새로운 할 일',enterkeyhint:'done',onkeydown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addDraft()}}});
  function addDraft(){bankDraft=draft.value;if(!bankDraft.trim())return;run(()=>{M.addTask(data,bankCat,bankDraft);data.settings.bankStatus='waiting';data.settings.bankFilter='all';data.settings.bankExpanded=[...new Set([...data.settings.bankExpanded,bankCat])];data.settings.bankCollapsed=data.settings.bankCollapsed.filter(id=>id!==bankCat);bankDraft='';bankQuery='';bankCat=defaultTaskCat()});$('bank').querySelector('textarea[aria-label="새로운 할 일"]')?.focus()}
- root.replaceChildren(...(M.workspaceLayout(data.settings).calendar?[workspaceReturnHint('bank')]:[]),div('controls',search,span('compact-count',waiting+' 대기')),div('controls',f,st,lineControl('bankMaxLines')),div('bank-add',categorySelect(bankCat,v=>bankCat=v),draft,b('추가',addDraft,'mobile-task-submit',{'aria-label':'새로운 할 일 추가'})),list);list.scrollTop=scroll;if(homeLayoutEditing)decorateHomeLayout()
+ // Do not detach or reparent the search bar: even a briefly removed input aborts IME composition.
+ for(const child of [...root.children])if(child!==searchBar)child.remove();
+ if(searchBar.parentElement!==root)root.append(searchBar);
+ if(M.workspaceLayout(data.settings).calendar)root.prepend(workspaceReturnHint('bank'));
+ root.append(div('controls',f,st,lineControl('bankMaxLines')),div('bank-add',categorySelect(bankCat,v=>bankCat=v),draft,b('추가',addDraft,'mobile-task-submit',{'aria-label':'새로운 할 일 추가'})),list);list.scrollTop=scroll;if(homeLayoutEditing)decorateHomeLayout()
 }
 function fillCell(cell,date,c,linked=null){
  cell.replaceChildren();const value=M.cellText(data,date,c.id),auto=linked??M.dailyLinkedRows(data,date,c.id);
@@ -6679,7 +6737,7 @@ function renderCalendar(){
 }
 
 /* V2.85 home docking: layout-only preferences; actual task/record nodes are never duplicated. */
-const HOME_LAYOUT_NAMES={'road-panel':'삶의 방향','strategy-panel':'중단기 큰 틀','calendar-panel':'캘린더','today-panel':'TODAY','bank-panel':'TASK BANK','road-ultimate':'내가 최종적으로 원하는 삶','road-goals':'삶의 방향 목표','road-vision':'27년 나의 모습','road-ideal-day':'27년 나의 평범한 하루','current-situation-panel':'현재 상황 및 제약조건','bottleneck-panel':'지금 병목','domino-panel':'도미노','producer-panel':'평행세계의 나','home-checklist-panel':'일간 체크리스트','home-weekly-checklist-panel':'주간 체크리스트','home-monthly-checklist-panel':'월간 체크리스트','today':'오늘의 해야 할 일','calendar':'시간 계획','bank':'누적 할 일','scratch-panel':'메모장'};
+const HOME_LAYOUT_NAMES={'road-panel':'삶의 방향','strategy-panel':'중단기 큰 틀','calendar-panel':'캘린더','today-panel':'TODAY','bank-panel':'TASK BANK','road-ultimate':'내가 최종적으로 원하는 삶','road-goals':'삶의 방향 목표','road-vision':'27년 나의 모습','road-ideal-day':'27년 나의 평범한 하루','current-situation-panel':'현재 상황 및 제약조건','bottleneck-panel':'지금 병목','domino-panel':'도미노','ai-prompt-panel':'AI 프롬프트','producer-panel':'평행세계의 나','home-checklist-panel':'일간 체크리스트','home-weekly-checklist-panel':'주간 체크리스트','home-monthly-checklist-panel':'월간 체크리스트','today':'오늘의 해야 할 일','calendar':'시간 계획','bank':'누적 할 일','scratch-panel':'메모장'};
 const HOME_LAYOUT_HANDLES=['resize1','strategy-resize','cal-resize','resize2'];
 function placeHomeColumns(l){
  const withStrategy=l.strategyPane,ordered=M.sharedHomeLayout(l)||withStrategy,visible=M.sharedHomeLayout(l)?M.homeVisibleOrder(data.settings,l):withStrategy?M.strategySideOrder(l):[];
@@ -6766,7 +6824,7 @@ document.addEventListener('focusin',e=>{if(e.target.closest?.('.home-today-pair'
 document.addEventListener('focusout',e=>{if(e.target.closest?.('.home-today-pair'))scheduleTodayPairFit()});
 function clearHomeWrappers(){for(const n of document.querySelectorAll('[data-home-block-wrapper]'))if(!n.children.length)n.remove()}
 function placeHomeModules(l){
- const road=$('roadmap'),content=homeRoadContent(),strategy=$('strategy-panel'),todayPanel=$('today-panel'),bank=$('bank-panel'),bottleneck=$('bottleneck-panel'),situation=$('current-situation-panel'),producer=$('producer-panel'),checks=M.homeChecklistBlocks.map(id=>$(id));
+ const road=$('roadmap'),content=homeRoadContent(),strategy=$('strategy-panel'),todayPanel=$('today-panel'),bank=$('bank-panel'),bottleneck=$('bottleneck-panel'),situation=$('current-situation-panel'),prompt=$('ai-prompt-panel'),producer=$('producer-panel'),checks=M.homeChecklistBlocks.map(id=>$(id));
  const nativeRoad=$('road-panel'),cal=$('calendar-panel');
  // The road root remains the sheet viewport; only its actual sub-blocks are rearranged.
  if(road.parentElement!==nativeRoad)nativeRoad.insertBefore(road,nativeRoad.querySelector(':scope > .panel-head').nextElementSibling);
@@ -6775,11 +6833,11 @@ function placeHomeModules(l){
   for(const id of M.homeBlockIds){const n=$(id);if(!n)continue;n.classList.remove('is-home-docked','home-block');delete n.dataset.homeBlockId;delete n.dataset.homeDockHost;n.hidden=false}
   homeArrange(content,homeBlockNodes(M.homeRoadBlocks,'road-panel'));
   const message=productionMessagePanel();message.hidden=!l.strategyPane;
-  homeArrange(strategy,[strategy.querySelector(':scope > .panel-head'),...(l.strategyPane?[situation,bottleneck]:[situation]),$('domino-panel'),...checks,message,...(l.strategyPane&&!l.focus?[producer]:[])]);
+  homeArrange(strategy,[strategy.querySelector(':scope > .panel-head'),...(l.strategyPane?[situation,bottleneck]:[situation]),$('domino-panel'),prompt,...checks,message,...(l.strategyPane&&!l.focus?[producer]:[])]);
   if(!l.strategyPane)nativeRoad.append(bottleneck);
   homeArrange(todayPanel,[todayPanel.querySelector(':scope > .panel-head'),$('today'),$('pomodoro'),...(!l.strategyPane||l.focus?[producer]:[])]);
   homeArrange(cal,[cal.querySelector(':scope > .panel-head'),$('calendar')]);homeArrange(bank,[bank.querySelector(':scope > .panel-head'),$('bank'),$('scratch-panel')]);
-  for(const n of checks)n.hidden=true;situation.hidden=!l.strategyPane;producer.hidden=l.focus;
+  for(const n of checks)n.hidden=true;situation.hidden=!l.strategyPane;prompt.hidden=!l.strategyPane;producer.hidden=l.focus;
   for(const n of document.querySelectorAll('.home-dock-slot'))n.hidden=true;
   clearHomeWrappers();return
  }
@@ -6859,7 +6917,7 @@ function decorateHomeLayout(){
   const grip=header.querySelector(':scope > .home-layout-grip');if(on){if(!grip)header.prepend(homeLayoutGrip('module',id))}else grip?.remove();
   const title=header.querySelector(id==='road-vision'||id==='road-ideal-day'?':scope > b.roadfield':':scope > strong,:scope > .extra-panel-title,:scope > .today-heading-title,:scope > .checklist-heading-title');homeTitleMark(title,'module',id,on);
   if(M.homeChecklistBlocks.includes(id)&&title){title.readOnly=on||!persistence||document.body.classList.contains('mobile-screen-locked');title.title=on?'클릭하여 배치 위치 선택':'클릭하여 제목 수정 · Enter로 저장'}
-  if(id==='current-situation-panel'&&title){title.readOnly=on;title.title=on?'클릭하여 배치 위치 선택':'클릭하여 제목 수정'}
+  if(['current-situation-panel','ai-prompt-panel'].includes(id)&&title){title.readOnly=on;title.title=on?'클릭하여 배치 위치 선택':'클릭하여 제목 수정'}
  }
 }
 function bindHomeLayoutDrag(){
@@ -6881,6 +6939,14 @@ function bindHomeLayoutDrag(){
 }
 bindHomeLayoutDrag();
 
+function updateHeaderMetrics(){
+ document.documentElement.style.setProperty('--roadmap-topbar-height',document.querySelector('.topbar').getBoundingClientRect().height+'px');
+ document.documentElement.style.setProperty('--mobile-toolbar-height',$('sheet-toolbar').getBoundingClientRect().height+'px')
+}
+function updateSheetToolbar(l=M.workspaceLayout(data.settings)){
+ const button=$('format-toolbar-toggle'),open=!l.full&&!sheetToolbarCollapsed;
+ $('sheet-toolbar').hidden=!open;button.hidden=!!l.full;button.textContent=open?'서식 접기 ▴':'서식 펼치기 ▾';button.title=open?'서식 도구 접기':'서식 도구 펼치기';button.setAttribute('aria-expanded',String(open));updateHeaderMetrics()
+}
 function applySize(){
  closeChecklistViewMenu();const p=['road-panel','today-panel','bank-panel'],w=data.settings.widths,sum=w.reduce((a,b)=>a+b,0),l=M.workspaceLayout(data.settings),focus=l.focus,workspace=l.workspace,bankHidden=!l.bank,dailyHidden=!l.daily,calOpen=l.calendar,extended=M.extendedWorkspace(l);
  const effective=l.full?[0,sum,0]:l.today?[w[0],w[1]+(bankHidden?w[2]:0),bankHidden?0:w[2]]:[w[0]+w[1]+(bankHidden?w[2]:0),0,bankHidden?0:w[2]];
@@ -6910,7 +6976,7 @@ function applySize(){
  $('home-today-show').hidden=!home||l.today;$('home-bank-show').hidden=!home||l.today||!bankHidden;
  const homeCal=$('home-calendar-toggle');homeCal.hidden=!home;homeCal.textContent=calOpen?'캘린더 접기 ‹':'캘린더 펼치기 ›';homeCal.setAttribute('aria-expanded',String(home&&calOpen));
  $('focus-road-hide').hidden=!focus||!l.road;$('focus-road-show').hidden=!focus||l.road||!calOpen;$('focus-road-show-today').hidden=!focus||l.road||calOpen||!l.today;
- $('upper').hidden=!!l.dailyFull;$('record-panel').hidden=dailyHidden;$('resizev').hidden=dailyHidden||!!l.dailyFull;$('sheet-toolbar').hidden=l.full;$('shell').classList.toggle('daily-full',!!l.dailyFull);const fullButton=$('daily-full');fullButton.setAttribute('aria-pressed',String(!!l.dailyFull));fullButton.title=l.dailyFull?'DAILY 전체보기 종료':'DAILY 전체보기';fullButton.setAttribute('aria-label',fullButton.title);fullButton.innerHTML=l.dailyFull?dailyCollapseIcon:dailyExpandIcon;
+ $('upper').hidden=!!l.dailyFull;$('record-panel').hidden=dailyHidden;$('resizev').hidden=dailyHidden||!!l.dailyFull;updateSheetToolbar(l);$('shell').classList.toggle('daily-full',!!l.dailyFull);const fullButton=$('daily-full');fullButton.setAttribute('aria-pressed',String(!!l.dailyFull));fullButton.title=l.dailyFull?'DAILY 전체보기 종료':'DAILY 전체보기';fullButton.setAttribute('aria-label',fullButton.title);fullButton.innerHTML=l.dailyFull?dailyCollapseIcon:dailyExpandIcon;
  $('shell').classList.toggle('full-upper',dailyHidden);$('shell').classList.toggle('focus-only',l.full);$('shell').classList.toggle('calendar-workspace',workspace);
  const upperShare=Math.max(25,Math.min(78,data.settings.upperHeight||57));
  $('shell').classList.toggle('mobile-road-flow',l.road&&!l.full&&!l.dailyFull&&!desktopRoadMode());
@@ -7754,7 +7820,33 @@ function renderCurrentSituation(){
  stamp.textContent=state.text.trim()?(state.updatedOn?'수정 '+state.updatedOn:'입력됨'):'미입력';
  body.hidden=!currentSituationOpen;toggle.textContent=currentSituationOpen?'접기 ▴':'펼치기 ▾';toggle.setAttribute('aria-expanded',String(currentSituationOpen));toggle.setAttribute('aria-label',titleText+' '+(currentSituationOpen?'접기':'펼치기'))
 }
-function renderExtraPanels(){renderCurrentSituation();renderFocusPanel();renderScratchPanel();renderProducerPanel();const root=$('domino-panel');if(M.workspaceLayout(data.settings).strategyPane||M.workspaceLayout(data.settings).focus&&!root.hidden){const scroll=root.scrollTop,oldInput=document.activeElement,draftSelector=root.contains(oldInput)&&oldInput?.matches('.domino-insert-form textarea')?'.domino-insert-form textarea':root.contains(oldInput)&&oldInput?.matches('.domino-quick-add textarea')?'.domino-quick-add textarea':null,caret=draftSelector?[oldInput.selectionStart,oldInput.selectionEnd]:null;root.replaceChildren(dominoBoard());root.scrollTop=scroll;if(draftSelector){const field=root.querySelector(draftSelector);if(field){field.focus({preventScroll:true});field.setSelectionRange(...caret)}}}decorateHomeLayout();scheduleExtraFit()}
+/* V3.64: durable plain-text AI prompt memo; no AI request or external transmission. */
+function aiPromptMemo(d){const x=d.executionSystem?.aiPromptMemo;return typeof x==='string'?x:''}
+function renderAiPrompt(){
+ const root=$('ai-prompt-panel'),label='AI 프롬프트',title=extraPanelTitle(data,root.id,label),value=aiPromptMemo(data);
+ let heading=root.querySelector('.extra-panel-title'),field=root.querySelector('.ai-prompt-input');
+ if(!field){
+  heading=document.createElement('input');heading.type='text';heading.className='extra-panel-title';heading.maxLength=80;heading.value=title;heading.title='클릭하여 제목 수정';heading.setAttribute('aria-label',label+' 제목 수정');
+  heading.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;if(homeLayoutEditing&&(e.key==='Enter'||e.key===' ')){e.preventDefault();homeLayoutMoveDialog('module',root.id);return}if(e.key==='Escape'){heading.value=extraPanelTitle(data,root.id,label);heading.blur()}else if(e.key==='Enter'){e.preventDefault();heading.blur()}});
+  heading.addEventListener('blur',()=>{const old=extraPanelTitle(data,root.id,label),next=heading.value.trim()||old;if(!persistence||heading.readOnly||document.body.classList.contains('mobile-screen-locked')){heading.value=old;return}heading.value=next;if(next!==old){const before=M.snapshot(data);if(setExtraPanelTitle(data,root.id,next)){pushUndo(before);save()}}});
+  field=el('textarea',{class:'ai-prompt-input',rows:5,'aria-label':'AI 프롬프트 메모',placeholder:'자주 사용할 AI 지침이나 프롬프트를 자유롭게 기록하세요.',value});
+  let session=false,composing=false;
+  function commit(){
+   if(!persistence||document.body.classList.contains('mobile-screen-locked')){field.value=aiPromptMemo(data);return}
+   if(field.value===aiPromptMemo(data))return;
+   const before=session?null:M.snapshot(data);strategyWrite(data,'aiPromptMemo',field.value);if(before){pushUndo(before);session=true}save()
+  }
+  field.addEventListener('compositionstart',()=>composing=true);
+  field.addEventListener('compositionend',()=>{composing=false;commit()});
+  field.addEventListener('input',e=>{if(!e.isComposing&&!composing)commit()});
+  field.addEventListener('blur',()=>{composing=false;commit();session=false});
+  root.replaceChildren(div('extra-panel-head',heading),div('extra-panel-body ai-prompt-body',field))
+ }
+ if(document.activeElement!==heading&&heading.value!==title)heading.value=title;
+ if(document.activeElement!==field&&field.value!==value)field.value=value;
+ field.readOnly=!persistence||document.body.classList.contains('mobile-screen-locked');heading.readOnly=!persistence||homeLayoutEditing||document.body.classList.contains('mobile-screen-locked')
+}
+function renderExtraPanels(){renderCurrentSituation();renderAiPrompt();renderFocusPanel();renderScratchPanel();renderProducerPanel();const root=$('domino-panel');if(M.workspaceLayout(data.settings).strategyPane||M.workspaceLayout(data.settings).focus&&!root.hidden){const scroll=root.scrollTop,oldInput=document.activeElement,draftSelector=root.contains(oldInput)&&oldInput?.matches('.domino-insert-form textarea')?'.domino-insert-form textarea':root.contains(oldInput)&&oldInput?.matches('.domino-quick-add textarea')?'.domino-quick-add textarea':null,caret=draftSelector?[oldInput.selectionStart,oldInput.selectionEnd]:null;root.replaceChildren(dominoBoard());root.scrollTop=scroll;if(draftSelector){const field=root.querySelector(draftSelector);if(field){field.focus({preventScroll:true});field.setSelectionRange(...caret)}}}decorateHomeLayout();scheduleExtraFit()}
 $('producer-open').onclick=producerDashboard;
 
 
@@ -9866,6 +9958,11 @@ $('bank').addEventListener('drop',ev=>{if(!dragged)return;ev.preventDefault();co
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.filter-menu')){todayFilterOpen=false;const m=document.querySelector('#today .filter-menu');if(m)m.open=false}});
 $('sheet-archive').onclick=showSheetArchive;
 $('theme-toggle').onclick=()=>{if(activeFormat)activeFormat.finish();data.settings.theme=data.settings.theme==='dark'?'light':'dark';applyTheme();refreshThemeColors();updateToolbar();save()};
+$('format-toolbar-toggle').onclick=()=>{
+ if(activeFormat)activeFormat.finish();closePalette();sheetToolbarCollapsed=!sheetToolbarCollapsed;
+ try{localStorage.setItem('life-roadmap:format-toolbar:collapsed',sheetToolbarCollapsed?'1':'0')}catch{}
+ updateSheetToolbar();scheduleExtraFit();fitRoad()
+};
 const toolbar=$('sheet-toolbar');
 toolbar.addEventListener('pointerdown',e=>{toolbarBusy=true;if(e.target.closest('button'))e.preventDefault()});
 document.addEventListener('pointerup',()=>setTimeout(()=>toolbarBusy=false,0));document.addEventListener('pointercancel',()=>toolbarBusy=false);
@@ -10002,7 +10099,7 @@ document.addEventListener('pointerdown',e=>{if(detailTarget&&!$('dialog').open&&
 
 if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>fitRoad()).observe($('roadmap'));let lastHeight=0;new ResizeObserver(()=>{const r=$('calendar'),h=r.clientHeight;if(h===lastHeight)return;lastHeight=h;if(h&&M.workspaceLayout(data.settings).calendar&&data.settings.calView!=='month'&&data.settings.calDensity==='auto')renderCalendar()}).observe($('calendar'))}
 if(persistence){try{const raw=localStorage.getItem('life-roadmap:v1');if(raw){if(!data.executionSystem)strategyBackup(raw).catch(()=>{recoveryFailed=true});recoveryWrite(raw).catch(()=>{recoveryFailed=true})}}catch{recoveryFailed=true}save()}renderAll();
-if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>document.documentElement.style.setProperty('--mobile-toolbar-height',$('sheet-toolbar').getBoundingClientRect().height+'px')).observe($('sheet-toolbar'))}
+if(typeof ResizeObserver!=='undefined'){const headerObserver=new ResizeObserver(updateHeaderMetrics);headerObserver.observe($('sheet-toolbar'));headerObserver.observe(document.querySelector('.topbar'))}updateHeaderMetrics();
 // Device-local workspace magnification: the toolbar stays outside the zoomed content.
 function mobileZoomBounds(width,baseWidth=1000){const base=Math.max(baseWidth,width);return {min:Math.max(.25,Math.min(1,width/base)),max:2}}
 function mobileZoomClamp(value,width,baseWidth=1000){const {min,max}=mobileZoomBounds(width,baseWidth);return Math.max(min,Math.min(max,value))}
