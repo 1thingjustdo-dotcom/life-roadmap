@@ -1,5 +1,5 @@
 // Idea vault API. Every route is reached only after the Worker has verified the owner.
-// Ideas live in their own tables, so nothing here reads or writes the roadmap snapshot.
+// Ideas live in their own tables. The roadmap snapshot is only read, to follow tasks made from ideas.
 import page from "./ideas.html";
 const MAX_BODY=2600000,MAX_DOC=900000,MAX_IMAGE=1400000,PICKS=2;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
@@ -9,6 +9,7 @@ export const SCHEMA=[
  "CREATE TABLE IF NOT EXISTS idea (id TEXT PRIMARY KEY, space TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, doc TEXT NOT NULL, pick INTEGER NOT NULL DEFAULT 0, done_at TEXT, deleted_at TEXT, created_at TEXT NOT NULL, seen_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1)",
  "CREATE TABLE IF NOT EXISTS idea_config (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, rev INTEGER NOT NULL)",
  "CREATE TABLE IF NOT EXISTS idea_image (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS idea_task (idea_id TEXT PRIMARY KEY, state TEXT NOT NULL)",
  "CREATE TABLE IF NOT EXISTS idea_book (id TEXT PRIMARY KEY, doc TEXT NOT NULL, deleted_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1)"
 ];
 let ready=null;
@@ -52,20 +53,36 @@ async function linkInfo(raw){
   if(!base)return {title:"",thumb:""};
   try{const res=await fetch(base+encodeURIComponent(u.href),{signal:AbortSignal.timeout(6000)});if(!res.ok)return {title:"",thumb:""};const d=await res.json();return {title:String(d.title||"").slice(0,300),thumb:web(d.thumbnail_url)?String(d.thumbnail_url).slice(0,2000):""}}catch{return {title:"",thumb:""}}
 }
+// A task keeps the id of the idea it came from. Only changes since the last look are applied:
+// taken as a task -> no longer a candidate, finished -> done, finish undone -> back, task removed -> ordinary idea.
+const LINKS=`WITH s AS (SELECT body FROM state WHERE id=1 AND instr(body,'"ideaId"')>0),
+ t AS MATERIALIZED (SELECT json_extract(j.value,'$.id') id,json_extract(j.value,'$.ideaId') idea,json_extract(j.value,'$.archivedAt') gone FROM s,json_each(s.body,'$.tasks') j WHERE json_extract(j.value,'$.ideaId') IS NOT NULL),
+ e AS MATERIALIZED (SELECT DISTINCT json_extract(j.value,'$.taskId') task FROM s,json_each(s.body,'$.executions') j WHERE json_extract(j.value,'$.doneAt') IS NOT NULL AND COALESCE(json_extract(j.value,'$.result'),'')<>'failure')
+ SELECT t.idea idea,MAX(e.task IS NOT NULL) done,MAX(t.gone IS NULL) live FROM t LEFT JOIN e ON e.task=t.id GROUP BY t.idea`;
+async function followTasks(db,now){
+  let links,old;try{[links,old]=(await db.batch([db.prepare(LINKS),db.prepare("SELECT idea_id,state FROM idea_task")])).map(r=>r.results)}catch(e){console.error("task link",e?.message);return}
+  const next=new Map(links.filter(r=>r.done||r.live).map(r=>[String(r.idea),r.done?"done":"doing"])),was=new Map(old.map(r=>[r.idea_id,r.state])),q=[];
+  for(const [id,state] of next){if(was.get(id)===state)continue;
+    q.push(state==="done"?db.prepare("UPDATE idea SET done_at=COALESCE(done_at,?1),pick=0,updated_at=?1,rev=rev+1 WHERE id=?2").bind(now,id):db.prepare("UPDATE idea SET done_at=CASE WHEN ?3 THEN NULL ELSE done_at END,pick=0,updated_at=?1,rev=rev+1 WHERE id=?2").bind(now,id,was.get(id)==="done"?1:0),
+     db.prepare("INSERT INTO idea_task(idea_id,state) VALUES(?,?) ON CONFLICT(idea_id) DO UPDATE SET state=excluded.state").bind(id,state))}
+  for(const id of was.keys())if(!next.has(id))q.push(db.prepare("DELETE FROM idea_task WHERE idea_id=?").bind(id));
+  if(q.length)await db.batch(q)
+}
 async function route(request,env,url){
   const path=url.pathname,method=request.method,now=new Date().toISOString(),db=env.DB;
   if(method!=="GET"&&request.headers.get("Origin")!==url.origin)throw fail(403,"허용되지 않은 요청입니다.");
   if(["POST","PUT"].includes(method)&&path!=="/api/ideas/image"&&!request.headers.get("Content-Type")?.startsWith("application/json"))throw fail(403,"허용되지 않은 형식입니다.");
   if(path==="/api/ideas/link"&&method==="GET")return json(await linkInfo(url.searchParams.get("url")||""));
   await ensure(env);
+  if(method==="GET"&&(path==="/api/ideas"||path==="/api/ideas/picks"))await followTasks(db,now);
   if(path==="/api/ideas"&&method==="GET"){
-    const [items,config]=await db.batch([db.prepare("SELECT * FROM idea ORDER BY created_at DESC, id"),db.prepare("SELECT body,rev FROM idea_config WHERE id=1")]);
-    const c=config.results[0];return json({ideas:items.results.map(row),config:c?JSON.parse(c.body):null,configRev:c?.rev||0});
+    const [items,config,tasks]=await db.batch([db.prepare("SELECT * FROM idea ORDER BY created_at DESC, id"),db.prepare("SELECT body,rev FROM idea_config WHERE id=1"),db.prepare("SELECT idea_id FROM idea_task WHERE state='doing'")]);
+    const c=config.results[0];return json({ideas:items.results.map(row),doing:tasks.results.map(r=>r.idea_id),config:c?JSON.parse(c.body):null,configRev:c?.rev||0});
   }
   if(path==="/api/ideas/picks"&&method==="GET"){
-    const [items,config]=await db.batch([db.prepare("SELECT space,kind,title FROM idea WHERE pick=1 AND done_at IS NULL AND deleted_at IS NULL ORDER BY space,updated_at DESC LIMIT 60"),db.prepare("SELECT body FROM idea_config WHERE id=1")]);
+    const [items,config]=await db.batch([db.prepare("SELECT id,space,kind,title FROM idea WHERE pick=1 AND done_at IS NULL AND deleted_at IS NULL ORDER BY space,updated_at DESC LIMIT 60"),db.prepare("SELECT body FROM idea_config WHERE id=1")]);
     const names=new Map();for(const s of config.results[0]?JSON.parse(config.results[0].body).spaces:[]){names.set(s.id,s.name);for(const k of s.kinds)names.set(k.id,k.name)}
-    return json({picks:items.results.map(r=>({space:names.get(r.space)||"미분류",kind:names.get(r.kind)||"",title:r.title}))});
+    return json({picks:items.results.map(r=>({id:r.id,space:names.get(r.space)||"미분류",kind:names.get(r.kind)||"",title:r.title}))});
   }
   if(path==="/api/ideas"&&method==="POST"){
     const list=(await body(request)).ideas;if(!Array.isArray(list)||!list.length||list.length>200)throw fail(400,"저장할 내용이 없습니다.");

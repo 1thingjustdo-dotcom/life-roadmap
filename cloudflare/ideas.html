@@ -50,7 +50,7 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border
 .grp{font-weight:700;margin:14px 0 4px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.meta label{font-size:12px;color:var(--sub)}.meta :is(input,select){width:100%;padding:5px 8px;min-height:32px;color:var(--ink)}
 @media(max-width:700px){main{padding:12px 10px 60px}header{padding:8px 10px}header>small:not(#status){display:none}#pages button{padding:4px 9px}header h1{display:none}#q{order:9;width:100%}.board{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.col{min-height:0}input,select,textarea,#text{font-size:16px}#drawer .scroll{padding:12px}}
 </style></head><body>
-<header><h1>창고</h1><nav id="pages" aria-label="페이지"><button data-page="ideas">아이디어 <small>1</small></button><button data-page="books">독서 <small>2</small></button></nav><small>V1.2</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
+<header><h1>창고</h1><nav id="pages" aria-label="페이지"><button data-page="ideas">아이디어 <small>1</small></button><button data-page="books">독서 <small>2</small></button></nav><small>V1.3</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
 <main>
 <section id="capture" aria-label="새 아이디어"><textarea id="text" rows="1" spellcheck="false" aria-label="새 아이디어" placeholder="떠오른 생각, 링크, 긴 글, 이미지를 붙여넣고 Enter"></textarea><div id="chips" class="bar"></div>
 <div class="bar"><select id="where" aria-label="분류"></select><button id="pic">이미지</button><span class="gap"></span><span class="sub">Shift+Enter 줄바꿈</span><button id="save" class="primary">저장</button></div></section>
@@ -71,6 +71,7 @@ const DEFAULT={spaces:[
 const SPACE_RULES=[['korean',/한국어|과외|발음|문법|학습자/],['stock',/주식|매매|매수|매도|손절|익절|캔들|종목|추세|ETF|차트|지표|투자|나스닥|코스피|거래량|지지저항|저항선|주주|배당|코인|비트코인|스탑로스|스캘핑|스켈핑|스윙|단타|종배|물타기|불타기|vwap|이격|마삼/i],['game',/인생 ?게임/]];
 const KIND_RULES=[['build',/만들기|제작|계산기|자동|도구|시트|알람/],['content',/콘텐츠|영상|쇼츠|릴스|업로드|썸네일|비율표/],['class',/수업|교재|학습지/],['phrase',/표현|말투|뜻/],['rule',/원칙|손절|익절|진입|분할|해야 ?한다|하지 ?마/],['study',/공부|전략|패턴|배우|서한|연구/],['try',/도전|실패/],['love',/사랑|연애|친구|관계|가족|결혼/],['money',/돈|부자|사업|고객|상품/],['work',/직업|일을|하는 일/],['write',/글쓰기|문장|가사/]];
 let page=location.hash==='#books'?'books':'ideas',openBook='';
+let doing=new Set();
 let C=DEFAULT,configRev=0,I=new Map(),tab=store.get('idea-tab','home'),openId='',pics=[],loadedAt=0,loaded=false;
 const BK=new Map(),bookDirty=new Set(),bookBusy=new Set(),bookTimers=new Map();let bookRetry=0;
 const dirty=new Set(),busy=new Map(),timers=new Map(),outbox=new Map(store.get('idea-outbox',[]).map(x=>[x.id,x])),folded=new Set(store.get('idea-folded',[]));
@@ -88,7 +89,7 @@ async function load(){
  for(const b of shelf.books)if(!bookDirty.has(b.id)&&!bookBusy.has(b.id))BK.set(b.id,b);
  I=new Map([...I].filter(([id])=>outbox.has(id)||dirty.has(id)||busy.has(id)));for(const i of d.ideas)if(!dirty.has(i.id)&&!busy.has(i.id))I.set(i.id,i);
  for(const [id,x] of outbox)if(!I.has(id))I.set(id,x);
- loaded=true;loadedAt=Date.now();
+ doing=new Set(d.doing||[]);loaded=true;loadedAt=Date.now();
  if(d.config){C=d.config;configRev=d.configRev}else{try{const r=await send('/config','PUT',{config:DEFAULT,rev:0});C=r.config;configRev=r.configRev}catch(e){if(e.status===409)return load()}}
  status();draw();flushOutbox();for(const id of [...bookDirty])saveBook(id)
 }
@@ -178,7 +179,7 @@ function finish(x,field,text){const old=x.pick;x[field]=new Date().toISOString()
 /* ---------- views ---------- */
 function card(x,showWhere){
  const body=x.doc.sections.flatMap(s=>[s.title,s.text]).filter(Boolean).join(' ').replace(/\s+/g,' ').slice(0,220),d=x.doc,thumb=d.images[0]?'/api/ideas/image/'+d.images[0]:d.links.find(l=>l.thumb)?.thumb;
- const meta=[showWhere?label(x):'',d.sections.length>1?'메모 '+d.sections.length:'',d.links.length?'링크 '+d.links.length:'',d.images.length?'이미지 '+d.images.length:''].filter(Boolean).join(' · ');
+ const meta=[doing.has(x.id)&&!x.doneAt?'▶ 진행 중':'',showWhere?label(x):'',d.sections.length>1?'메모 '+d.sections.length:'',d.links.length?'링크 '+d.links.length:'',d.images.length?'이미지 '+d.images.length:''].filter(Boolean).join(' · ');
  const n=h('div',{class:'card'+(openId===x.id?' on':''),tabindex:0,role:'button',draggable:'true','data-id':x.id,onclick:e=>{if(!e.target.closest('button'))openIdea(x.id)},onkeydown:e=>{if(e.key==='Enter'&&e.target===n)openIdea(x.id)},ondragstart:e=>{e.dataTransfer.setData('text/idea',x.id);e.dataTransfer.effectAllowed='move'}},
   thumb?h('img',{src:thumb,alt:'',loading:'lazy',referrerpolicy:'no-referrer',draggable:'false'}):null,
   h('div',{class:'in'},h('b',{class:'clip3'},x.title||'제목 없음'),body?h('div',{class:'sub clip2'},body):null,meta?h('div',{class:'sub'},meta):null),
@@ -312,7 +313,11 @@ function drawBook(focus){
 }
 function setPage(p){if(page===p)return;if(openId||openBook)closeDrawer();page=p;onlyStars=false;$('q').value='';history.replaceState(null,'',p==='books'?'#books':location.pathname);draw();scrollTo(0,0)}
 for(const b of document.querySelectorAll('#pages button'))b.onclick=()=>setPage(b.dataset.page);
-addEventListener('hashchange',()=>setPage(location.hash==='#books'?'books':'ideas'));
+function followHash(){
+ const id=location.hash.match(/^#idea=([A-Za-z0-9_-]{1,64})$/)?.[1];if(!id){setPage(location.hash==='#books'?'books':'ideas');return}
+ if(!loaded)return;history.replaceState(null,'',location.pathname);setPage('ideas');if(I.has(id)&&!I.get(id).deletedAt)openIdea(id);else toast('원본 아이디어를 찾을 수 없습니다.')
+}
+addEventListener('hashchange',followHash);
 /* ---------- images ---------- */
 async function shrink(file){const bmp=await createImageBitmap(file);let side=1800,q=.86;for(;;){const k=Math.min(1,side/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/webp',q));if(b.size<1200000||side<700)return b;side*=.8;q-=.06}}
 async function addImages(files){
@@ -366,8 +371,11 @@ $('save').onclick=capture;$('pic').onclick=()=>{if(openId)closeDrawer();$('file'
 document.addEventListener('keydown',e=>{if(e.isComposing||$('dlg').open)return;if(e.key==='Escape'&&(openId||openBook))closeDrawer();else if(['1','2'].includes(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches?.('input,textarea,select'))setPage(e.key==='1'?'ideas':'books');else if(e.key==='/'&&!e.target.matches?.('input,textarea,select')){e.preventDefault();$('q').focus()}});
 document.addEventListener('pointerdown',e=>{if((openId||openBook)&&!e.target.closest('#drawer,.card,.quote,#toast,#dlg'))closeDrawer()});
 addEventListener('online',()=>{flushOutbox();for(const id of [...dirty])flush(id);for(const id of [...bookDirty])saveBook(id)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const id of [...bookDirty])saveBook(id,{keepalive:JSON.stringify(BK.get(id)||'').length<50000});for(const id of [...dirty])flush(id,{keepalive:JSON.stringify(I.get(id)||'').length<50000})}else if(loaded&&!openBook&&!bookDirty.size&&!bookBusy.size&&!document.activeElement?.value&&!dirty.size&&!busy.size&&!outbox.size&&!openId&&Date.now()-loadedAt>30000)load().catch(e=>status(e.message))});
+const quiet=()=>loaded&&!openBook&&!bookDirty.size&&!bookBusy.size&&!document.activeElement?.value&&!dirty.size&&!busy.size&&!outbox.size&&!openId;
+// The roadmap tells this page when a task changed, so finished ideas leave without a reload.
+try{new BroadcastChannel('life-roadmap').onmessage=()=>{loadedAt=0;if(!document.hidden&&quiet())load().catch(e=>status(e.message))}}catch{}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const id of [...bookDirty])saveBook(id,{keepalive:JSON.stringify(BK.get(id)||'').length<50000});for(const id of [...dirty])flush(id,{keepalive:JSON.stringify(I.get(id)||'').length<50000})}else if(quiet()&&Date.now()-loadedAt>3000)load().catch(e=>status(e.message))});
 addEventListener('beforeunload',e=>{if(dirty.size||busy.size||bookDirty.size||bookBusy.size)e.preventDefault()});
 for(const x of outbox.values())I.set(x.id,x);
-status();draw();(async function start(){try{await load()}catch(e){status(e.message);$('view').replaceChildren(h('div',{class:'empty'},e.message),h('button',{onclick:start},'다시 불러오기'))}})();
+status();draw();(async function start(){try{await load();if(location.hash.startsWith('#idea='))followHash()}catch(e){status(e.message);$('view').replaceChildren(h('div',{class:'empty'},e.message),h('button',{onclick:start},'다시 불러오기'))}})();
 </script></body></html>
