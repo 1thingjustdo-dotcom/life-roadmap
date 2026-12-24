@@ -45,12 +45,12 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--head);color:var(--on);border-radius:8px;padding:9px 15px;display:flex;gap:12px;align-items:center;max-width:92vw}#toast button{background:transparent;color:var(--on);border-color:rgba(255,255,255,.4)}
 @media(max-width:700px){main{padding:12px 10px 60px}header{padding:8px 10px}#q{order:9;width:100%}.board{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.col{min-height:0}input,select,textarea,#text{font-size:16px}#drawer .scroll{padding:12px}}
 </style></head><body>
-<header><h1>아이디어 창고</h1><small>V1.0</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
+<header><h1>아이디어 창고</h1><small>V1.1</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
 <main>
 <section id="capture" aria-label="새 아이디어"><textarea id="text" rows="1" spellcheck="false" aria-label="새 아이디어" placeholder="떠오른 생각, 링크, 긴 글, 이미지를 붙여넣고 Enter"></textarea><div id="chips" class="bar"></div>
 <div class="bar"><select id="where" aria-label="분류"></select><button id="pic">이미지</button><span class="gap"></span><span class="sub">Shift+Enter 줄바꿈</span><button id="save" class="primary">저장</button></div></section>
 <div id="result" aria-live="polite"></div><nav id="tabs" aria-label="분류 탭"></nav><div id="view"></div></main>
-<aside id="drawer" hidden aria-label="아이디어 상세"></aside><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><input id="file" type="file" accept="image/*" multiple hidden>
+<aside id="drawer" hidden aria-label="아이디어 상세"></aside><dialog id="dlg"></dialog><div id="toast" role="status" hidden></div><input id="import" type="file" accept=".json,application/json" hidden><input id="file" type="file" accept="image/*" multiple hidden>
 <script>
 'use strict';
 const $=i=>document.getElementById(i),uid=()=>crypto.randomUUID();
@@ -189,7 +189,7 @@ function draw(){
  const w=$('where'),old=w.value;w.replaceChildren(...options('자동 분류'));w.value=old;if(w.selectedIndex<0)w.value='';
  const v=$('view'),y=v.firstElementChild?.scrollLeft||0;
  if(!loaded&&!I.size){fill(v,h('div',{class:'empty'},'불러오는 중…'));return}
- if(q){const words=q.split(/\s+/),hit=list.filter(x=>{const s=(toText(x)+' '+x.doc.links.map(l=>l.title).join(' ')+' '+label(x)).toLowerCase();return words.every(a=>s.includes(a))});
+ if(q){const words=q.split(/\s+/),hit=list.filter(x=>{const s=(toText(x)+' '+x.doc.links.map(l=>l.title).join(' ')+' '+(x.doc.from||'')+' '+label(x)).toLowerCase();return words.every(a=>s.includes(a))});
   const cols=[];for(const s of C.spaces)for(const k of s.kinds){const a=hit.filter(x=>x.space===s.id&&x.kind===k.id);if(a.length)cols.push(column(s.name+' · '+k.name,a))}const z=hit.filter(x=>!known.has(x.space));if(z.length)cols.push(column('미분류',z));
   fill(v,h('h2',{},'검색 결과',h('span',{class:'sub'},hit.length+'개')),cols.length?h('div',{class:'grid'},cols):h('div',{class:'empty'},'찾는 아이디어가 없습니다.'));return}
  if(tab==='loose'){fill(v,h('div',{class:'sub'},'카드를 열어 분류를 정해 주세요.'),h('div',{class:'grid'},loose.map(x=>card(x))));if(!loose.length)v.append(h('div',{class:'empty'},'미분류가 없습니다.'));return}
@@ -217,7 +217,7 @@ function drawDrawer(focus){
  const url=h('input',{type:'url',placeholder:'https://… 붙여넣고 Enter','aria-label':'링크 추가',style:'flex:1;min-width:160px;padding:5px 9px;min-height:32px',onkeydown:e=>{if(e.key!=='Enter')return;let u;try{u=new URL(url.value.trim());if(!/^https?:$/.test(u.protocol))throw 0}catch{toast('링크 주소를 확인해 주세요.');return}if(!d.links.some(l=>l.url===u.href)){d.links.push({url:u.href,title:'',thumb:''});fillLink(x.id,u.href)}again()}});
  const lines=toText({...x,doc:{...d,links:[]}}).split('\n').filter(l=>l.trim()).length;
  box.hidden=false;fill(box,h('div',{class:'top'},where(x,v=>move(x,v)),h('button',{'aria-pressed':String(x.pick),class:'star',onclick:()=>pick(x)},x.pick?'★ 이번 주 후보':'☆ 이번 주 후보로'),h('button',{onclick:()=>finish(x,'doneAt','완료로 옮겼습니다.')},'완료'),h('button',{onclick:()=>finish(x,'deletedAt','휴지통으로 옮겼습니다.')},'삭제'),h('span',{style:'flex:1'}),h('button',{onclick:closeDrawer},'닫기 ×')),
-  h('div',{class:'scroll'},title,h('div',{class:'sub'},new Date(x.createdAt).toLocaleDateString('ko-KR')+' 입력'),secs,
+  h('div',{class:'scroll'},title,h('div',{class:'sub'},new Date(x.createdAt).toLocaleDateString('ko-KR')+' 입력'+(d.from?' · '+d.from:'')),secs,
    d.links.map((l,i)=>h('div',{class:'link'},l.thumb?h('img',{src:l.thumb,alt:'',referrerpolicy:'no-referrer'}):null,h('a',{href:l.url,target:'_blank',rel:'noopener noreferrer'},l.title||l.url),h('button',{'aria-label':'링크 삭제',onclick:()=>{d.links.splice(i,1);again()}},'×'))),
    d.images.length?h('div',{class:'pics'},d.images.map((id,i)=>h('div',{class:'pic'},h('a',{href:'/api/ideas/image/'+id,target:'_blank',rel:'noopener'},h('img',{src:'/api/ideas/image/'+id,alt:'첨부 이미지'})),h('button',{'aria-label':'이미지 삭제',onclick:()=>{if(confirm('이미지를 뺄까요?')){d.images.splice(i,1);again()}}},'×')))):null,
    h('div',{class:'bar',style:'margin-top:12px'},h('button',{onclick:()=>{const s={id:uid(),title:'',text:''};d.sections.push(s);again(s.id)}},'＋ 메모 추가'),h('button',{onclick:()=>$('file').click()},'＋ 이미지'),url),
@@ -243,6 +243,22 @@ document.addEventListener('paste',e=>{
  const html=e.clipboardData.getData('text/html');if(e.target===$('text')&&html&&/<h[1-4]\b|<a\b/i.test(html)){const s=htmlText(html);if(s){e.preventDefault();$('text').setRangeText(s,$('text').selectionStart,$('text').selectionEnd,'end');$('text').dispatchEvent(new Event('input'))}}
 });
 $('file').onchange=()=>{addImages([...$('file').files]);$('file').value=''};
+/* ---------- import ---------- */
+/* Ideas keep their ids, so importing the same file again adds nothing and never overwrites edits. */
+$('import').onchange=async()=>{
+ const f=$('import').files[0];$('import').value='';if(!f)return;let list;
+ try{list=JSON.parse(await f.text()).ideas;if(!Array.isArray(list)||!list.length)throw 0}catch{toast('아이디어 창고용 파일이 아닙니다.');return}
+ if(!loaded){toast('불러오는 중입니다. 잠시 후 다시 시도해 주세요.');return}
+ const kinds=new Set(C.spaces.flatMap(s=>s.kinds.map(k=>s.id+'|'+k.id))),fresh=list.filter(x=>x?.id&&!I.has(x.id)).map(x=>({id:x.id,...kinds.has(x.space+'|'+x.kind)?{space:x.space,kind:x.kind}:{space:'',kind:''},title:String(x.title||'제목 없음').slice(0,900),doc:x.doc,createdAt:x.createdAt}));
+ if(!fresh.length){toast('새로 가져올 것이 없습니다. '+list.length+'개 모두 이미 있습니다.');return}
+ if(!confirm(fresh.length+'개를 가져올까요?'+(list.length>fresh.length?'\n이미 있는 '+(list.length-fresh.length)+'개는 건너뜁니다.':'')))return;
+ const bad=[];let done=0,i=0;$('dlg').close();
+ async function put(batch){try{const d=await send('','POST',{ideas:batch});for(const x of d.ideas)I.set(x.id,x);done+=batch.length}catch(e){if([400,413].includes(e.status)){if(batch.length===1)bad.push(batch[0].title);else for(const x of batch)await put([x])}else throw e}}
+ try{while(i<fresh.length){const batch=[];let size=0;while(i<fresh.length&&batch.length<40){const n=JSON.stringify(fresh[i]).length;if(batch.length&&size+n>500000)break;batch.push(fresh[i++]);size+=n}await put(batch);$('status').textContent='가져오는 중 '+done+'/'+fresh.length}}
+ catch(e){status();draw();toast(done+'개까지 가져왔습니다. '+e.message+' 같은 파일을 다시 선택하면 이어서 가져옵니다.');return}
+ status();draw();for(const x of fresh)for(const l of x.doc?.links||[])if(!l.title)await fillLink(x.id,l.url);
+ if(bad.length){const d=$('dlg');fill(d,h('h2',{},done+'개 가져옴 · '+bad.length+'개 실패'),bad.map(t=>h('div',{class:'link'},t)),h('div',{class:'bar'},h('button',{onclick:()=>d.close()},'닫기')));d.showModal()}else toast(done+'개를 모두 가져왔습니다.')
+};
 /* ---------- dialogs ---------- */
 function editConfig(){
  const c=structuredClone(C),d=$('dlg'),used=(s,k)=>[...I.values()].some(x=>x.space===s&&(!k||x.kind===k)),swap=(a,i,n)=>{[a[i],a[i+n]]=[a[i+n],a[i]];render()};
@@ -252,7 +268,7 @@ function editConfig(){
  render();d.showModal()
 }
 function archive(field,name){const d=$('dlg'),list=[...I.values()].filter(x=>field==='deletedAt'?x.deletedAt:x.doneAt&&!x.deletedAt).sort((a,b)=>b[field].localeCompare(a[field]));fill(d,h('h2',{},name,h('span',{class:'sub'},list.length+'개')),list.length?list.map(x=>h('div',{class:'link'},h('span',{style:'flex:1;overflow-wrap:anywhere'},x.title,h('div',{class:'sub'},label(x))),h('button',{onclick:()=>{x[field]=null;touch(x,50);draw();archive(field,name)}},'되돌리기'))):h('div',{class:'empty'},'비어 있음'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));if(!d.open)d.showModal()}
-$('more').onclick=()=>{const d=$('dlg');fill(d,h('h2',{},'더보기'),h('div',{class:'bar'},h('button',{onclick:()=>archive('doneAt','완료한 것')},'완료한 것'),h('button',{onclick:()=>archive('deletedAt','휴지통')},'휴지통'),h('button',{onclick:()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark')}},'밝게 / 어둡게'),h('button',{onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({savedAt:new Date().toISOString(),config:C,ideas:[...I.values()]},null,1)],{type:'application/json'})),download:'idea-vault-backup.json'});a.click()}},'백업 내려받기')),h('p',{class:'sub'},'백업 파일에는 글과 링크가 들어가고 이미지 파일은 빠집니다.'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));d.showModal()};
+$('more').onclick=()=>{const d=$('dlg');fill(d,h('h2',{},'더보기'),h('div',{class:'bar'},h('button',{onclick:()=>archive('doneAt','완료한 것')},'완료한 것'),h('button',{onclick:()=>archive('deletedAt','휴지통')},'휴지통'),h('button',{onclick:()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark')}},'밝게 / 어둡게'),h('button',{onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({savedAt:new Date().toISOString(),config:C,ideas:[...I.values()]},null,1)],{type:'application/json'})),download:'idea-vault-backup.json'});a.click()}},'백업 내려받기'),h('button',{onclick:()=>$('import').click()},'가져오기')),h('p',{class:'sub'},'백업 파일에는 글과 링크가 들어가고 이미지 파일은 빠집니다.'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));d.showModal()};
 let toastTimer=0;function toast(text,undo){const t=$('toast'),host=$('dlg').open?$('dlg'):document.body;host.append(t);t.replaceChildren(text,undo?h('button',{onclick:()=>{t.hidden=true;undo()}},'실행 취소'):'');t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},undo?8000:3500)}
 $('dlg').addEventListener('close',()=>document.body.append($('toast')));
 function theme(v){document.documentElement.dataset.theme=v;store.set('idea-theme',v)}theme(store.get('idea-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));

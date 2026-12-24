@@ -26,6 +26,7 @@ function cleanDoc(d){
   if(!d||!Array.isArray(d.sections)||!Array.isArray(d.links)||!Array.isArray(d.images)||d.sections.length>300||d.links.length>100||d.images.length>60)throw fail(400,"메모 형식이 올바르지 않습니다.");
   const doc={sections:d.sections.map(s=>({id:key(s?.id),title:str(s.title,500),text:str(s.text,400000)})),
    links:d.links.map(l=>{if(!web(l?.url))throw fail(400,"링크 주소가 올바르지 않습니다.");return {url:str(l.url,3000),title:str(l.title??"",500),thumb:web(l.thumb)?str(l.thumb,2000):""}}),images:d.images.map(i=>key(i))};
+  if(d.from)doc.from=str(d.from,200);
   const text=JSON.stringify(doc);if(new TextEncoder().encode(text).length>MAX_DOC)throw fail(413,"메모 하나에 담기에는 내용이 너무 깁니다.");return text
 }
 const row=r=>({id:r.id,space:r.space,kind:r.kind,title:r.title,doc:JSON.parse(r.doc),pick:!!r.pick,doneAt:r.done_at,deletedAt:r.deleted_at,createdAt:r.created_at,seenAt:r.seen_at,rev:r.rev});
