@@ -8,3 +8,7 @@ CREATE TRIGGER IF NOT EXISTS state_update_backup AFTER UPDATE ON state BEGIN
  INSERT INTO daily_backup(day,revision,body,updated_at) VALUES(date(NEW.updated_at,'+9 hours'),NEW.revision,NEW.body,NEW.updated_at) ON CONFLICT(day) DO UPDATE SET revision=excluded.revision,body=excluded.body,updated_at=excluded.updated_at;
  DELETE FROM daily_backup WHERE day NOT IN (SELECT day FROM daily_backup ORDER BY day DESC LIMIT 30);
 END;
+-- Idea vault (V3.78). The Worker also creates these on first use.
+CREATE TABLE IF NOT EXISTS idea (id TEXT PRIMARY KEY, space TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, doc TEXT NOT NULL, pick INTEGER NOT NULL DEFAULT 0, done_at TEXT, deleted_at TEXT, created_at TEXT NOT NULL, seen_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE IF NOT EXISTS idea_config (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, rev INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS idea_image (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT NOT NULL);
