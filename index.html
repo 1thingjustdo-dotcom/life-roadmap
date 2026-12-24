@@ -3069,73 +3069,73 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 .checklist-columns{display:none}
 .checklist-row{flex-wrap:nowrap}
 .checklist-detail{color:var(--ink);font-size:11px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid transparent;border-radius:3px;background:transparent;padding:1px 3px;min-width:0;min-height:0}
-.shell:not(.focus-only) .checklist-row:has(>.checklist-detail:not(.is-empty)){flex-wrap:wrap}
-.shell:not(.focus-only) .checklist-row>.checklist-detail{order:9;flex:1 0 calc(100% - 60px);margin-left:46px;color:var(--muted)}
-.shell:not(.focus-only) .checklist-row>.checklist-detail.is-empty,#pomodoro .checklist-detail.is-empty{display:none}
+.shell:not(.list-mode) .checklist-row:has(>.checklist-detail:not(.is-empty)){flex-wrap:wrap}
+.shell:not(.list-mode) .checklist-row>.checklist-detail{order:9;flex:1 0 calc(100% - 60px);margin-left:46px;color:var(--muted)}
+.shell:not(.list-mode) .checklist-row>.checklist-detail.is-empty,#pomodoro .checklist-detail.is-empty{display:none}
 .brief-answer-head{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.brief-answer-input{width:100%;box-sizing:border-box}.brief-answer-list{display:grid;gap:8px;margin-top:8px}.brief-answer-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:start}.brief-answer-row>*{width:100%;min-width:0;box-sizing:border-box}
 .ai-prompt-section{margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}.ai-prompt-section summary{cursor:pointer;font-weight:700}.ai-prompt-dialog{width:100%;box-sizing:border-box;margin:8px 0}
 .situation-review{flex:none;border:1px solid var(--pareto-accent);color:var(--pareto-ink);background:var(--pareto-bg);font-size:11px;padding:2px 7px;border-radius:4px}.situation-review[hidden]{display:none}
 .production-message-head{display:flex;align-items:center;gap:6px}.production-message-head textarea{flex:1}.mind-lines{display:grid;gap:8px;padding:4px}.mind-lines p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6}.mind-lines.section-fold-hidden{display:none}
 .mind-line-list{display:grid;gap:8px;margin:10px 0}.mind-line-row{display:flex;gap:6px;align-items:flex-start}.mind-line-row label{flex:none;white-space:nowrap;padding-top:6px}.mind-line-row textarea{flex:1;min-width:0}.mind-line-row button{flex:none}
 /* Focus mode: category-coloured rows; section headings and boxes keep their usual look (V3.81). */
-.shell.focus-only{--t-title:14px;--t-body:12px;--t-sub:11px}
-.shell.focus-only .checklist-columns{display:grid;grid-template-columns:2fr 3fr auto;gap:6px;align-items:center;padding:4px 6px 4px 58px;font-size:var(--t-sub);color:var(--muted)}
-.shell.focus-only .checklist-columns button{font-size:var(--t-sub);padding:2px 8px}
-.shell.focus-only .checklist-row{position:relative;border:1px solid color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 42%,var(--surface));border-radius:4px;background:var(--row-fill,color-mix(in srgb,var(--type-color,#929ba2) 11%,var(--surface)))!important;padding:4px 4px 4px 12px;margin:2px 0;box-shadow:none}
-.shell.focus-only .checklist-row .weekly-category-field{position:absolute!important;left:0;top:0;bottom:0;width:7px!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px 0 0 3px!important;background:var(--row-tone,var(--type-color,#929ba2))!important;color:transparent!important;font-size:0!important;appearance:none;box-shadow:none!important;cursor:pointer}
-.shell.focus-only .checklist-row .weekly-category-field option,.shell.focus-only .checklist-row .weekly-category-field optgroup{font-size:13px;color:var(--ink);background:var(--surface)}
-.shell.focus-only .checklist-row .weekly-category-field:focus-visible{outline:2px solid var(--select);width:12px!important}
-.shell.focus-only .daily-checklist .checklist-row>.checklist-title{flex:2 1 0!important}
-.shell.focus-only .checklist-row>.checklist-detail{flex:3 1 0;width:0;font-size:var(--t-body);align-self:stretch;border:0;border-left:1px solid color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 42%,var(--surface));border-radius:0;padding:1px 6px}
-.shell.focus-only .checklist-row>.checklist-detail:focus{background:var(--surface);outline:1px solid var(--select)}
-.shell.focus-only .checklist-detail::placeholder{color:var(--muted);opacity:.6}
-.shell.focus-only .checklist-row.pareto-highlight{border:2px solid var(--pareto-accent)!important}
-.shell.focus-only .checklist-row.pareto-highlight :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-weight:700!important}
-.shell.focus-only .checklist-row.checklist-done :is(.checklist-title,.tasktext,.checklist-detail){color:var(--muted)!important}
-.shell.focus-only .mind-lines p{font-size:var(--t-body);font-weight:500}
-.shell.focus-only .daily-checklist .checklist-row>.checklist-title{flex:9 1 0!important}
-.shell.focus-only .checklist-row>.checklist-detail{flex:11 1 0}
-.shell.focus-only .checklist-columns{grid-template-columns:9fr 11fr auto;padding:2px 6px 2px 66px}
-.shell.focus-only .checklist-row{gap:3px}
-.shell.focus-only .mind-lines-settings{font-size:var(--t-sub);padding:3px 8px}
-.shell.focus-only #strategy-panel>#domino-panel{flex:0 1 auto!important;height:auto!important}
-.shell.focus-only .checklist-row:not(:hover,:focus-within)>.checklist-detail::placeholder{opacity:0}
+.shell.list-mode{--t-title:14px;--t-body:12px;--t-sub:11px}
+.shell.list-mode .checklist-columns{display:grid;grid-template-columns:2fr 3fr auto;gap:6px;align-items:center;padding:4px 6px 4px 58px;font-size:var(--t-sub);color:var(--muted)}
+.shell.list-mode .checklist-columns button{font-size:var(--t-sub);padding:2px 8px}
+.shell.list-mode .checklist-row{position:relative;border:1px solid color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 42%,var(--surface));border-radius:4px;background:var(--row-fill,color-mix(in srgb,var(--type-color,#929ba2) 11%,var(--surface)))!important;padding:4px 4px 4px 12px;margin:2px 0;box-shadow:none}
+.shell.list-mode .checklist-row .weekly-category-field{position:absolute!important;left:0;top:0;bottom:0;width:7px!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:3px 0 0 3px!important;background:var(--row-tone,var(--type-color,#929ba2))!important;color:transparent!important;font-size:0!important;appearance:none;box-shadow:none!important;cursor:pointer}
+.shell.list-mode .checklist-row .weekly-category-field option,.shell.list-mode .checklist-row .weekly-category-field optgroup{font-size:13px;color:var(--ink);background:var(--surface)}
+.shell.list-mode .checklist-row .weekly-category-field:focus-visible{outline:2px solid var(--select);width:12px!important}
+.shell.list-mode .daily-checklist .checklist-row>.checklist-title{flex:2 1 0!important}
+.shell.list-mode .checklist-row>.checklist-detail{flex:3 1 0;width:0;font-size:var(--t-body);align-self:stretch;border:0;border-left:1px solid color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 42%,var(--surface));border-radius:0;padding:1px 6px}
+.shell.list-mode .checklist-row>.checklist-detail:focus{background:var(--surface);outline:1px solid var(--select)}
+.shell.list-mode .checklist-detail::placeholder{color:var(--muted);opacity:.6}
+.shell.list-mode .checklist-row.pareto-highlight{border:2px solid var(--pareto-accent)!important}
+.shell.list-mode .checklist-row.pareto-highlight :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-weight:700!important}
+.shell.list-mode .checklist-row.checklist-done :is(.checklist-title,.tasktext,.checklist-detail){color:var(--muted)!important}
+.shell.list-mode .mind-lines p{font-size:var(--t-body);font-weight:500}
+.shell.list-mode .daily-checklist .checklist-row>.checklist-title{flex:9 1 0!important}
+.shell.list-mode .checklist-row>.checklist-detail{flex:11 1 0}
+.shell.list-mode .checklist-columns{grid-template-columns:9fr 11fr auto;padding:2px 6px 2px 66px}
+.shell.list-mode .checklist-row{gap:3px}
+.shell.list-mode .mind-lines-settings{font-size:var(--t-sub);padding:3px 8px}
+.shell.list-mode #strategy-panel>#domino-panel{flex:0 1 auto!important;height:auto!important}
+.shell.list-mode .checklist-row:not(:hover,:focus-within)>.checklist-detail::placeholder{opacity:0}
 #dialog :is(.brief-answer-row,.mind-line-row) textarea{min-height:0;height:auto;field-sizing:content}
 .brief-answer-head>*{width:auto!important;flex:0 1 auto}
-.shell.focus-only .daily-checklist .checklist-rows{container-type:inline-size}
-@container (max-width:330px){.shell.focus-only .checklist-row{flex-wrap:wrap}.shell.focus-only .daily-checklist .checklist-row>.checklist-detail{order:9;flex:1 0 100%;border-left:0;border-top:1px dashed var(--rule);margin-top:3px}.shell.focus-only .checklist-row>.checklist-detail.is-empty:not(:focus){display:none}.shell.focus-only .checklist-columns{grid-template-columns:1fr auto;padding-left:8px}.shell.focus-only .checklist-columns>:nth-child(2){display:none}}
-.shell.focus-only .checklist-row .weekly-fields{display:flex!important;align-items:center;gap:3px}
-.shell.focus-only .checklist-row .weekly-fields>.weekly-action-field{flex:1 1 0!important;width:0!important;min-width:0!important}
-.shell.focus-only .checklist-row .weekly-fields>.checklist-flame-btn{flex:none}
-.shell.focus-only .weekly-checklist[data-checklist-lines]{--period-checklist-line-height:15px}
-.shell.focus-only .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field{line-height:15px!important;padding:0 2px!important;border:0!important;min-height:15px!important}
-.shell.focus-only .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field:not(:focus){max-height:calc(var(--daily-checklist-lines,1)*15px)!important}
+.shell.list-mode .daily-checklist .checklist-rows{container-type:inline-size}
+@container (max-width:330px){.shell.list-mode .checklist-row{flex-wrap:wrap}.shell.list-mode .daily-checklist .checklist-row>.checklist-detail{order:9;flex:1 0 100%;border-left:0;border-top:1px dashed var(--rule);margin-top:3px}.shell.list-mode .checklist-row>.checklist-detail.is-empty:not(:focus){display:none}.shell.list-mode .checklist-columns{grid-template-columns:1fr auto;padding-left:8px}.shell.list-mode .checklist-columns>:nth-child(2){display:none}}
+.shell.list-mode .checklist-row .weekly-fields{display:flex!important;align-items:center;gap:3px}
+.shell.list-mode .checklist-row .weekly-fields>.weekly-action-field{flex:1 1 0!important;width:0!important;min-width:0!important}
+.shell.list-mode .checklist-row .weekly-fields>.checklist-flame-btn{flex:none}
+.shell.list-mode .weekly-checklist[data-checklist-lines]{--period-checklist-line-height:15px}
+.shell.list-mode .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field{line-height:15px!important;padding:0 2px!important;border:0!important;min-height:15px!important}
+.shell.list-mode .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field:not(:focus){max-height:calc(var(--daily-checklist-lines,1)*15px)!important}
 /* V3.81: even rows, one divider position, a divider that reads on every colour */
-.shell.focus-only :is(.daily-checklist,#home-today-tasks,.home-today-pair) .checklist-row:not(.weekly-checklist-row,.monthly-checklist-row){min-height:40px;box-sizing:border-box}
-.shell.focus-only .checklist-row :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-size:var(--t-body)!important;font-weight:600!important;line-height:15px!important;color:var(--ink)!important}
-.shell.focus-only .checklist-row.pareto-highlight :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-weight:700!important}
-.shell.focus-only .daily-checklist .checklist-row>.checklist-title{flex:0 0 34%!important;min-width:0}
-.shell.focus-only .checklist-row>.checklist-detail{flex:1 1 0;line-height:15px;border-left:1px solid color-mix(in srgb,var(--ink) 34%,transparent)}
-.shell.focus-only .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 60%,var(--muted))}
+.shell.list-mode :is(.daily-checklist,#home-today-tasks,.home-today-pair) .checklist-row:not(.weekly-checklist-row,.monthly-checklist-row){min-height:40px;box-sizing:border-box}
+.shell.list-mode .checklist-row :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-size:var(--t-body)!important;font-weight:600!important;line-height:15px!important;color:var(--ink)!important}
+.shell.list-mode .checklist-row.pareto-highlight :is(.checklist-title,.checklist-inline-title,.tasktext,textarea.taskedit,.weekly-action-field){font-weight:700!important}
+.shell.list-mode .daily-checklist .checklist-row>.checklist-title{flex:0 0 34%!important;min-width:0}
+.shell.list-mode .checklist-row>.checklist-detail{flex:1 1 0;line-height:15px;border-left:1px solid color-mix(in srgb,var(--ink) 34%,transparent)}
+.shell.list-mode .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 60%,var(--muted))}
 /* V3.82: weekly and monthly follow the daily layout; the column scrolls as one, so nothing squeezes the daily list. */
-.shell.focus-only .checklist-rows{grid-template-columns:minmax(0,1fr)}
-.shell.focus-only .daily-checklist .checklist-row>.checklist-title{flex:0 0 var(--name-width,34%)!important}
-.shell.focus-only .checklist-row>.weekly-fields{flex:0 0 auto!important;width:auto!important;min-width:0!important}
-.shell.focus-only .checklist-row .weekly-fields>.weekly-action-field{flex:0 0 var(--name-width,34%)!important;width:var(--name-width,34%)!important}
-.shell.focus-only .weekly-checklist .weekly-checklist-row{height:auto;min-height:40px;min-width:0;box-sizing:border-box;padding:4px 4px 4px 12px;gap:3px}
-.shell.focus-only .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field:not(:focus){max-height:calc(max(3,var(--daily-checklist-lines,1))*15px)!important}
-@container (max-width:330px){.shell.focus-only .daily-checklist .checklist-row>.checklist-title,.shell.focus-only .checklist-row>.weekly-fields,.shell.focus-only .checklist-row .weekly-fields>.weekly-action-field{flex:1 1 0!important;width:0!important}.shell.focus-only .checklist-columns>:first-child{flex:1;padding-left:8px}}
-.shell.focus-only .weekly-row-controls{flex:none}.shell.focus-only .weekly-row-controls .checklist-number input{width:24px;min-width:0}
-.shell.focus-only .checklist-columns{display:flex;padding:2px 6px 2px 0;min-height:20px}
-.shell.focus-only .checklist-columns>:first-child{flex:0 0 calc(var(--detail-left,40%) - 6px);box-sizing:border-box;padding-left:66px;white-space:nowrap;overflow:hidden}
-.shell.focus-only .checklist-columns>:nth-child(2){flex:1;padding-left:6px;white-space:nowrap}
-.shell:not(.focus-only) .weekly-checklist-row:has(>.checklist-detail:not(.is-empty)){height:auto!important}
-.shell.focus-only.home-strategy-layout #today-panel,.home-strategy-layout .shell.focus-only #today-panel,.shell.focus-only #upper>#today-panel{overflow-y:auto;overscroll-behavior:contain}
-.shell.focus-only #upper>#today-panel>.panel-head{position:sticky;top:0;z-index:6}
-.shell.focus-only #upper>#today-panel:not(.pomodoro-open)>*{flex-shrink:0!important}
-.shell.focus-only #upper #today-panel .home-today-pair{flex:none!important;overflow:visible!important}
-.shell.focus-only #upper #today-panel :is(.home-checklist-block,#today,.home-checklist-block>.daily-checklist){flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
-.shell.focus-only #upper #today-panel :is(.home-checklist-block,#today) .checklist-rows{max-height:none!important;overflow:visible!important;scrollbar-gutter:auto!important}
+.shell.list-mode .checklist-rows{grid-template-columns:minmax(0,1fr)}
+.shell.list-mode .daily-checklist .checklist-row>.checklist-title{flex:0 0 var(--name-width,34%)!important}
+.shell.list-mode .checklist-row>.weekly-fields{flex:0 0 auto!important;width:auto!important;min-width:0!important}
+.shell.list-mode .checklist-row .weekly-fields>.weekly-action-field{flex:0 0 var(--name-width,34%)!important;width:var(--name-width,34%)!important}
+.shell.list-mode .weekly-checklist .weekly-checklist-row{height:auto;min-height:40px;min-width:0;box-sizing:border-box;padding:4px 4px 4px 12px;gap:3px}
+.shell.list-mode .weekly-checklist[data-checklist-lines] .weekly-checklist-row .weekly-fields>.weekly-action-field:not(:focus){max-height:calc(max(3,var(--daily-checklist-lines,1))*15px)!important}
+@container (max-width:330px){.shell.list-mode .daily-checklist .checklist-row>.checklist-title,.shell.list-mode .checklist-row>.weekly-fields,.shell.list-mode .checklist-row .weekly-fields>.weekly-action-field{flex:1 1 0!important;width:0!important}.shell.list-mode .checklist-columns>:first-child{flex:1;padding-left:8px}}
+.shell.list-mode .weekly-row-controls{flex:none}.shell.list-mode .weekly-row-controls .checklist-number input{width:24px;min-width:0}
+.shell.list-mode .checklist-columns{display:flex;padding:2px 6px 2px 0;min-height:20px}
+.shell.list-mode .checklist-columns>:first-child{flex:0 0 calc(var(--detail-left,40%) - 6px);box-sizing:border-box;padding-left:66px;white-space:nowrap;overflow:hidden}
+.shell.list-mode .checklist-columns>:nth-child(2){flex:1;padding-left:6px;white-space:nowrap}
+.shell:not(.list-mode) .weekly-checklist-row:has(>.checklist-detail:not(.is-empty)){height:auto!important}
+.shell.list-mode.home-strategy-layout #today-panel,.home-strategy-layout .shell.list-mode #today-panel,.shell.list-mode #upper>#today-panel{overflow-y:auto;overscroll-behavior:contain}
+.shell.list-mode #upper>#today-panel>.panel-head{position:sticky;top:0;z-index:6}
+.shell.list-mode #upper>#today-panel:not(.pomodoro-open)>*{flex-shrink:0!important}
+.shell.list-mode #upper #today-panel .home-today-pair{flex:none!important;overflow:visible!important}
+.shell.list-mode #upper #today-panel :is(.home-checklist-block,#today,.home-checklist-block>.daily-checklist){flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.shell.list-mode #upper #today-panel :is(.home-checklist-block,#today) .checklist-rows{max-height:none!important;overflow:visible!important;scrollbar-gutter:auto!important}
 /* V3.83 */
 .cal-cropped .cal-grid{overflow:clip}
 .cal-cropped :is(.cal-axis,.cal-track){margin-top:calc(var(--cal-hour)*var(--cal-from)*-1);margin-bottom:calc(var(--cal-hour)*var(--cal-rest)*-1);clip-path:inset(calc(var(--cal-hour)*var(--cal-from)) 0 calc(var(--cal-hour)*var(--cal-rest)) 0)}
@@ -3145,9 +3145,9 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 .checklist-divider{flex:none;width:9px;align-self:stretch;min-height:16px;cursor:col-resize;touch-action:none;position:relative;order:2}
 .checklist-divider::before{content:'';position:absolute;left:3px;top:1px;bottom:1px;border:1px solid var(--muted);border-width:0 1px;width:2px}
 .checklist-columns>:first-child{order:1}.checklist-columns>:nth-child(2){order:3}.checklist-columns>button{order:4}
-.shell.focus-only .checklist-columns>:first-child{flex-basis:calc(var(--detail-left,40%) - 4px)}
+.shell.list-mode .checklist-columns>:first-child{flex-basis:calc(var(--detail-left,40%) - 4px)}
 .near-divider,.near-divider *,.divider-dragging,.divider-dragging *{cursor:col-resize!important}.divider-dragging{user-select:none}
-.near-divider>.checklist-detail,.divider-dragging .shell.focus-only .checklist-row>.checklist-detail{border-left-color:var(--select)!important;box-shadow:inset 1px 0 0 var(--select)}
+.near-divider>.checklist-detail,.divider-dragging .shell.list-mode .checklist-row>.checklist-detail{border-left-color:var(--select)!important;box-shadow:inset 1px 0 0 var(--select)}
 /* TODAY column packing: 0 roomy, 1 tighter, 2 one-line names, 3 no meters, 4 two-line details, 5 one-line details.
    A focused row always opens fully. */
 #today-panel[data-pack]:not([data-pack="0"]) .checklist-insert-gap{height:3px}
@@ -3169,18 +3169,18 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 /* The sentences sit in their own white box again. */
 #production-message-panel .mind-lines,.production-message .mind-lines,.mind-lines{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:8px 10px;margin-top:6px}
 /* Mid-term column: the open situation text takes its full height while there is room, and gives way first when there is not. */
-.shell.focus-only #strategy-panel>#current-situation-panel{display:flex;flex-direction:column;flex:0 1000 auto;overflow:hidden}
-.shell.focus-only #strategy-panel>#current-situation-panel:has(>.situation-body:not([hidden])){min-height:150px}
-.shell.focus-only #strategy-panel>#current-situation-panel>.extra-panel-head{flex:none}
-.shell.focus-only #strategy-panel>#current-situation-panel>.situation-body{flex:0 1 auto;min-height:0;max-height:none}
-.shell.focus-only #current-situation-panel .situation-input{field-sizing:content;resize:none;overflow:hidden}
-.shell.focus-only #strategy-panel>:not(#current-situation-panel,#domino-panel){flex-shrink:0}
-.shell.focus-only #strategy-panel>#domino-panel{min-height:120px;padding-bottom:6px}
+.shell.list-mode #strategy-panel>#current-situation-panel{display:flex;flex-direction:column;flex:0 1000 auto;overflow:hidden}
+.shell.list-mode #strategy-panel>#current-situation-panel:has(>.situation-body:not([hidden])){min-height:150px}
+.shell.list-mode #strategy-panel>#current-situation-panel>.extra-panel-head{flex:none}
+.shell.list-mode #strategy-panel>#current-situation-panel>.situation-body{flex:0 1 auto;min-height:0;max-height:none}
+.shell.list-mode #current-situation-panel .situation-input{field-sizing:content;resize:none;overflow:hidden}
+.shell.list-mode #strategy-panel>:not(#current-situation-panel,#domino-panel){flex-shrink:0}
+.shell.list-mode #strategy-panel>#domino-panel{min-height:120px;padding-bottom:6px}
 /* The core-task mark must not change any size, so toggling it never moves a row. */
-.shell.focus-only .checklist-row{border-width:1px!important;border-style:solid!important}
-.shell.focus-only .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 60%,var(--muted))!important}
-.shell.focus-only .checklist-row.pareto-highlight{border-color:var(--pareto-accent)!important}
-.shell.focus-only .checklist-row.pareto-highlight{border-width:1px!important;box-shadow:inset 0 0 0 1px var(--pareto-accent)!important}
+.shell.list-mode .checklist-row{border-width:1px!important;border-style:solid!important}
+.shell.list-mode .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone,var(--type-color,#929ba2)) 60%,var(--muted))!important}
+.shell.list-mode .checklist-row.pareto-highlight{border-color:var(--pareto-accent)!important}
+.shell.list-mode .checklist-row.pareto-highlight{border-width:1px!important;box-shadow:inset 0 0 0 1px var(--pareto-accent)!important}
 :is(#today-panel,#strategy-panel) .checklist-row .pareto-select-btn{box-sizing:border-box;height:20px;min-height:0;max-height:20px;margin-block:0;padding-block:0}
 #domino-panel .domino-list>.domino-insert-gap:last-child .domino-insert-plus{top:auto;bottom:0;transform:none}
 /* V3.85: every block in a wide day column shares one layout: time, check, title on the same columns, centred. */
@@ -3202,8 +3202,8 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 #calendar .cal-now::before{top:50%;transform:translateY(-50%);width:calc(var(--cal-now-width,3px) + 6px);height:calc(var(--cal-now-width,3px) + 6px)}
 .cal-now-setting{display:grid;gap:4px;margin:4px 0 8px;justify-items:start}
 /* V3.87 */
-.shell.focus-only .checklist-row>.checklist-detail{font-weight:500}
-.shell.focus-only .daily-checklist:not(.weekly-checklist)[data-checklist-lines] .checklist-row>.checklist-title:not(:focus){max-height:calc(var(--daily-checklist-lines,1)*15px)!important;padding-top:0!important;padding-bottom:0!important;border-top:0!important;border-bottom:0!important;overflow:hidden!important}
+.shell.list-mode .checklist-row>.checklist-detail{font-weight:500}
+.shell.list-mode .daily-checklist:not(.weekly-checklist)[data-checklist-lines] .checklist-row>.checklist-title:not(:focus){max-height:calc(var(--daily-checklist-lines,1)*15px)!important;padding-top:0!important;padding-bottom:0!important;border-top:0!important;border-bottom:0!important;overflow:hidden!important}
 .category-edit-list{display:grid;gap:5px;margin:10px 0;max-height:52vh;overflow:auto;padding-right:4px}
 .category-edit-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:5px 8px;border:1px solid var(--rule);border-left:6px solid var(--row-tone);border-radius:4px}
 .category-edit-row>input[type=color]{flex:none;width:34px;height:28px;padding:1px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);cursor:pointer}
@@ -3236,29 +3236,29 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 /* thin progress line and a real table header for the lists */
 .shell .upper .checklist-meter{height:4px!important;min-height:0!important;margin:5px 1px!important;border:0!important;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,var(--surface))!important;overflow:hidden}
 .shell .upper .checklist-meter>i{border-radius:2px}
-.shell.focus-only .checklist-columns{box-sizing:border-box;min-height:28px;margin:3px 0 2px;padding:3px 4px 3px 0;border:1px solid color-mix(in srgb,var(--ink) 20%,var(--surface));border-radius:4px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));color:var(--ink);font-size:12px;font-weight:700;line-height:20px}
-.shell.focus-only .checklist-columns>span:not(.checklist-divider){font-size:12px;font-weight:700;color:var(--ink)}
-.shell.focus-only .checklist-columns>button{height:22px;min-height:22px;flex:none;width:auto;max-width:none;white-space:nowrap;padding:2px 7px;font-size:11px;line-height:16px;font-weight:700;color:var(--select);border:1px solid color-mix(in srgb,var(--select) 55%,var(--surface));background:var(--surface)}
-.shell.focus-only .checklist-columns>button:hover{background:var(--hover,var(--cell-alt))}
-.shell.focus-only .checklist-divider::before{top:-1px;bottom:-1px;border-color:color-mix(in srgb,var(--ink) 55%,var(--surface))}
+.shell.list-mode .checklist-columns{box-sizing:border-box;min-height:28px;margin:3px 0 2px;padding:3px 4px 3px 0;border:1px solid color-mix(in srgb,var(--ink) 20%,var(--surface));border-radius:4px;background:color-mix(in srgb,var(--ink) 7%,var(--surface));color:var(--ink);font-size:12px;font-weight:700;line-height:20px}
+.shell.list-mode .checklist-columns>span:not(.checklist-divider){font-size:12px;font-weight:700;color:var(--ink)}
+.shell.list-mode .checklist-columns>button{height:22px;min-height:22px;flex:none;width:auto;max-width:none;white-space:nowrap;padding:2px 7px;font-size:11px;line-height:16px;font-weight:700;color:var(--select);border:1px solid color-mix(in srgb,var(--select) 55%,var(--surface));background:var(--surface)}
+.shell.list-mode .checklist-columns>button:hover{background:var(--hover,var(--cell-alt))}
+.shell.list-mode .checklist-divider::before{top:-1px;bottom:-1px;border-color:color-mix(in srgb,var(--ink) 55%,var(--surface))}
 #today-panel[data-pack][data-pack][data-pack="5"] .checklist-columns{min-height:24px;padding:0 4px 0 0}
-.shell.focus-only .checklist-row>.checklist-detail{font-weight:600}
+.shell.list-mode .checklist-row>.checklist-detail{font-weight:600}
 /* V3.89: controls that can be pressed look pressable; the flame row carries the strongest colour. */
 :is(#today,.daily-checklist) .checklist-row .compact-outcome-trigger:not([data-state="success"],[data-state="failure"]){border:1.5px solid color-mix(in srgb,var(--ink) 68%,var(--surface));color:var(--ink)}
 :is(#today,.daily-checklist) .checklist-row .compact-outcome-trigger:not([data-state="success"],[data-state="failure"]):hover{border-color:var(--select);background:color-mix(in srgb,var(--select) 12%,var(--surface))}
 :is(#today-panel,#strategy-panel) .checklist-row .pareto-select-btn:not([aria-pressed=true],:hover,:focus-visible,:disabled),#today .compact-task>.pareto-select-btn:not([aria-pressed=true],:hover,:focus-visible,:disabled){filter:grayscale(1) brightness(.7);opacity:.8}
 body.dark :is(#today-panel,#strategy-panel) .checklist-row .pareto-select-btn:not([aria-pressed=true],:hover,:focus-visible,:disabled),body.dark #today .compact-task>.pareto-select-btn:not([aria-pressed=true],:hover,:focus-visible,:disabled){filter:grayscale(1) brightness(1.1);opacity:.72}
-.shell.focus-only .checklist-row.pareto-highlight{background:var(--pareto-bg)!important}
+.shell.list-mode .checklist-row.pareto-highlight{background:var(--pareto-bg)!important}
 .domino-active .domino-rank{background:#96631f}
 /* the header handle sits exactly on the rows' divider line */
-.shell.focus-only .checklist-columns{gap:0}
-.shell.focus-only .checklist-columns>:first-child{flex:0 0 calc(var(--detail-left,40%) - 5px)}
-.shell.focus-only .checklist-columns>:nth-child(2){padding-left:2px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.shell.focus-only .checklist-columns>button{margin-left:6px}
-.shell.focus-only .checklist-divider{align-self:stretch;margin:-3px 0}
-.shell.focus-only .checklist-divider::before{left:4px;top:0;bottom:0;width:1px;border:0;background:color-mix(in srgb,var(--ink) 55%,var(--surface))}
-.shell.focus-only .checklist-divider::after{content:'';position:absolute;left:2px;top:50%;width:5px;height:14px;box-sizing:border-box;transform:translateY(-50%);border-radius:3px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 65%,var(--surface))}
-.shell.focus-only .checklist-divider:is(:hover,:focus-visible)::after{background:var(--select);border-color:var(--select)}
+.shell.list-mode .checklist-columns{gap:0}
+.shell.list-mode .checklist-columns>:first-child{flex:0 0 calc(var(--detail-left,40%) - 5px)}
+.shell.list-mode .checklist-columns>:nth-child(2){padding-left:2px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.shell.list-mode .checklist-columns>button{margin-left:6px}
+.shell.list-mode .checklist-divider{align-self:stretch;margin:-3px 0}
+.shell.list-mode .checklist-divider::before{left:4px;top:0;bottom:0;width:1px;border:0;background:color-mix(in srgb,var(--ink) 55%,var(--surface))}
+.shell.list-mode .checklist-divider::after{content:'';position:absolute;left:2px;top:50%;width:5px;height:14px;box-sizing:border-box;transform:translateY(-50%);border-radius:3px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 65%,var(--surface))}
+.shell.list-mode .checklist-divider:is(:hover,:focus-visible)::after{background:var(--select);border-color:var(--select)}
 /* V3.90: three heading levels. Panels green, sections slate, amber only for the current bottleneck. */
 .shell .panel-head{background:var(--dashboard-main-heading)!important;color:#eef3f8}
 .shell #upper>.panel{border:1px solid color-mix(in srgb,var(--ink) 26%,var(--surface))!important}
@@ -3276,22 +3276,36 @@ body.dark .shell #bottleneck-panel .extra-panel-head{background:#40382a!importan
 #today-panel .checklist-row .checklist-value{border:1px solid color-mix(in srgb,var(--ink) 38%,var(--surface));border-radius:3px;background:var(--surface);color:var(--ink);box-shadow:none}
 .home-strategy-layout #upper .home-today-pair{border-color:color-mix(in srgb,var(--ink) 34%,var(--surface))!important}
 /* one left and right edge, one rhythm for daily, TODAY, weekly and monthly */
-.shell.focus-only .upper .home-today-pair{border:1px solid color-mix(in srgb,var(--ink) 34%,var(--surface))!important;gap:7px!important}
-.shell.focus-only .upper #home-checklist-panel .daily-checklist{padding:4px 3px 2px}
-.shell.focus-only .upper .home-today-pair>#today{padding:2px 3px!important}
-.shell.focus-only .upper .weekly-checklist{padding:4px 7px}
-.shell.focus-only .upper .checklist-meter{margin:1px 1px 0!important}
-.shell.focus-only .upper .checklist-columns{margin-top:0}
-.shell.focus-only .weekly-checklist .weekly-checklist-row{padding-left:3.5px}
-.shell.focus-only .today-compact-list>.today-task-row:not(:first-child){margin-top:3px!important}
+.shell.list-mode .upper .home-today-pair{border:1px solid color-mix(in srgb,var(--ink) 34%,var(--surface))!important;gap:7px!important}
+.shell.list-mode .upper #home-checklist-panel .daily-checklist{padding:4px 3px 2px}
+.shell.list-mode .upper .home-today-pair>#today{padding:2px 3px!important}
+.shell.list-mode .upper .weekly-checklist{padding:4px 7px}
+.shell.list-mode .upper .checklist-meter{margin:1px 1px 0!important}
+.shell.list-mode .upper .checklist-columns{margin-top:0}
+.shell.list-mode .weekly-checklist .weekly-checklist-row{padding-left:3.5px}
+.shell.list-mode .today-compact-list>.today-task-row:not(:first-child){margin-top:3px!important}
 /* dark: only the strip, the flame row and one action button carry colour */
-body.dark .shell.focus-only .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone) 30%,var(--surface))!important}
-body.dark .shell.focus-only .checklist-row>.checklist-detail{border-left-color:color-mix(in srgb,var(--ink) 24%,var(--surface))}
+body.dark .shell.list-mode .checklist-row:not(.pareto-highlight){border-color:color-mix(in srgb,var(--row-tone) 30%,var(--surface))!important}
+body.dark .shell.list-mode .checklist-row>.checklist-detail{border-left-color:color-mix(in srgb,var(--ink) 24%,var(--surface))}
 body.dark :is(#today,.daily-checklist) .checklist-row .compact-outcome-trigger:not([data-state="success"],[data-state="failure"]){border-color:color-mix(in srgb,var(--ink) 52%,var(--surface))}
 body.dark #today .today-focus-priority-strip>.today-priority-button{--priority-accent:#2d5b85;--priority-hover:#376d9d;--priority-ink:#f1f6fb;--priority-edge:#4678a3}
 body.dark #today .priority-criterion-strip.has-criterion{background:var(--cell-alt);border-color:var(--rule)}
+/* V3.91: the daily list and TODAY's tasks are one framed group; the priority rule reads as the rule to decide by. */
+:root{--today-frame:#3f7a66}body.dark{--today-frame:#5f9f88}
+.shell.list-mode #upper .home-today-pair{border:2px solid var(--today-frame)!important;background:color-mix(in srgb,var(--today-frame) 5%,var(--surface));padding-top:0!important}
+.shell.list-mode #upper .home-today-pair::before{content:attr(data-day);flex:none;margin:0 -3px;padding:1px 9px 2px;font-size:11px;line-height:16px;font-weight:700;color:color-mix(in srgb,var(--today-frame) 72%,var(--ink));background:color-mix(in srgb,var(--today-frame) 16%,var(--surface))}
+.shell.list-mode #upper .home-today-pair :is(#home-checklist-panel,.daily-checklist){background:transparent}
+.shell.list-mode #upper .home-today-pair>#home-checklist-panel{margin-top:-5px}
+.shell.list-mode #strategy-panel>#current-situation-panel{min-height:34px}
+.shell.list-mode #strategy-panel>#current-situation-panel:has(>.situation-body:not([hidden])){min-height:150px}
+body #today .priority-criterion-strip.has-criterion{background:#fbf1dc;border-color:#cfab6b;box-shadow:inset 3px 0 #b08a4d;padding-left:10px!important}
+body.dark #today .priority-criterion-strip.has-criterion{background:#3a3326;border-color:#7f6b45;box-shadow:inset 3px 0 #c9a566;padding-left:10px!important}
+#today .priority-criterion-strip.has-criterion .pareto-strip-label{color:#76551a;font-weight:700}
+#today .priority-criterion-strip.has-criterion .pareto-strip-title{color:#3d2f16;font-weight:700}
+body.dark #today .priority-criterion-strip.has-criterion .pareto-strip-label{color:#e3c78f}
+body.dark #today .priority-criterion-strip.has-criterion .pareto-strip-title{color:#f7ecd3}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.90</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="idea-vault-open" title="아이디어 창고 (새 탭)" aria-label="아이디어 창고 열기" hidden>아이디어</button><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><button type="button" id="idea-vault-menu" hidden>아이디어 창고</button><button type="button" id="category-manage">카테고리 편집</button><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.91</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="idea-vault-open" title="아이디어 창고 (새 탭)" aria-label="아이디어 창고 열기" hidden>아이디어</button><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><button type="button" id="idea-vault-menu" hidden>아이디어 창고</button><button type="button" id="category-manage">카테고리 편집</button><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><section class="extra-panel" id="current-situation-panel" hidden aria-label="현재 상황 및 제약조건"></section><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section class="extra-panel" id="ai-prompt-panel" hidden aria-label="AI 프롬프트"></section><section id="home-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="일간 체크리스트"></section><section id="home-weekly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="주간 체크리스트"></section><section id="home-monthly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="월간 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">포모도로</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="category-edit-record" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="category-edit-collapsed" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -7262,6 +7276,8 @@ function todayPairContentHeight(node){
  }
  return Math.ceil(bottom+px(cs.paddingBottom)+px(cs.borderBottomWidth))
 }
+/* V3.91: the home screen shows the same lists as focus mode on any screen wider than a phone. */
+const listModeWide=matchMedia('(min-width:801px)');listModeWide.addEventListener?.('change',()=>{const shell=$('shell');shell.classList.toggle('list-mode',shell.classList.contains('focus-only')||listModeWide.matches);scheduleTodayPairFit();scheduleDividers()});
 let todayPairFitFrame=0,todayPairFitObserver=null,todayPairObserved=null;
 function fitHomeTodayPair(){
  const today=$('today'),daily=$('home-checklist-panel'),parent=today?.parentElement,pair=parent?.classList.contains('home-today-pair')&&daily?.parentElement===parent?parent:null;
@@ -7270,7 +7286,8 @@ function fitHomeTodayPair(){
   if(pair&&typeof ResizeObserver!=='undefined'){todayPairFitObserver??=new ResizeObserver(scheduleTodayPairFit);todayPairFitObserver.observe(pair)}
  }
  if(!pair)return;
- if(pair.closest('#roadmap.home-road-mixed,.shell.focus-only')){pair.removeAttribute('data-content-fit');pair.style.removeProperty('--today-pair-daily-height');pair.style.removeProperty('--today-pair-tasks-height');return}
+ pair.dataset.day='오늘 집중 · '+new Date(M.today()+'T00:00').toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+ if(pair.closest('#roadmap.home-road-mixed,.shell.list-mode')){pair.removeAttribute('data-content-fit');pair.style.removeProperty('--today-pair-daily-height');pair.style.removeProperty('--today-pair-tasks-height');return}
  if(!pair.clientHeight||today.hidden||daily.hidden)return;
  const section=daily.querySelector(':scope > .daily-checklist');if(!section)return;
  const rows=section.querySelector('.checklist-rows'),cs=getComputedStyle(pair),ds=getComputedStyle(daily),px=v=>parseFloat(v)||0;
@@ -7444,7 +7461,7 @@ function applySize(){
  const homeCal=$('home-calendar-toggle');homeCal.hidden=!home;homeCal.textContent=calOpen?'캘린더 접기 ‹':'캘린더 펼치기 ›';homeCal.setAttribute('aria-expanded',String(home&&calOpen));
  $('focus-road-hide').hidden=!focus||!l.road;$('focus-road-show').hidden=!focus||l.road||!calOpen;$('focus-road-show-today').hidden=!focus||l.road||calOpen||!l.today;
  $('upper').hidden=!!l.dailyFull;$('record-panel').hidden=dailyHidden;$('resizev').hidden=dailyHidden||!!l.dailyFull;updateSheetToolbar(l);$('shell').classList.toggle('daily-full',!!l.dailyFull);const fullButton=$('daily-full');fullButton.setAttribute('aria-pressed',String(!!l.dailyFull));fullButton.title=l.dailyFull?'DAILY 전체보기 종료':'DAILY 전체보기';fullButton.setAttribute('aria-label',fullButton.title);fullButton.innerHTML=l.dailyFull?dailyCollapseIcon:dailyExpandIcon;
- $('shell').classList.toggle('full-upper',dailyHidden);$('shell').classList.toggle('focus-only',l.full);$('shell').classList.toggle('calendar-workspace',workspace);
+ $('shell').classList.toggle('full-upper',dailyHidden);$('shell').classList.toggle('focus-only',l.full);$('shell').classList.toggle('list-mode',l.full||listModeWide.matches);$('shell').classList.toggle('calendar-workspace',workspace);
  const upperShare=Math.max(25,Math.min(78,data.settings.upperHeight||57));
  $('shell').classList.toggle('mobile-road-flow',l.road&&!l.full&&!l.dailyFull&&!desktopRoadMode());
  $('shell').style.setProperty('--mobile-upper-share',String(upperShare/100));
@@ -9229,7 +9246,7 @@ try{const v=Number(localStorage.getItem(DIVIDER_KEY));if(v>.05&&v<.95)dividerAt=
 function dividerSave(){try{if(dividerAt==null)localStorage.removeItem(DIVIDER_KEY);else localStorage.setItem(DIVIDER_KEY,String(dividerAt))}catch{}}
 function dividerScale(){const p=$('today-panel');return p.getBoundingClientRect().width/p.offsetWidth||1}
 function fitChecklistDividers(){
- const panel=$('today-panel');if(!panel.closest('.shell.focus-only')||!panel.offsetWidth)return;dividerInk??=document.createElement('canvas').getContext('2d');
+ const panel=$('today-panel');if(!panel.closest('.shell.list-mode')||!panel.offsetWidth)return;dividerInk??=document.createElement('canvas').getContext('2d');
  const base=panel.getBoundingClientRect().left,k=dividerScale(),lists=[];
  for(const rows of panel.querySelectorAll('.checklist-rows')){
   const oneLine=Number(panel.dataset.pack)>=2,list=[...rows.querySelectorAll(':scope>.checklist-row')].filter(x=>x.offsetWidth&&x.querySelector(':scope>.checklist-detail'));if(!list.length)continue;let need=0,room=0,left=0,gap=0;
@@ -9238,7 +9255,7 @@ function fitChecklistDividers(){
  }
  if(!lists.length)return;const at=dividerAt!=null?dividerAt*panel.offsetWidth:Math.max(...lists.map(x=>x.want));let moved=false;
  for(const {rows,list,left,room,gap} of lists){
-  const width=Math.round(Math.max(48,Math.min(room-48,at-left-gap)))+'px';if(rows.style.getPropertyValue('--name-width')!==width){rows.style.setProperty('--name-width',width);moved=true}
+  const width=Math.max(48,Math.min(room-48,at-left-gap)).toFixed(1)+'px';if(rows.style.getPropertyValue('--name-width')!==width){rows.style.setProperty('--name-width',width);moved=true}
   const edge=((list[0].querySelector(':scope>.checklist-detail').getBoundingClientRect().left-rows.getBoundingClientRect().left)/k).toFixed(2)+'px';if(rows.style.getPropertyValue('--detail-left')!==edge)rows.style.setProperty('--detail-left',edge)
  }
  return moved
@@ -9246,13 +9263,13 @@ function fitChecklistDividers(){
 /* Focus mode: pack the TODAY column just enough to show every list at once. Text size never changes. */
 function settleDividers(){for(let i=0;i<3&&fitChecklistDividers();i++);}
 function fitTodayDensity(){
- const panel=$('today-panel');if(!panel.closest('.shell.focus-only')||panel.classList.contains('pomodoro-open')){panel.removeAttribute('data-pack');return}
+ const panel=$('today-panel');if(!panel.closest('.shell.list-mode')||panel.classList.contains('pomodoro-open')){panel.removeAttribute('data-pack');return}
  if(!panel.clientHeight)return;
  if(panel.contains(document.activeElement)&&document.activeElement.matches('.checklist-row textarea,.checklist-row input')){settleDividers();return}
  const top=panel.scrollTop;for(const level of ['0','1','2','3','4','5']){panel.dataset.pack=level;settleDividers();if(panel.scrollHeight<=panel.clientHeight+1)break}panel.scrollTop=top
 }
 function scheduleDividers(){if(!dividerFrame)dividerFrame=requestAnimationFrame(()=>{dividerFrame=0;fitTodayDensity()})}
-function dividerNear(e){const hit=e.target===$('today-panel')?document.elementFromPoint(e.clientX,e.clientY):e.target,row=hit?.closest?.('.shell.focus-only #today-panel .checklist-row'),cell=row?.querySelector(':scope>.checklist-detail');if(!cell)return null;const r=cell.getBoundingClientRect(),name=row.querySelector('.weekly-action-field,.checklist-title').getBoundingClientRect();return r.top<name.bottom&&Math.abs(e.clientX-r.left)<=5?row:null}
+function dividerNear(e){const hit=e.target===$('today-panel')?document.elementFromPoint(e.clientX,e.clientY):e.target,row=hit?.closest?.('.shell.list-mode #today-panel .checklist-row'),cell=row?.querySelector(':scope>.checklist-detail');if(!cell)return null;const r=cell.getBoundingClientRect(),name=row.querySelector('.weekly-action-field,.checklist-title').getBoundingClientRect();return r.top<name.bottom&&Math.abs(e.clientX-r.left)<=5?row:null}
 function dividerStart(e){
  if(e.button!==0||e.isPrimary===false)return;const handle=e.target.closest?.('.checklist-divider');if(!handle&&!dividerNear(e))return;
  e.preventDefault();e.stopPropagation();document.activeElement?.blur?.();dividerDrag=e.pointerId;document.body.classList.add('divider-dragging');try{$('today-panel').setPointerCapture(e.pointerId)}catch{}
@@ -9440,7 +9457,7 @@ function appendChecklistHeadingInput(panel,field,add,label){
  heading.insertBefore(form,heading.querySelector('.checklist-view-settings'));
 }
 function checklistPanel(date,mode='today'){
- const q=checklistStats(data,date,productionActive),fold=!!checklistFold[mode],rows=div('checklist-rows'),future=date>M.today(),editable=date===M.today()&&!document.body.classList.contains('mobile-screen-locked'),canSchedule=M.workspaceLayout(data.settings).calendar,period=checklistPeriod(data,M.today(),7,productionActive),scoreRule=q.rows.find(x=>lifeScoreRoutine(x.title));
+ const q=checklistStats(data,date,productionActive),fold=!!checklistFold[mode],rows=div('checklist-rows'),future=date>M.today(),editable=date===M.today()&&!document.body.classList.contains('mobile-screen-locked'),canSchedule=M.workspaceLayout(data.settings).calendar||listModeWide.matches,period=checklistPeriod(data,M.today(),7,productionActive),scoreRule=q.rows.find(x=>lifeScoreRoutine(x.title));
  const toggle=b(fold?'펼치기 ▾':'접기 ▴',()=>{checklistFold[mode]=!fold;strategyViewSave();if(mode==='timer'){pomoSignature='';pomoRenderView()}else renderToday()},'checklist-fold',{'aria-expanded':String(!fold)});
  const panel=el('section',{class:'daily-checklist'+(fold?' checklist-folded':''),'data-checklist-date':date,'data-checklist-kind':'daily','data-checklist-mode':mode,'data-checklist-lines':String(getChecklistLines('daily')),'data-checklist-filter':getChecklistFilter('daily'),'aria-label':'일간 체크리스트'},div('strategy-heading',checklistHeadingField('daily'),checklistViewControl('daily'),b('통계',()=>checklistHistoryDialog(),'checklist-history-button',{title:'최근 7일 체크리스트 '+(period.total?period.pct+'%':'—')}),toggle),el('div',{class:'strategy-meter checklist-meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':q.pct,'aria-label':'체크리스트 완료율','aria-valuetext':checklistSummaryTitle(q)},el('i',{style:{width:q.pct+'%'}})));
  if(fold)return panel;
@@ -9996,7 +10013,7 @@ function weeklyInlineAction(x,date,editable){
  field.addEventListener('dblclick',full);return field
 }
 function weeklyChecklistPanel(date){
- const q=weeklyStats(data,date,productionActive),fold=checklistFold.weekly,editable=q.week===weeklyStart(M.today())&&weeklyEditable(),canSchedule=M.workspaceLayout(data.settings).calendar,rows=div('checklist-rows'),end=M.shift(q.week,6),period=q.week.slice(5).replace('-','.')+'~'+end.slice(5).replace('-','.');
+ const q=weeklyStats(data,date,productionActive),fold=checklistFold.weekly,editable=q.week===weeklyStart(M.today())&&weeklyEditable(),canSchedule=M.workspaceLayout(data.settings).calendar||listModeWide.matches,rows=div('checklist-rows'),end=M.shift(q.week,6),period=q.week.slice(5).replace('-','.')+'~'+end.slice(5).replace('-','.');
  const toggle=b(fold?'펼치기 ▾':'접기 ▴',()=>{checklistFold.weekly=!fold;strategyViewSave();renderToday()},'checklist-fold',{'aria-expanded':String(!fold)});
  const panel=el('section',{class:'daily-checklist weekly-checklist'+(fold?' checklist-folded':''),'data-weekly-checklist-date':date,'data-checklist-kind':'weekly','data-checklist-lines':String(getChecklistLines('weekly')),'data-checklist-filter':getChecklistFilter('weekly'),'aria-label':'주간 체크리스트'},div('strategy-heading',checklistHeadingField('weekly'),checklistViewControl('weekly'),b('통계',()=>weeklyChecklistHistoryDialog(),'checklist-history-button',{title:'주간 체크리스트 통계'}),toggle),el('div',{class:'strategy-meter checklist-meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':q.pct,'aria-label':'주간 체크리스트 완료율','aria-valuetext':checklistSummaryTitle(q)},el('i',{style:{width:q.pct+'%'}})));
  if(fold)return panel;
@@ -10112,7 +10129,7 @@ function monthlyInlineAction(x,date,editable){
  field.addEventListener('dblclick',full);return field
 }
 function monthlyChecklistPanel(date){
- const q=monthlyStats(data,date,productionActive),fold=checklistFold.monthly,editable=q.month===monthlyStart(M.today())&&monthlyEditable(),canSchedule=M.workspaceLayout(data.settings).calendar,rows=div('checklist-rows'),end=monthlyEnd(q.month),period=q.month.slice(5).replace('-','.')+'~'+end.slice(5).replace('-','.');
+ const q=monthlyStats(data,date,productionActive),fold=checklistFold.monthly,editable=q.month===monthlyStart(M.today())&&monthlyEditable(),canSchedule=M.workspaceLayout(data.settings).calendar||listModeWide.matches,rows=div('checklist-rows'),end=monthlyEnd(q.month),period=q.month.slice(5).replace('-','.')+'~'+end.slice(5).replace('-','.');
  const toggle=b(fold?'펼치기 ▾':'접기 ▴',()=>{checklistFold.monthly=!fold;strategyViewSave();renderToday()},'checklist-fold',{'aria-expanded':String(!fold)});
  const panel=el('section',{class:'daily-checklist weekly-checklist monthly-checklist'+(fold?' checklist-folded':''),'data-monthly-checklist-date':date,'data-checklist-kind':'monthly','data-checklist-lines':String(getChecklistLines('monthly')),'data-checklist-filter':getChecklistFilter('monthly'),'aria-label':'월간 체크리스트'},div('strategy-heading',checklistHeadingField('monthly'),checklistViewControl('monthly'),b('통계',()=>monthlyChecklistHistoryDialog(),'checklist-history-button',{title:'월간 체크리스트 통계'}),toggle),el('div',{class:'strategy-meter checklist-meter',role:'progressbar','aria-valuemin':0,'aria-valuemax':100,'aria-valuenow':q.pct,'aria-label':'월간 체크리스트 완료율','aria-valuetext':checklistSummaryTitle(q)},el('i',{style:{width:q.pct+'%'}})));
  if(fold)return panel;
