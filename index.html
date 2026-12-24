@@ -2052,6 +2052,24 @@ body.dark .daily-record-checklist.all-done{color:#a3ddc4;background:#294338;bord
 .domino-done .domino-inline-title{text-decoration:line-through;opacity:.68}
 .domino-simple .domino-card-actions{margin:0;gap:3px}
 .domino-note.has-note{border-color:var(--select);color:var(--select);font-weight:700}
+.memo-sections{display:flex;flex-direction:column;gap:9px;min-width:0}
+.memo-section{min-width:0;border:1px solid var(--rule);border-radius:6px;background:var(--surface);overflow:hidden}
+.memo-section-head{display:flex;align-items:center;gap:4px;padding:4px 6px;background:var(--cell-alt)}
+.memo-section:not(.is-closed)>.memo-section-head{border-bottom:1px solid var(--rule)}
+.memo-section-head button{flex:none;border:0;background:transparent;color:var(--muted);font-size:12px;padding:3px 6px;min-height:24px}
+.memo-section-head button:not(:disabled):hover{background:var(--hover);color:var(--ink)}
+.memo-section-head button:disabled{opacity:.3}
+.memo-section-head .memo-section-title{flex:1 1 120px;min-width:0;border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:700;padding:5px 4px}
+.memo-section-head .memo-section-title:focus{outline:1px solid var(--select);border-radius:3px}
+.memo-section-head .memo-section-title::placeholder{color:var(--muted);font-weight:400}
+.memo-section-preview{flex:1 1 40%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.memo-section-body{padding:9px 11px;min-width:0}
+.memo-section .detail-main{min-height:0}
+.cal-memo-editor .memo-section .cal-memo-body,.dialog .cal-memo-editor .memo-section .cal-memo-body{border:0;padding:0;min-height:54px;background:transparent}
+.cal-memo-editor .memo-section .cal-memo-body:focus{outline:none}
+.memo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+.memo-actions button{font-size:12px;padding:5px 10px}.memo-actions .muted{font-size:10px}
+.detail-link-form[hidden]{display:none}
 .memo-image-area{display:flex;flex-direction:column;gap:5px;min-width:0}
 .memo-image-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .memo-image-toolbar .muted{font-size:10px}
@@ -2155,6 +2173,10 @@ body.dark :is(#roadmap,.home-road-scope) .road-section-5{--road-section-stroke:#
 .memo-mixed-flow>.memo-image-card .memo-image-preview img{max-height:320px;width:100%;object-fit:contain}
 .memo-mixed-flow .memo-image-caption{padding:1px 4px}
 .memo-mixed-editor>.memo-image-toolbar{gap:5px}
+.memo-section .memo-mixed-flow{border:0;border-radius:0;padding:0;background:transparent}
+.memo-section .memo-mixed-flow>.memo-image-card{margin:3px 0}
+.memo-section .memo-mixed-flow .memo-flow-text{padding:4px 2px!important}
+.memo-section .memo-mixed-flow .memo-flow-text:focus{outline:none}
 #scratch-panel .memo-mixed-flow .memo-flow-text{flex:none!important;min-height:27px!important}
 #scratch-panel .memo-mixed-flow>.memo-image-card .memo-image-preview img{max-height:180px}
 /* V2.91: stable parallel-world header, direct strategy title, domino delete. */
@@ -3040,7 +3062,7 @@ body.dark .compact-outcome-option.success{color:#b3e7c7}body.dark .compact-outco
 :is(#today,.daily-checklist) .checklist-row .compact-outcome-trigger{align-items:center;justify-items:center;align-self:center;aspect-ratio:1;max-height:23px;max-width:23px}
 @media(pointer:coarse){:is(#today,.daily-checklist) .checklist-row .compact-outcome-trigger{flex-basis:25px;width:25px;min-width:25px;max-width:25px;height:25px;min-height:25px;max-height:25px}}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.76</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 3.77</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><section class="extra-panel" id="current-situation-panel" hidden aria-label="현재 상황 및 제약조건"></section><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section class="extra-panel" id="ai-prompt-panel" hidden aria-label="AI 프롬프트"></section><section id="home-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="일간 체크리스트"></section><section id="home-weekly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="주간 체크리스트"></section><section id="home-monthly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="월간 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">포모도로</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="category-edit-record" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="category-edit-collapsed" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -3389,6 +3411,32 @@ function installModel(M){
     for(const b of blocks){if(M.isMemoFlowBlock(b)){if(!inserted){out.push(...next);inserted=true}}else out.push(b)}
     if(!inserted)out.push(...next);return out
   };
+  /* V3.77: a heading block starts a titled memo and owns every block up to the next heading.
+     The stored format is unchanged, so older notes appear as one untitled memo. */
+  M.memoSplit=blocks=>{
+    const out=[{id:'',heading:null,blocks:[]}];
+    for(const b of blocks){if(b.type==='heading'&&!M.isImportHeading(b))out.push({id:b.id,heading:b,blocks:[]});else out.at(-1).blocks.push(b)}
+    return out
+  };
+  M.memoJoin=sections=>sections.flatMap(x=>x.heading?[x.heading,...x.blocks]:x.blocks);
+  M.memoLoose=b=>b.type==='link'||M.isImportHeading(b);
+  M.memoSections=blocks=>{const all=M.memoSplit(blocks);return all.length>1&&all[0].blocks.every(b=>M.memoLoose(b)||b.type==='text'&&!b.text.trim())?all.slice(1):all};
+  M.memoSectionBody=(blocks,id)=>M.memoSplit(blocks).find(x=>x.id===id)?.blocks||[];
+  M.memoSectionReplace=(blocks,id,next)=>{const all=M.memoSplit(blocks),x=all.find(x=>x.id===id);if(!x)throw Error('다른 화면에서 메모가 변경되었습니다. 메모를 닫았다가 다시 열어 주세요.');x.blocks=next;return M.memoJoin(all)};
+  M.memoHeading=(id,text='')=>({id,type:'heading',text,bold:false,checked:false});
+  M.memoSectionTitle=(blocks,id,text,makeId)=>{
+    const all=M.memoSplit(blocks),x=all.find(x=>x.id===id);if(!x)throw Error('다른 화면에서 메모가 변경되었습니다. 메모를 닫았다가 다시 열어 주세요.');
+    if(x.heading)x.heading={...x.heading,text};else if(text){x.id=makeId();x.heading=M.memoHeading(x.id,text)}
+    return {blocks:M.memoJoin(all),id:x.id}
+  };
+  M.memoSectionNamed=(blocks,makeId)=>{const all=M.memoSplit(blocks);if(M.memoSections(blocks)[0].id===''){all[0].id=makeId();all[0].heading=M.memoHeading(all[0].id)}return all};
+  M.memoSectionAdd=(blocks,makeId)=>{const all=M.memoSectionNamed(blocks,makeId),id=makeId();return {blocks:M.memoJoin([...all,{id,heading:M.memoHeading(id),blocks:[]}]),id}};
+  M.memoSectionMove=(blocks,index,step,makeId)=>{
+    const all=M.memoSectionNamed(blocks,makeId),base=all[0].heading?0:1,i=base+index,j=i+step;
+    if(i<base||j<base||i>=all.length||j>=all.length)return blocks;
+    [all[i],all[j]]=[all[j],all[i]];return M.memoJoin(all)
+  };
+  M.memoSectionRemove=(blocks,id)=>{const all=M.memoSplit(blocks),x=all.find(x=>x.id===id);if(!x)return blocks;const kept=x.blocks.filter(M.memoLoose),rest=all.filter(y=>y!==x);return [...kept,...M.memoJoin(rest)]};
   M.memoFlowInsert=(parts,id,start,end,images,makeId)=>{
     const i=parts.findIndex(b=>b.id===id&&b.type==='text');if(i<0||!images.length)return null;
     const p=parts[i],a=Math.max(0,Math.min(p.text.length,Number(start)||0)),z=Math.max(a,Math.min(p.text.length,Number(end)||0)),suffix=M.memoTextPart(makeId(),p.text.slice(z)),middle=[];
@@ -4105,7 +4153,7 @@ function memoImageCard(block,lookup,onRemove=null){
  card.append(div('memo-image-caption',span('',label),onRemove?b('×',e=>{e.stopPropagation();onRemove(block.id)},'memo-image-remove',{title:'첨부 이미지 삭제','aria-label':label+' 삭제'}):null));return card
 }
 /* One continuous note surface, with image blocks inserted at the text caret. */
-function mixedMemoEditor({blocks,read,lookup,onText,onStructure,onBegin=()=>{},onEnd=()=>{},guard=()=>true,textareaClass='',label='메모',placeholder='내용 작성…',minHeight=95,onFit=()=>{}}){
+function mixedMemoEditor({blocks,read,lookup,onText,onStructure,onBegin=()=>{},onEnd=()=>{},guard=()=>true,textareaClass='',label='메모',placeholder='내용 작성…',minHeight=95,onFit=()=>{},showToolbar=true}){
  let parts=M.memoFlowParts(blocks,detailId),lastId=parts.find(b=>b.type==='text')?.id,fields=new Map(),pending=false;
  const root=div('memo-mixed-editor'),files=el('input',{type:'file',accept:'image/png,image/jpeg,image/webp,image/gif,image/bmp',multiple:true,hidden:true,'aria-label':'이미지 파일 선택'});
  const button=b('＋ 이미지',()=>files.click(),'memo-image-add',{title:'현재 커서 위치에 이미지 삽입 · Ctrl+V로도 붙여넣기 가능'});
@@ -4149,10 +4197,62 @@ function mixedMemoEditor({blocks,read,lookup,onText,onStructure,onBegin=()=>{},o
    field.addEventListener('paste',e=>{const items=[...(e.clipboardData?.items||[])].filter(x=>x.kind==='file'&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);const list=items.length?items:[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(!list.length)return;e.preventDefault();e.stopPropagation();insert(list,field)});
    flow.append(field)
   }
-  root.replaceChildren(flow,toolbar);if(!fields.has(lastId))lastId=fields.keys().next().value;requestAnimationFrame(fit);if(focusId)setFocus(focusId,caret)
+  root.replaceChildren(flow,showToolbar?toolbar:files);if(!fields.has(lastId))lastId=fields.keys().next().value;requestAnimationFrame(fit);if(focusId)setFocus(focusId,caret)
  }
- draw();return {root,fit,selectedText,firstText:()=>fields.values().next().value,text:()=>M.detailPlainText(parts)}
+ draw();return {root,fit,selectedText,insertFiles:list=>insert(list),pick:()=>files.click(),firstText:()=>fields.values().next().value,text:()=>M.detailPlainText(parts)}
 }
+/* V3.77: titled memos shared by the detail drawer and every calendar memo editor. */
+const memoCollapsed=(()=>{try{return new Set(JSON.parse(localStorage.getItem('life-roadmap:memo-collapsed')||'[]'))}catch{return new Set()}})();
+let memoLastSection={key:'',id:''},memoTitleFocus='';
+const memoPasteHosts=new Set();
+function memoClipboardImages(e){const items=[...(e.clipboardData?.items||[])].filter(x=>x.kind==='file'&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);return items.length?items:[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'))}
+function memoSectionsEditor({key,get,text,structure,change,legacyRow,onBegin=()=>{},onEnd=()=>{},minHeight=95,...options}){
+ const root=div('memo-sections'),editors=new Map(),slot=id=>key+'|'+id;
+ function collapse(id,on){if(on)memoCollapsed.add(slot(id));else memoCollapsed.delete(slot(id));try{localStorage.setItem('life-roadmap:memo-collapsed',JSON.stringify([...memoCollapsed].slice(-400)))}catch{}}
+ function activeId(){const ids=M.memoSections(get()).map(x=>x.id);return memoLastSection.key===key&&ids.includes(memoLastSection.id)?memoLastSection.id:ids.find(id=>!memoCollapsed.has(slot(id)))??ids.at(-1)}
+ function active(){const id=activeId();if(!editors.has(id)){collapse(id,false);draw()}return editors.get(id)}
+ function preview(x){const line=x.blocks.filter(b=>['text','check'].includes(b.type)).map(b=>b.text.trim()).find(Boolean),n=x.blocks.filter(b=>b.type==='image').length;return [line?.split('\n')[0],n?'이미지 '+n+'개':''].filter(Boolean).join(' · ')||'내용 없음'}
+ function draw(){
+  editors.clear();const all=M.memoSections(get()),many=all.length>1;
+  root.replaceChildren(...all.map((x,i)=>{
+   const ref={id:x.id},no='메모 '+(i+1),closed=many&&memoCollapsed.has(slot(x.id)),mark=()=>{memoLastSection={key,id:ref.id}};
+   const title=el('input',{type:'text',class:'memo-section-title',value:x.heading?.text||'',placeholder:no+' 제목','aria-label':no+' 제목',spellcheck:'false',autocomplete:'off'});
+   title.addEventListener('focus',()=>{mark();onBegin()});title.addEventListener('blur',onEnd);
+   title.addEventListener('input',e=>{if(document.body.classList.contains('mobile-screen-locked'))return;try{const next=M.memoSectionTitle(get(),ref.id,title.value,detailId),old=ref.id;ref.id=next.id;if(old!==ref.id){editors.set(ref.id,editors.get(old));editors.delete(old)}mark();text(next.blocks,e)}catch(err){toast(err.message)}});
+   title.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.stopPropagation();editors.get(ref.id)?.root.querySelector('textarea')?.focus()}});
+   const tools=[];
+   if(many)tools.push(b('↑',()=>{mark();change(M.memoSectionMove(get(),i,-1,detailId))},'',{title:'위로 이동','aria-label':no+' 위로 이동',disabled:i===0}),b('↓',()=>{mark();change(M.memoSectionMove(get(),i,1,detailId))},'',{title:'아래로 이동','aria-label':no+' 아래로 이동',disabled:i===all.length-1}));
+   if(many||x.heading)tools.push(b('×',()=>{const body=M.memoSectionBody(get(),ref.id).filter(v=>!M.memoLoose(v));if((title.value.trim()||body.some(v=>v.type==='image'||v.text.trim()))&&!confirm('"'+(title.value.trim()||no)+'" 메모를 삭제할까요?'))return;change(M.memoSectionRemove(get(),ref.id))},'',{title:'메모 삭제','aria-label':no+' 삭제'}));
+   const fold=many?b(closed?'▸':'▾',()=>{collapse(ref.id,!closed);draw()},'memo-section-fold',{title:closed?'펼치기':'접기','aria-label':no+(closed?' 펼치기':' 접기'),'aria-expanded':String(!closed)}):null;
+   const head=div('memo-section-head',fold,title,closed?span('memo-section-preview muted',preview(x)):null,...tools);
+   if(closed)return div('memo-section is-closed',head);
+   const rows=x.blocks.filter(v=>!M.isMemoFlowBlock(v)&&!M.memoLoose(v)).map(legacyRow);
+   const editor=mixedMemoEditor({...options,blocks:x.blocks,minHeight:many?54:minHeight,showToolbar:false,read:()=>M.memoSectionBody(get(),ref.id),onBegin:()=>{mark();onBegin()},onEnd,
+    onText:(bs,e)=>text(M.memoSectionReplace(get(),ref.id,bs),e),onStructure:(bs,pool)=>structure(M.memoSectionReplace(get(),ref.id,bs),pool)});
+   editors.set(x.id,editor);
+   return div('memo-section',head,div('memo-section-body',rows.length?div('detail-legacy',...rows):null,editor.root))
+  }));
+  requestAnimationFrame(()=>{for(const ta of root.querySelectorAll('.detail-legacy textarea')){ta.style.height='auto';ta.style.height=Math.max(30,ta.scrollHeight+2)+'px'}
+   if(memoTitleFocus&&editors.has(memoTitleFocus)){memoTitleFocus='';const n=[...root.querySelectorAll('.memo-section-title')].at(-1);n?.focus({preventScroll:true});n?.closest('.memo-section').scrollIntoView({block:'nearest'})}})
+ }
+ const api={root,fit:()=>{for(const x of editors.values())x.fit()},
+  addSection:()=>{const next=M.memoSectionAdd(get(),detailId);memoLastSection={key,id:next.id};memoTitleFocus=next.id;change(next.blocks)},
+  addBlock:block=>{const id=activeId();collapse(id,false);change(M.memoSectionReplace(get(),id,[...M.memoSectionBody(get(),id),block]))},
+  addImages:list=>active()?.insertFiles(list),pickImage:()=>active()?.pick()};
+ draw();for(const x of memoPasteHosts)if(!x.root.isConnected)memoPasteHosts.delete(x);memoPasteHosts.add(api);return api
+}
+/* Images pasted anywhere inside an open memo window go to the memo that was used last. */
+document.addEventListener('paste',e=>{
+ if(e.defaultPrevented||document.body.classList.contains('mobile-screen-locked'))return;
+ const list=memoClipboardImages(e);if(!list.length)return;
+ if(e.target?.matches?.('input,textarea')&&e.clipboardData.getData('text/plain'))return;
+ const loose=e.target===document.body||e.target===document.documentElement,open=$('dialog').open;
+ for(const x of [...memoPasteHosts].reverse()){
+  if(!x.root.isConnected){memoPasteHosts.delete(x);continue}
+  const box=x.root.closest('dialog,#detail-drawer');
+  if(box?box.contains(e.target)||loose&&(open?box.id==='dialog':box.id==='detail-drawer'&&!box.hidden):x.root.contains(e.target)){e.preventDefault();x.addImages(list);return}
+ }
+});
 function writeMemoImages(key,newBlocks,additions={},redraw=null){
  if(!persistence)throw Error('로컬 저장 오류를 먼저 해결해 주세요.');
  finishDetailEdit();const before=M.snapshot(data);
@@ -4259,14 +4359,9 @@ function renderDetail(){
  for(const v of [...new Set(found)]){const url=detailLink(v);if(url&&!explicit.has(url))inlineLinks.append(el('a',{class:'detail-link',href:url,target:'_blank',rel:'noopener noreferrer'},v))}
  }
  function beginText(){finishDetailEdit();detailEditBefore=M.snapshot(data)}
- const editor=mixedMemoEditor({blocks,read:()=>M.noteBlocks(data,key),lookup:id=>M.memoImageMap(data)[id],textareaClass:'detail-main',label:'상세 메모 본문',placeholder:'여기에 바로 내용을 작성하세요…',minHeight:120,
- guard:()=>!!detailTarget&&detailKey(detailTarget)===key,onBegin:beginText,onEnd:finishDetailEdit,
- onText:next=>{if(!detailEditBefore)detailEditBefore=M.snapshot(data);M.setDetail(data,key,next);save();syncNoteIndicators();refreshLinks()},
- onStructure:(next,pool)=>writeMemoImages(key,next,pool,refreshLinks)});
  function sizeMain(){editor.fit()}
- // Retain old formatted blocks and checklist state; ordinary writing uses one field.
- const legacy=div('detail-legacy');
- for(const block of blocks.filter(x=>!M.isPlainDetail(x)&&x.type!=='link'&&x.type!=='image'&&!M.isImportHeading(x))){
+ // Retain old formatted blocks and checklist state inside the memo that owns them.
+ function legacyRow(block){
  const ta=el('textarea',{rows:Math.max(1,Math.min(8,block.text.split('\n').length+1)),placeholder:'내용 작성…','aria-label':'기존 메모 블록',style:{fontWeight:block.bold||block.type==='heading'?'700':'',color:block.color||''}});ta.value=block.text;
  ta.addEventListener('focus',beginText);ta.addEventListener('blur',finishDetailEdit);
  ta.addEventListener('input',()=>{if(!detailEditBefore)detailEditBefore=M.snapshot(data);const bs=structuredClone(M.noteBlocks(data,key)),x=bs.find(b=>b.id===block.id);if(!x)return;x.text=ta.value;M.setDetail(data,key,bs);save();syncNoteIndicators();refreshLinks();ta.style.height='auto';ta.style.height=Math.max(30,ta.scrollHeight+2)+'px'});
@@ -4274,24 +4369,28 @@ function renderDetail(){
  const editBlock=fn=>mutateDetail(bs=>{const x=bs.find(b=>b.id===block.id);if(x)fn(x)});
  const color=colorPickerButton(block.color||'#30434d',v=>editBlock(x=>{if(v)x.color=v;else delete x.color}),'기존 메모 블록 글자색','#30434d');
  const tools=div('detail-block-tools',b('B',()=>editBlock(x=>x.bold=!x.bold),'',{title:'굵게'}),color,b('색 초기화',()=>editBlock(x=>delete x.color)),b('×',()=>mutateDetail(bs=>{const i=bs.findIndex(x=>x.id===block.id);if(i>=0)bs.splice(i,1)}),'',{title:'기존 블록 삭제'}));
- legacy.append(div('detail-block '+block.type+(block.checked?' done':''),check,div('detail-block-body',ta,tools)))
+ return div('detail-block '+block.type+(block.checked?' done':''),check,div('detail-block-body',ta,tools))
  }
+ const editor=memoSectionsEditor({key,get:()=>M.noteBlocks(data,key),lookup:id=>M.memoImageMap(data)[id],textareaClass:'detail-main',label:'상세 메모 본문',placeholder:'내용 작성 또는 이미지 붙여넣기 (Ctrl+V)',minHeight:120,legacyRow,
+ guard:()=>!!detailTarget&&detailKey(detailTarget)===key,onBegin:beginText,onEnd:finishDetailEdit,
+ text:next=>{if(!detailEditBefore)detailEditBefore=M.snapshot(data);M.setDetail(data,key,next);save();syncNoteIndicators();refreshLinks()},
+ structure:(next,pool)=>writeMemoImages(key,next,pool,refreshLinks),change:next=>mutateDetail(bs=>bs.splice(0,bs.length,...next))});
  
- const extra=el('details',{class:'detail-optional'});extra.append(el('summary',{},'추가 서식 · 체크리스트'),div('detail-block-tools',b('+ 제목',()=>mutateDetail(bs=>bs.push({id:detailId(),type:'heading',text:'',bold:false,checked:false}))),b('+ 체크리스트',()=>mutateDetail(bs=>bs.push({id:detailId(),type:'check',text:'',bold:false,checked:false}))),b('+ 강조 문단',()=>mutateDetail(bs=>bs.push({id:detailId(),type:'text',text:'',bold:true,checked:false})))));
+ const extra=el('details',{class:'detail-optional'});extra.append(el('summary',{},'추가 서식 · 체크리스트'),div('detail-block-tools',b('+ 체크리스트',()=>editor.addBlock({id:detailId(),type:'check',text:'',bold:false,checked:false})),b('+ 강조 문단',()=>editor.addBlock({id:detailId(),type:'text',text:'',bold:true,checked:false}))));
  
  const urlInput=el('input',{type:'url',placeholder:'https://…','aria-label':'참고 링크 입력'});
- function addLink(){const value=urlInput.value.trim(),url=detailLink(value);if(!url){toast('http:// 또는 https:// 링크를 입력하세요.');return}if(M.noteBlocks(data,key).some(x=>x.type==='link'&&detailLink(x.text)===url)){urlInput.value='';return}mutateDetail(bs=>bs.push({id:detailId(),type:'link',text:value,bold:false,checked:false}));root.querySelector('.detail-link-form input')?.focus()}
+ function addLink(){const value=urlInput.value.trim(),url=detailLink(value);if(!url){toast('http:// 또는 https:// 링크를 입력하세요.');return}if(M.noteBlocks(data,key).some(x=>x.type==='link'&&detailLink(x.text)===url)){urlInput.value='';return}mutateDetail(bs=>bs.push({id:detailId(),type:'link',text:value,bold:false,checked:false}));const form=root.querySelector('.detail-link-form');if(form){form.hidden=false;form.querySelector('input').focus()}}
  urlInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();addLink()}});
  const properties=div('detail-properties');
- properties.append(span('detail-property-label','↗ URL'),div('detail-property-value',links,div('detail-link-form',urlInput,b('추가',addLink))));
+ const linkForm=div('detail-link-form',urlInput,b('추가',addLink));linkForm.hidden=true;
+ const actions=div('memo-actions',b('＋ 메모 추가',editor.addSection),b('＋ 이미지',editor.pickImage),b('＋ 링크',()=>{linkForm.hidden=!linkForm.hidden;if(!linkForm.hidden)urlInput.focus()}),span('muted','Ctrl+V로 이미지 바로 붙여넣기'));
  if(detailTarget.kind==='task'){
  const t=M.task(data,detailTarget.id),state=M.bankState(data,t);
  const c=detailOutcomeContext(detailTarget),outcome=c?.row.outcome;
  properties.append(span('detail-property-label','분류'),span('detail-property-value',detailTarget.execId?todayLifeCategory(data,t).category||'미분류':title(t)),span('detail-property-label','상태'),el('span',{class:'detail-property-value','data-detail-task-state':''},outcome?(outcome==='pending'?'계획됨':checklistOutcomeLabel(outcome)):({waiting:'대기',planned:'계획됨',done:'완료',archived:'보관'})[state]||state));
  }
- body.append(properties,el('hr',{class:'detail-divider'}));
- if(legacy.children.length)body.append(legacy);
- body.append(editor.root,inlineLinks,extra);
+ if(properties.children.length)body.append(properties);
+ body.append(editor.root,links,inlineLinks,actions,linkForm,extra);
  const provenance=blocks.filter(M.isImportHeading);
  if(provenance.length){const p=el('details',{class:'detail-provenance'});p.append(el('summary',{},'이전 원본 정보'),...provenance.map(x=>div('',x.text)));body.append(p)}
 
@@ -4304,7 +4403,7 @@ function renderDetail(){
  root.style.setProperty('--detail-width',data.settings.detailWidth+'px');
  const outcomeBar=detailOutcomeBar(detailTarget);
  root.replaceChildren(handle,div('detail-head',el('b',{},'상세 메모'),span('muted',detailTarget.kind==='task'?'할 일 연동':'셀 메모'),el('span',{class:'spacer'}),b('닫기 ×',closeDetail)),...(outcomeBar?[outcomeBar]:[]),body,div('detail-footer','자동 저장 · 바깥 클릭 / Esc 닫기 · 왼쪽 테두리 드래그로 너비 조절'));
- root.hidden=false;body.scrollTop=scroll;heading.resizeTitle?.();focusEditor?.resize();sizeMain();refreshLinks();for(const ta of legacy.querySelectorAll('textarea')){ta.style.height='auto';ta.style.height=Math.max(30,ta.scrollHeight+2)+'px'}
+ root.hidden=false;body.scrollTop=scroll;heading.resizeTitle?.();focusEditor?.resize();sizeMain();refreshLinks()
 }
 
 let activeFormat=null,selectedCellKey=null,toolbarBusy=false,rangeKeys=new Set(),rangeDrag=null,suppressCellClick=false,pendingCellCut=null;
@@ -6409,20 +6508,23 @@ function calendarMemoEditor(onChange=null){
  const bs=blocks(),drawnKey=current;
  const inline=div('cal-memo-links');
  function inlineLinks(){inline.replaceChildren();const explicit=new Set(blocks().filter(b=>b.type==='link').map(b=>detailLink(b.text)));const urls=[...new Set(blocks().filter(b=>b.type!=='link').flatMap(b=>b.text.match(/https?:\/\/[^\s<>"']+/g)||[]))];for(const raw of urls){const url=detailLink(raw);if(url&&!explicit.has(url))inline.append(el('a',{class:'detail-link',href:url,target:'_blank',rel:'noopener noreferrer'},raw))}}
- const editor=mixedMemoEditor({blocks:bs,read:blocks,lookup:id=>draftImages[id]||M.memoImageMap(data)[id],textareaClass:'cal-memo-body',label:'일정 메모',placeholder:'이 일정의 메모를 입력하세요…',minHeight:85,guard:()=>current===drawnKey&&root.isConnected,onFit:queueCalendarFit,onText:(next,e)=>{drafts.set(current,next);inlineLinks();onChange?.(e)},onStructure:(next,pool)=>{const combined={...draftImages,...pool};M.planMemoDetail(data,current.startsWith('draft:')?'cell:pending-calendar-memo':current,next,combined);Object.assign(draftImages,pool);drafts.set(current,next);inlineLinks();onChange?.()}});
- const legacy=div('cal-memo-structured');
- for(const block of bs.filter(b=>!M.isPlainDetail(b)&&b.type!=='link'&&b.type!=='image'&&!M.isImportHeading(b))){
- const ta=el('textarea',{class:'cal-memo-block',rows:Math.max(1,Math.min(6,block.text.split('\n').length)),style:{fontWeight:block.bold||block.type==='heading'?'700':'',color:block.color||''},'aria-label':'서식 메모'});ta.value=block.text;ta.addEventListener('input',e=>{const x=blocks().find(b=>b.id===block.id);if(x)x.text=ta.value;inlineLinks();onChange?.(e)});
+ function legacyRow(block){
+ const ta=el('textarea',{class:'cal-memo-block',rows:Math.max(1,Math.min(6,block.text.split('\n').length)),style:{fontWeight:block.bold?'700':'',color:block.color||''},'aria-label':'서식 메모'});ta.value=block.text;ta.addEventListener('input',e=>{const x=blocks().find(b=>b.id===block.id);if(x)x.text=ta.value;inlineLinks();onChange?.(e)});
  const check=block.type==='check'?el('input',{type:'checkbox',class:'cal-memo-check',checked:block.checked,'aria-label':'하위 할 일 완료',onchange:e=>{const x=blocks().find(b=>b.id===block.id);if(x)x.checked=e.target.checked;onChange?.(e)}}):null;
- legacy.append(div('cal-memo-row',check,ta,b('×',()=>change(a=>{const i=a.findIndex(b=>b.id===block.id);if(i>=0)a.splice(i,1)}),'',{title:'이 메모 블록 삭제'})))
+ return div('cal-memo-row',check,ta,b('×',()=>change(a=>{const i=a.findIndex(b=>b.id===block.id);if(i>=0)a.splice(i,1)}),'',{title:'이 메모 블록 삭제'}))
  }
+ const editor=memoSectionsEditor({key:drawnKey,get:blocks,lookup:id=>draftImages[id]||M.memoImageMap(data)[id],textareaClass:'cal-memo-body',label:'일정 메모',placeholder:'이 일정의 메모를 입력하세요…',minHeight:85,legacyRow,guard:()=>current===drawnKey&&root.isConnected,onFit:queueCalendarFit,
+ text:(next,e)=>{drafts.set(current,next);inlineLinks();onChange?.(e)},
+ structure:(next,pool)=>{const combined={...draftImages,...pool};M.planMemoDetail(data,current.startsWith('draft:')?'cell:pending-calendar-memo':current,next,combined);Object.assign(draftImages,pool);drafts.set(current,next);inlineLinks();onChange?.()},
+ change:next=>{drafts.set(current,next);draw();onChange?.()}});
+ const actions=div('memo-actions',b('＋ 메모 추가',editor.addSection),b('＋ 이미지',editor.pickImage),span('muted','Ctrl+V로 이미지 바로 붙여넣기'));
  const links=div('cal-memo-links');for(const block of bs.filter(b=>b.type==='link')){const url=detailLink(block.text);links.append(div('detail-url-row',url?el('a',{class:'detail-link',href:url,target:'_blank',rel:'noopener noreferrer'},block.text):span('muted',block.text),b('×',()=>change(a=>{const i=a.findIndex(b=>b.id===block.id);if(i>=0)a.splice(i,1)}),'',{title:'링크 삭제'})))}
  const url=el('input',{type:'url',placeholder:'https://…','aria-label':'참고 링크'});
  function add(){const value=url.value.trim(),href=detailLink(value);if(!href){toast('http:// 또는 https:// 링크를 입력하세요.');return false}if(!blocks().some(b=>b.type==='link'&&detailLink(b.text)===href))change(a=>a.push({id:detailId(),type:'link',text:value,bold:false,checked:false}));return true}
  url.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();e.stopPropagation();add()}});
- const extra=el('details',{class:'cal-memo-extra'});extra.append(el('summary',{},'추가 메모 서식'),div('cal-memo-link-entry',b('+ 제목',()=>change(a=>a.push({id:detailId(),type:'heading',text:'',bold:true,checked:false}))),b('+ 체크리스트',()=>change(a=>a.push({id:detailId(),type:'check',text:'',bold:false,checked:false})))));
+ const extra=el('details',{class:'cal-memo-extra'});extra.append(el('summary',{},'추가 메모 서식'),div('cal-memo-link-entry',b('+ 체크리스트',()=>editor.addBlock({id:detailId(),type:'check',text:'',bold:false,checked:false}))));
  const hint=current.startsWith('task:')?'TODAY · TASK BANK와 공유하는 메모입니다.':current==='draft:new'?'새 할 일의 공통 메모로 저장됩니다.':'이 일정에 연결된 메모입니다.';
- root.replaceChildren(div('cal-memo-header',el('strong',{},'상세 메모'),span('muted',onChange?'자동 저장':'저장 시 반영')),div('cal-memo-info',hint),legacy,editor.root,inline,extra,div('detail-section-label','참고 링크'),links,div('cal-memo-link-entry',url,b('추가',add)));
+ root.replaceChildren(div('cal-memo-header',el('strong',{},'상세 메모'),span('muted',onChange?'자동 저장':'저장 시 반영')),div('cal-memo-info',hint),editor.root,actions,inline,extra,div('detail-section-label','참고 링크'),links,div('cal-memo-link-entry',url,b('추가',add)));
  inlineLinks();queueCalendarFit();
  }
  return {root,switchTo,changed:()=>JSON.stringify(M.noteBlocks(data,current))!==JSON.stringify(blocks().map(M.cleanDetailBlock).filter(Boolean)),commit:(v,sourceKey)=>{const target=M.calendarNoteKey(data,v),bs=blocks();if(!current.startsWith('draft:')&&target!==current&&!(current===sourceKey&&current.startsWith('task:')&&target.startsWith('task:')))throw Error('메모 연결 대상이 변경되었습니다. 다시 열어 주세요.');if(JSON.stringify(M.noteBlocks(data,target))!==JSON.stringify(bs))M.setDetailWithImages(data,target,bs,draftImages)}}
