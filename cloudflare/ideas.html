@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>아이디어 창고</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>창고</title>
 <style>
 :root{--bg:#eef2f4;--col:#e2e9ed;--card:#fff;--ink:#22323c;--sub:#5d6f7a;--line:#c8d4db;--head:#33454f;--on:#fff;--accent:#1f6f9e;--soft:#dcebf4;--star:#b7791f;--bad:#b23b3b;color-scheme:light}
 :root[data-theme=dark]{--bg:#19222a;--col:#212d36;--card:#2a3843;--ink:#e6edf1;--sub:#a3b4be;--line:#3c4d59;--head:#121a20;--on:#e6edf1;--accent:#7cc0e8;--soft:#24465a;--star:#f0bd5a;--bad:#f08c8c;color-scheme:dark}
@@ -43,9 +43,14 @@ h2{font-size:15px;margin:20px 0 8px}h2:first-child{margin-top:0}h2 .sub{font-wei
 dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(620px,94vw);max-height:86vh;padding:18px}dialog::backdrop{background:rgba(0,0,0,.45)}
 .set{background:var(--col);border-radius:8px;padding:9px;margin:9px 0}.set .bar{margin:4px 0;flex-wrap:nowrap}.set input{flex:1;min-width:0;padding:5px 8px}.set .k{padding-left:20px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--head);color:var(--on);border-radius:8px;padding:9px 15px;display:flex;gap:12px;align-items:center;max-width:92vw}#toast button{background:transparent;color:var(--on);border-color:rgba(255,255,255,.4)}
-@media(max-width:700px){main{padding:12px 10px 60px}header{padding:8px 10px}#q{order:9;width:100%}.board{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.col{min-height:0}input,select,textarea,#text{font-size:16px}#drawer .scroll{padding:12px}}
+#pages{display:flex;gap:5px}#pages button[aria-pressed=true]{background:rgba(255,255,255,.2);font-weight:700}#pages small{opacity:.6}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.quote .bar{margin-top:8px}.quote button{min-height:28px;padding:2px 9px;font-size:12px}
+.bookcard textarea,.newline textarea{width:100%;resize:none;padding:7px 9px;min-height:36px;overflow:hidden;display:block;margin-top:8px}
+.ln{display:flex;gap:4px;align-items:flex-start;border-bottom:1px solid var(--line);padding:4px 0}.ln textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;overflow:hidden;padding:5px 4px;line-height:1.65}.ln button{flex:none;border:0;background:transparent;min-height:30px;padding:0 6px;color:var(--sub);font-size:12px}.ln .star{font-size:17px}
+.grp{font-weight:700;margin:14px 0 4px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.meta label{font-size:12px;color:var(--sub)}.meta :is(input,select){width:100%;padding:5px 8px;min-height:32px;color:var(--ink)}
+@media(max-width:700px){main{padding:12px 10px 60px}header{padding:8px 10px}header>small:not(#status){display:none}#pages button{padding:4px 9px}header h1{display:none}#q{order:9;width:100%}.board{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.col{min-height:0}input,select,textarea,#text{font-size:16px}#drawer .scroll{padding:12px}}
 </style></head><body>
-<header><h1>아이디어 창고</h1><small>V1.1</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
+<header><h1>창고</h1><nav id="pages" aria-label="페이지"><button data-page="ideas">아이디어 <small>1</small></button><button data-page="books">독서 <small>2</small></button></nav><small>V1.2</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
 <main>
 <section id="capture" aria-label="새 아이디어"><textarea id="text" rows="1" spellcheck="false" aria-label="새 아이디어" placeholder="떠오른 생각, 링크, 긴 글, 이미지를 붙여넣고 Enter"></textarea><div id="chips" class="bar"></div>
 <div class="bar"><select id="where" aria-label="분류"></select><button id="pic">이미지</button><span class="gap"></span><span class="sub">Shift+Enter 줄바꿈</span><button id="save" class="primary">저장</button></div></section>
@@ -65,23 +70,27 @@ const DEFAULT={spaces:[
 ].map(s=>({...s,kinds:s.kinds.map(([id,name])=>({id,name}))}))};
 const SPACE_RULES=[['korean',/한국어|과외|발음|문법|학습자/],['stock',/주식|매매|매수|매도|손절|익절|캔들|종목|추세|ETF|차트|지표|투자|나스닥|코스피|거래량|지지저항|저항선|주주|배당|코인|비트코인|스탑로스|스캘핑|스켈핑|스윙|단타|종배|물타기|불타기|vwap|이격|마삼/i],['game',/인생 ?게임/]];
 const KIND_RULES=[['build',/만들기|제작|계산기|자동|도구|시트|알람/],['content',/콘텐츠|영상|쇼츠|릴스|업로드|썸네일|비율표/],['class',/수업|교재|학습지/],['phrase',/표현|말투|뜻/],['rule',/원칙|손절|익절|진입|분할|해야 ?한다|하지 ?마/],['study',/공부|전략|패턴|배우|서한|연구/],['try',/도전|실패/],['love',/사랑|연애|친구|관계|가족|결혼/],['money',/돈|부자|사업|고객|상품/],['work',/직업|일을|하는 일/],['write',/글쓰기|문장|가사/]];
+let page=location.hash==='#books'?'books':'ideas',openBook='';
 let C=DEFAULT,configRev=0,I=new Map(),tab=store.get('idea-tab','home'),openId='',pics=[],loadedAt=0,loaded=false;
+const BK=new Map(),bookDirty=new Set(),bookBusy=new Set(),bookTimers=new Map();let bookRetry=0;
 const dirty=new Set(),busy=new Map(),timers=new Map(),outbox=new Map(store.get('idea-outbox',[]).map(x=>[x.id,x])),folded=new Set(store.get('idea-folded',[]));
 /* ---------- server ---------- */
 async function api(path,options={}){
  let res;try{res=await fetch('/api/ideas'+path,{credentials:'same-origin',redirect:'manual',...options})}catch{throw Error('인터넷 연결을 확인해 주세요.')}
  if(res.type==='opaqueredirect'||res.status===403)throw Error('로그인이 만료되었습니다. 새로고침해 주세요.');
  let d;try{d=await res.json()}catch{throw Error('서버 응답을 읽지 못했습니다.')}
- if(!res.ok)throw Object.assign(Error(d.error||'저장하지 못했습니다.'),{status:res.status,idea:d.idea});return d
+ if(!res.ok)throw Object.assign(Error(d.error||'저장하지 못했습니다.'),{status:res.status,idea:d.idea,book:d.book});return d
 }
 const send=(path,method,data,extra)=>api(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data),...extra});
-function status(error=''){const n=dirty.size+outbox.size;$('status').textContent=error?'저장 대기 '+n+'개 · '+error:n?'저장 중…':loaded?'저장됨':'불러오는 중…'}
+function status(error=''){const n=dirty.size+outbox.size+bookDirty.size;$('status').textContent=error?'저장 대기 '+n+'개 · '+error:n?'저장 중…':loaded?'저장됨':'불러오는 중…'}
 async function load(){
- const d=await api('');I=new Map([...I].filter(([id])=>outbox.has(id)||dirty.has(id)||busy.has(id)));for(const i of d.ideas)if(!dirty.has(i.id)&&!busy.has(i.id))I.set(i.id,i);
+ const [d,shelf]=await Promise.all([api(''),api('/books')]);for(const b of store.get('book-outbox',[]))if(b?.id&&!BK.has(b.id)){BK.set(b.id,b);bookDirty.add(b.id)}
+ for(const b of shelf.books)if(!bookDirty.has(b.id)&&!bookBusy.has(b.id))BK.set(b.id,b);
+ I=new Map([...I].filter(([id])=>outbox.has(id)||dirty.has(id)||busy.has(id)));for(const i of d.ideas)if(!dirty.has(i.id)&&!busy.has(i.id))I.set(i.id,i);
  for(const [id,x] of outbox)if(!I.has(id))I.set(id,x);
  loaded=true;loadedAt=Date.now();
  if(d.config){C=d.config;configRev=d.configRev}else{try{const r=await send('/config','PUT',{config:DEFAULT,rev:0});C=r.config;configRev=r.configRev}catch(e){if(e.status===409)return load()}}
- status();draw();flushOutbox()
+ status();draw();flushOutbox();for(const id of [...bookDirty])saveBook(id)
 }
 const keepOutbox=()=>store.set('idea-outbox',[...outbox.values()]);
 let posting=false,retry=0,single=false;
@@ -142,7 +151,7 @@ function parse(raw){
 }
 const toText=x=>[x.title,...x.doc.sections.flatMap(s=>[s.title?'# '+s.title:'',s.text]),...x.doc.links.map(l=>l.url)].filter(Boolean).join('\n');
 function guess(text,fixed=''){
- let space=C.spaces.find(s=>s.id===(fixed||tab));if(!space)space=C.spaces.find(s=>SPACE_RULES.some(([id,re])=>id===s.id&&re.test(text)));
+ let space=C.spaces.find(s=>s.id===(fixed||(page==='books'?'':tab)));if(!space)space=C.spaces.find(s=>SPACE_RULES.some(([id,re])=>id===s.id&&re.test(text)));
  if(!space)space=C.spaces.find(s=>s.name.length>1&&text.includes(s.name));if(!space)return ['',''];
  const kind=space.kinds.find(k=>k.name.length>1&&text.includes(k.name))||KIND_RULES.filter(([,re])=>re.test(text)).map(([id])=>space.kinds.find(k=>k.id.endsWith('-'+id))).find(Boolean)||space.kinds[0];return [space.id,kind.id]
 }
@@ -182,6 +191,8 @@ function column(name,list,target,showWhere){
  return c
 }
 function draw(){
+ for(const b of document.querySelectorAll('#pages button'))b.setAttribute('aria-pressed',String(b.dataset.page===page));
+ const reading=page==='books';$('capture').hidden=$('tabs').hidden=$('result').hidden=reading;$('q').placeholder=reading?'책과 문장 검색 ( / )':'전체 검색 ( / )';if(reading){drawBooks();return}
  const list=alive(),q=$('q').value.trim().toLowerCase(),known=new Set(C.spaces.map(s=>s.id)),loose=list.filter(x=>!known.has(x.space));
  if(!['home','loose'].includes(tab)&&!known.has(tab))tab='home';
  const t=(id,name,n)=>h('button',{'aria-pressed':String(id===tab&&!q),onclick:()=>{tab=id;store.set('idea-tab',tab);$('q').value='';draw()}},name+(n==null?'':' '+n));
@@ -202,8 +213,8 @@ function draw(){
   h('h2',{},'최근에 적은 것'),list.length?h('div',{class:'grid'},list.slice(0,12).map(x=>card(x,true))):h('div',{class:'empty'},'위 칸에 첫 아이디어를 적어 보세요.'))
 }
 /* ---------- detail ---------- */
-function openIdea(id){if(openId&&openId!==id)flush(openId);const x=I.get(id);if(!x)return;openId=id;x.seen=true;x.seenAt=new Date().toISOString();touch(x,1500);drawDrawer();draw();$('drawer').querySelector('.scroll').scrollTop=0}
-function closeDrawer(){const id=openId;openId='';$('drawer').hidden=true;$('drawer').replaceChildren();if(id)flush(id);draw()}
+function openIdea(id){if(openBook){const b=openBook;openBook='';saveBook(b)}if(openId&&openId!==id)flush(openId);const x=I.get(id);if(!x)return;openId=id;x.seen=true;x.seenAt=new Date().toISOString();touch(x,1500);drawDrawer();draw();$('drawer').querySelector('.scroll').scrollTop=0}
+function closeDrawer(){const id=openId;if(openBook){const b=openBook;openBook='';saveBook(b)}openId='';$('drawer').hidden=true;$('drawer').replaceChildren();if(id)flush(id);draw()}
 function drawDrawer(focus){
  const x=I.get(openId),box=$('drawer');if(!x){closeDrawer();return}const top=box.querySelector('.scroll')?.scrollTop||0,d=x.doc,edit=()=>touch(x),again=f=>{touch(x,300);drawDrawer(f);draw()};
  const title=h('textarea',{id:'title',rows:1,spellcheck:'false','aria-label':'제목',value:x.title,oninput:()=>{x.title=title.value.replace(/\n/g,' ').slice(0,900);grow(title);edit()},onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)e.preventDefault()},onblur:draw});
@@ -231,6 +242,77 @@ function split(x){
  if(x.doc.links.length||x.doc.images.length){fresh[0].doc.links=[...x.doc.links];fresh[0].doc.images=[...x.doc.images]}
  x.deletedAt=new Date().toISOString();x.pick=false;touch(x,50);closeDrawer();addNew(fresh);toast(fresh.length+'개로 나눴습니다. 원래 카드는 휴지통에 있습니다.')
 }
+/* ---------- books ---------- */
+const newBook=(title,author='',state='reading')=>({title,author,tag:'',status:state,stars:0,start:state==='reading'?today():'',end:'',lines:[]});
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+/* Unsaved books stay in this browser until the server has them. */
+const keepBooks=()=>store.set('book-outbox',[...new Set([...bookDirty,...bookBusy])].map(id=>BK.get(id)).filter(Boolean));
+function touchBook(b,wait=700){bookDirty.add(b.id);keepBooks();status();clearTimeout(bookTimers.get(b.id));bookTimers.set(b.id,setTimeout(()=>saveBook(b.id),wait))}
+async function saveBook(id,extra){
+ clearTimeout(bookTimers.get(id));const b=BK.get(id);if(!b||bookBusy.has(id)||!bookDirty.has(id))return;bookDirty.delete(id);bookBusy.add(id);const mine=JSON.stringify(b.doc);
+ try{if(b.fresh){const d=await send('/books','POST',{books:[{id,doc:b.doc,createdAt:b.createdAt}]});b.fresh=false;b.rev=d.books[0].rev;const o=d.books[0].doc;if(b.deletedAt||o.title!==b.doc.title||o.status!==b.doc.status||o.lines.length!==b.doc.lines.length)bookDirty.add(id)}
+  else b.rev=(await send('/book/'+id,'PUT',{doc:b.doc,deletedAt:b.deletedAt,rev:b.rev},extra)).book.rev}
+ catch(e){
+  if(e.status===409&&e.book){
+   // Keep every sentence written on either screen.
+   const have=new Set(e.book.doc.lines.map(l=>l.id)),extraLines=JSON.parse(mine).lines.filter(l=>!have.has(l.id)&&l.text.trim());
+   const changed=JSON.parse(mine).lines.filter(l=>{const o=e.book.doc.lines.find(v=>v.id===l.id);return o&&o.text!==l.text}).map(l=>({...l,id:uid()}));
+   e.book.doc.lines.push(...extraLines,...changed);BK.set(id,e.book);if(extraLines.length||changed.length)bookDirty.add(id);toast('다른 화면의 수정과 합쳤습니다. 문장은 모두 남아 있습니다.');draw();if(openBook===id)drawBook()
+  }else{if(e.status===404)b.fresh=true;bookDirty.add(id);bookBusy.delete(id);keepBooks();status(e.message);if([400,413].includes(e.status))toast(e.message);else{clearTimeout(bookRetry);bookRetry=setTimeout(()=>{for(const x of [...bookDirty])saveBook(x)},6000)}return}
+ }
+ bookBusy.delete(id);keepBooks();status();if(bookDirty.has(id))touchBook(BK.get(id),300)
+}
+const books=()=>[...BK.values()].filter(b=>!b.deletedAt),stars=n=>n?'★'.repeat(n):'';
+function addLine(b,text){b.doc.lines.push({id:uid(),text:text.trim(),star:false,sent:false,group:''});touchBook(b,50)}
+function lineBox(b,done){const t=h('textarea',{rows:1,spellcheck:'false',placeholder:'기억할 문장을 적고 Enter','aria-label':b.doc.title+' 문장 추가',oninput:()=>grow(t),onkeydown:e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(!t.value.trim())return;addLine(b,t.value);t.value='';grow(t);done(t)}}});return t}
+/* A sentence becomes an idea with its source; the original stays in the book. */
+function toIdea(b,l){
+ if(!loaded){toast('불러오는 중입니다.');return}
+ const first=l.text.trim().split('\n')[0],short=first.length>120?first.slice(0,120)+'…':first,rest=short===l.text.trim()?'':l.text.trim(),[space,kind]=guess(l.text);
+ const x=make({space,kind,title:short,doc:{sections:rest?[{id:uid(),title:'책 속 문장',text:rest}]:[],links:[],images:[],from:('책 「'+b.doc.title+'」'+(b.doc.author?' · '+b.doc.author:'')).slice(0,200)}});
+ l.sent=true;touchBook(b,50);addNew([x]);draw();if(openBook===b.id)drawBook();toast('아이디어로 보냈습니다 · '+label(x),()=>{setPage('ideas');openIdea(x.id)},'열기')
+}
+function quote(b,l){return h('div',{class:'quote'},l.text,h('div',{class:'sub'},b.doc.title+(l.group?' · '+l.group:'')),h('div',{class:'bar'},h('button',{class:'star','aria-pressed':String(l.star),'aria-label':'중요 문장',onclick:()=>{l.star=!l.star;touchBook(b,50);draw()}},l.star?'★':'☆'),h('button',{onclick:()=>toIdea(b,l)},l.sent?'아이디어로 보냄 ✓':'아이디어로'),h('button',{onclick:()=>showBook(b.id)},'책 열기')))}
+let turn=0,onlyStars=false;
+function hash(s){let n=2166136261;for(let i=0;i<s.length;i++){n^=s.charCodeAt(i);n=Math.imul(n,16777619)}return n>>>0}
+/* Three short sentences a day, starred ones first, from different books when possible. */
+function dailyLines(){
+ const all=books().flatMap(b=>b.doc.lines.filter(l=>{const n=l.text.trim().length;return n>=10&&n<=260}).map(l=>({b,l,k:hash(today()+turn+l.id)*(l.star?.5:1)}))).sort((a,z)=>a.k-z.k),out=[],used=new Set();
+ for(const x of all)if(out.length<3&&!used.has(x.b.id)){out.push(x);used.add(x.b.id)}for(const x of all)if(out.length<3&&!out.includes(x))out.push(x);return out
+}
+function bookCard(b){const d=b.doc,n=h('div',{class:'card',tabindex:0,role:'button',onclick:()=>showBook(b.id),onkeydown:e=>{if(e.key==='Enter')showBook(b.id)}},h('div',{class:'in'},h('b',{class:'clip2'},d.title),h('div',{class:'sub'},d.author),h('div',{class:'sub'},h('span',{style:'color:var(--star)'},stars(d.stars)),[d.stars?' ':'',d.tag,d.end?d.end.replaceAll('-','.'):'','문장 '+d.lines.length].filter(v=>v.trim()||v===' ').join(' · ').replace(/^ · /,' '))));return n}
+function drawBooks(focus){
+ const v=$('view'),list=books(),q=$('q').value.trim().toLowerCase();if(!loaded&&!BK.size){fill(v,h('div',{class:'empty'},'불러오는 중…'));return}
+ if(q||onlyStars){
+  const words=q.split(/\s+/).filter(Boolean),hit=t=>words.every(w=>t.toLowerCase().includes(w)),titles=q?list.filter(b=>hit(b.doc.title+' '+b.doc.author+' '+b.doc.tag)):[],lines=list.flatMap(b=>b.doc.lines.filter(l=>l.text.trim()&&(!onlyStars||l.star)&&hit(l.text+' '+l.group)).map(l=>[b,l]));
+  fill(v,h('div',{class:'bar'},h('button',{'aria-pressed':String(onlyStars),onclick:()=>{onlyStars=!onlyStars;draw()}},onlyStars?'← 책장으로':'★ 문장만')),titles.length?[h('h2',{},'책'),h('div',{class:'grid'},titles.map(bookCard))]:null,h('h2',{},onlyStars?'★ 문장':'문장',h('span',{class:'sub'},lines.length+'개')),h('div',{class:'grid'},lines.slice(0,300).map(([b,l])=>quote(b,l))),lines.length?null:h('div',{class:'empty'},'찾는 문장이 없습니다.'));return}
+ const now=list.filter(b=>b.doc.status==='reading'),daily=dailyLines(),shelf=s=>list.filter(b=>b.doc.status===s).sort((a,z)=>(z.doc.end||'').localeCompare(a.doc.end||'')||z.createdAt.localeCompare(a.createdAt));
+ const title=h('input',{placeholder:'책 제목','aria-label':'책 제목',style:'flex:2;min-width:150px;padding:6px 10px',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)add('reading')}}),author=h('input',{placeholder:'작가 (선택)','aria-label':'작가',style:'flex:1;min-width:110px;padding:6px 10px',onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)add('reading')}});
+ function add(state){const t=title.value.trim();if(!t){title.focus();toast('책 제목을 적어 주세요.');return}const b={id:uid(),doc:newBook(t.slice(0,300),author.value.trim().slice(0,300),state),deletedAt:null,createdAt:new Date().toISOString(),rev:1,fresh:true};BK.set(b.id,b);touchBook(b,0);draw()}
+ fill(v,h('div',{class:'bar',style:'max-width:900px'},title,author,h('button',{class:'primary',onclick:()=>add('reading')},'읽기 시작'),h('button',{onclick:()=>add('want')},'읽고 싶은 책')),
+  h('h2',{style:'margin-top:20px'},'읽는 중',h('span',{class:'sub'},'문장을 적고 Enter')),now.length?h('div',{class:'grid'},now.map(b=>h('div',{class:'col bookcard','data-book':b.id},bookCard(b),b.doc.lines.length?h('div',{class:'sub clip2'},'마지막: '+b.doc.lines.at(-1).text):null,lineBox(b,()=>drawBooks(b.id))))):h('div',{class:'empty'},'읽는 중인 책이 없습니다.'),
+  h('h2',{},'오늘의 문장',h('span',{class:'sub'},'모든 책에서 3개')),daily.length?[h('div',{class:'grid'},daily.map(x=>quote(x.b,x.l))),h('div',{class:'bar',style:'margin-top:10px'},h('button',{onclick:()=>{turn++;draw()}},'다른 문장 보기'),h('button',{onclick:()=>{onlyStars=true;draw()}},'★ 문장만 모아 보기'))]:h('div',{class:'empty'},'책에 문장을 적으면 여기에 나옵니다.'),
+  shelf('want').length?[h('h2',{},'읽고 싶은 책'),h('div',{class:'grid'},shelf('want').map(bookCard))]:null,h('h2',{},'다 읽은 책',h('span',{class:'sub'},shelf('done').length+'권')),h('div',{class:'grid'},shelf('done').map(bookCard)));
+ if(focus)v.querySelector('[data-book="'+focus+'"] textarea')?.focus()
+}
+function showBook(id){if(openId)closeDrawer();if(openBook&&openBook!==id)saveBook(openBook);openBook=id;drawBook();$('drawer').querySelector('.scroll').scrollTop=0}
+function drawBook(focus){
+ const b=BK.get(openBook),box=$('drawer');if(!b||b.deletedAt){closeDrawer();return}const d=b.doc,top=box.querySelector('.scroll')?.scrollTop||0,edit=()=>touchBook(b),again=()=>{touchBook(b,300);drawBook();draw()};
+ const field=(name,k,type='text',extra={})=>h('label',{},name,h('input',{type,value:d[k],oninput:e=>{d[k]=e.target.value;edit()},onchange:draw,...extra}));
+ const title=h('textarea',{id:'title',rows:1,spellcheck:'false','aria-label':'책 제목',value:d.title,oninput:()=>{grow(title);if(title.value.trim()){d.title=title.value.replace(/\n/g,' ').slice(0,300);edit()}},onkeydown:e=>{if(e.key==='Enter'&&!e.isComposing)e.preventDefault()},onblur:draw});
+ const state=h('select',{onchange:()=>{d.status=state.value;if(d.status==='reading'&&!d.start)d.start=today();if(d.status==='done'&&!d.end)d.end=today();again()}},h('option',{value:'want'},'읽고 싶은 책'),h('option',{value:'reading'},'읽는 중'),h('option',{value:'done'},'다 읽음'));state.value=d.status;
+ const rate=h('select',{onchange:()=>{d.stars=Number(rate.value);again()}},[0,1,2,3,4,5].map(n=>h('option',{value:n},n?stars(n):'별점 없음')));rate.value=String(d.stars);
+ const tags=h('datalist',{id:'tags'},[...new Set(books().map(x=>x.doc.tag).filter(Boolean))].map(t=>h('option',{value:t}))),rows=[];let group='';
+ d.lines.forEach((l,i)=>{if((l.group||'')!==group){group=l.group||'';rows.push(h('div',{class:'grp'},group||'그 밖의 문장'))}const t=h('textarea',{rows:1,spellcheck:'false','aria-label':'문장',value:l.text,oninput:()=>{l.text=t.value;grow(t);edit()}});
+  rows.push(h('div',{class:'ln'},h('button',{class:'star','aria-pressed':String(l.star),'aria-label':'중요 문장',onclick:()=>{l.star=!l.star;again()}},l.star?'★':'☆'),t,h('button',{title:'아이디어로 보내기',onclick:()=>toIdea(b,l)},l.sent?'보냄 ✓':'아이디어로'),h('button',{'aria-label':'문장 삭제',onclick:()=>{const at=d.lines.indexOf(l);d.lines.splice(at,1);again();toast('문장을 지웠습니다.',()=>{d.lines.splice(at,0,l);again()})}},'×')))});
+ const input=lineBox(b,()=>{drawBook(true);draw()});
+ box.hidden=false;fill(box,h('div',{class:'top'},h('b',{},'책'),h('span',{style:'flex:1'}),h('button',{onclick:()=>{b.deletedAt=new Date().toISOString();touchBook(b,50);closeDrawer();toast('책을 휴지통으로 옮겼습니다.',()=>{b.deletedAt=null;touchBook(b,50);draw()})}},'삭제'),h('button',{onclick:closeDrawer},'닫기 ×')),
+  h('div',{class:'scroll'},title,h('div',{class:'meta'},h('label',{},'상태',state),h('label',{},'별점',rate),field('작가','author','text',{maxlength:300}),field('분야','tag','text',{list:'tags',maxlength:60}),field('시작일','start','date'),field('완료일','end','date')),tags,h('h2',{},'문장',h('span',{class:'sub'},d.lines.length+'개')),h('div',{class:'newline'},input),rows));
+ for(const t of box.querySelectorAll('textarea'))grow(t);box.querySelector('.scroll').scrollTop=focus?0:top;if(focus)input.focus()
+}
+function setPage(p){if(page===p)return;if(openId||openBook)closeDrawer();page=p;onlyStars=false;$('q').value='';history.replaceState(null,'',p==='books'?'#books':location.pathname);draw();scrollTo(0,0)}
+for(const b of document.querySelectorAll('#pages button'))b.onclick=()=>setPage(b.dataset.page);
+addEventListener('hashchange',()=>setPage(location.hash==='#books'?'books':'ideas'));
 /* ---------- images ---------- */
 async function shrink(file){const bmp=await createImageBitmap(file);let side=1800,q=.86;for(;;){const k=Math.min(1,side/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,'image/webp',q));if(b.size<1200000||side<700)return b;side*=.8;q-=.06}}
 async function addImages(files){
@@ -239,6 +321,7 @@ async function addImages(files){
 function drawChips(){$('chips').replaceChildren(...pics.map((p,i)=>h('span',{class:'chip'},h('img',{src:p.url,alt:'붙여넣은 이미지'}),h('button',{'aria-label':'이미지 빼기',onclick:()=>{pics.splice(i,1);drawChips()}},'×'))))}
 document.addEventListener('paste',e=>{
  if(e.defaultPrevented||$('dlg').open)return;const files=[...e.clipboardData.items].filter(i=>i.kind==='file'&&i.type.startsWith('image/')).map(i=>i.getAsFile()).filter(Boolean),field=e.target.matches?.('input,textarea');
+ if(page==='books'&&!openId)return;
  if(files.length&&!(field&&e.clipboardData.getData('text/plain'))){e.preventDefault();addImages(files);return}
  const html=e.clipboardData.getData('text/html');if(e.target===$('text')&&html&&/<h[1-4]\b|<a\b/i.test(html)){const s=htmlText(html);if(s){e.preventDefault();$('text').setRangeText(s,$('text').selectionStart,$('text').selectionEnd,'end');$('text').dispatchEvent(new Event('input'))}}
 });
@@ -247,10 +330,13 @@ $('file').onchange=()=>{addImages([...$('file').files]);$('file').value=''};
 /* Ideas keep their ids, so importing the same file again adds nothing and never overwrites edits. */
 $('import').onchange=async()=>{
  const f=$('import').files[0];$('import').value='';if(!f)return;let list;
- try{list=JSON.parse(await f.text()).ideas;if(!Array.isArray(list)||!list.length)throw 0}catch{toast('아이디어 창고용 파일이 아닙니다.');return}
+ let shelf=[];
+ try{const data=JSON.parse(await f.text());list=data.ideas||[];shelf=data.books||[];if(!Array.isArray(list)||!Array.isArray(shelf)||!list.length&&!shelf.length)throw 0}catch{toast('아이디어 창고용 파일이 아닙니다.');return}
  if(!loaded){toast('불러오는 중입니다. 잠시 후 다시 시도해 주세요.');return}
+ shelf=shelf.filter(b=>b?.id&&!BK.has(b.id)&&!b.deletedAt);let added=0;
+ if(shelf.length){if(!confirm('책 '+shelf.length+'권을 가져올까요?'))return;try{for(let i=0;i<shelf.length;i+=10){const d=await send('/books','POST',{books:shelf.slice(i,i+10).map(({id,doc,createdAt})=>({id,doc,createdAt}))});for(const b of d.books)BK.set(b.id,b);added+=d.books.length}}catch(e){draw();toast('책 '+added+'권까지 가져왔습니다. '+e.message);return}setPage('books');draw();if(!list.length){$('dlg').close();toast('책 '+added+'권을 모두 가져왔습니다.');return}}
  const kinds=new Set(C.spaces.flatMap(s=>s.kinds.map(k=>s.id+'|'+k.id))),fresh=list.filter(x=>x?.id&&!I.has(x.id)).map(x=>({id:x.id,...kinds.has(x.space+'|'+x.kind)?{space:x.space,kind:x.kind}:{space:'',kind:''},title:String(x.title||'제목 없음').slice(0,900),doc:x.doc,createdAt:x.createdAt}));
- if(!fresh.length){toast('새로 가져올 것이 없습니다. '+list.length+'개 모두 이미 있습니다.');return}
+ if(!fresh.length){toast('새로 가져올 것이 없습니다. 모두 이미 있습니다.');return}
  if(!confirm(fresh.length+'개를 가져올까요?'+(list.length>fresh.length?'\n이미 있는 '+(list.length-fresh.length)+'개는 건너뜁니다.':'')))return;
  const bad=[];let done=0,i=0;$('dlg').close();
  async function put(batch){try{const d=await send('','POST',{ideas:batch});for(const x of d.ideas)I.set(x.id,x);done+=batch.length}catch(e){if([400,413].includes(e.status)){if(batch.length===1)bad.push(batch[0].title);else for(const x of batch)await put([x])}else throw e}}
@@ -268,19 +354,20 @@ function editConfig(){
  render();d.showModal()
 }
 function archive(field,name){const d=$('dlg'),list=[...I.values()].filter(x=>field==='deletedAt'?x.deletedAt:x.doneAt&&!x.deletedAt).sort((a,b)=>b[field].localeCompare(a[field]));fill(d,h('h2',{},name,h('span',{class:'sub'},list.length+'개')),list.length?list.map(x=>h('div',{class:'link'},h('span',{style:'flex:1;overflow-wrap:anywhere'},x.title,h('div',{class:'sub'},label(x))),h('button',{onclick:()=>{x[field]=null;touch(x,50);draw();archive(field,name)}},'되돌리기'))):h('div',{class:'empty'},'비어 있음'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));if(!d.open)d.showModal()}
-$('more').onclick=()=>{const d=$('dlg');fill(d,h('h2',{},'더보기'),h('div',{class:'bar'},h('button',{onclick:()=>archive('doneAt','완료한 것')},'완료한 것'),h('button',{onclick:()=>archive('deletedAt','휴지통')},'휴지통'),h('button',{onclick:()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark')}},'밝게 / 어둡게'),h('button',{onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({savedAt:new Date().toISOString(),config:C,ideas:[...I.values()]},null,1)],{type:'application/json'})),download:'idea-vault-backup.json'});a.click()}},'백업 내려받기'),h('button',{onclick:()=>$('import').click()},'가져오기')),h('p',{class:'sub'},'백업 파일에는 글과 링크가 들어가고 이미지 파일은 빠집니다.'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));d.showModal()};
-let toastTimer=0;function toast(text,undo){const t=$('toast'),host=$('dlg').open?$('dlg'):document.body;host.append(t);t.replaceChildren(text,undo?h('button',{onclick:()=>{t.hidden=true;undo()}},'실행 취소'):'');t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},undo?8000:3500)}
+function bookTrash(){const d=$('dlg'),list=[...BK.values()].filter(b=>b.deletedAt);fill(d,h('h2',{},'지운 책'),list.length?list.map(b=>h('div',{class:'link'},h('span',{style:'flex:1'},b.doc.title),h('button',{onclick:()=>{b.deletedAt=null;touchBook(b,50);draw();bookTrash()}},'되돌리기'))):h('div',{class:'empty'},'비어 있음'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));if(!d.open)d.showModal()}
+$('more').onclick=()=>{const d=$('dlg');fill(d,h('h2',{},'더보기'),h('div',{class:'bar'},h('button',{onclick:()=>archive('doneAt','완료한 것')},'완료한 것'),h('button',{onclick:()=>archive('deletedAt','휴지통')},'휴지통'),h('button',{onclick:bookTrash},'지운 책'),h('button',{onclick:()=>{theme(document.documentElement.dataset.theme==='dark'?'light':'dark')}},'밝게 / 어둡게'),h('button',{onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify({savedAt:new Date().toISOString(),config:C,ideas:[...I.values()],books:[...BK.values()]},null,1)],{type:'application/json'})),download:'idea-vault-backup.json'});a.click()}},'백업 내려받기'),h('button',{onclick:()=>$('import').click()},'가져오기')),h('p',{class:'sub'},'백업 파일에는 글과 링크가 들어가고 이미지 파일은 빠집니다.'),h('div',{class:'bar'},h('span',{class:'gap'}),h('button',{onclick:()=>d.close()},'닫기')));d.showModal()};
+let toastTimer=0;function toast(text,undo,name='실행 취소'){const t=$('toast'),host=$('dlg').open?$('dlg'):document.body;host.append(t);t.replaceChildren(text,undo?h('button',{onclick:()=>{t.hidden=true;undo()}},name):'');t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},undo?8000:3500)}
 $('dlg').addEventListener('close',()=>document.body.append($('toast')));
 function theme(v){document.documentElement.dataset.theme=v;store.set('idea-theme',v)}theme(store.get('idea-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 /* ---------- events ---------- */
 $('text').value=store.get('idea-draft','');grow($('text'));$('text').oninput=()=>{grow($('text'));store.set('idea-draft',$('text').value)};
 $('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();capture()}};
 $('save').onclick=capture;$('pic').onclick=()=>{if(openId)closeDrawer();$('file').click()};$('q').oninput=draw;
-document.addEventListener('keydown',e=>{if(e.isComposing||$('dlg').open)return;if(e.key==='Escape'&&openId)closeDrawer();else if(e.key==='/'&&!e.target.matches?.('input,textarea,select')){e.preventDefault();$('q').focus()}});
-document.addEventListener('pointerdown',e=>{if(openId&&!e.target.closest('#drawer,.card,#toast,#dlg'))closeDrawer()});
-addEventListener('online',()=>{flushOutbox();for(const id of [...dirty])flush(id)});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const id of [...dirty])flush(id,{keepalive:JSON.stringify(I.get(id)||'').length<50000})}else if(loaded&&!dirty.size&&!busy.size&&!outbox.size&&!openId&&Date.now()-loadedAt>30000)load().catch(e=>status(e.message))});
-addEventListener('beforeunload',e=>{if(dirty.size||busy.size)e.preventDefault()});
+document.addEventListener('keydown',e=>{if(e.isComposing||$('dlg').open)return;if(e.key==='Escape'&&(openId||openBook))closeDrawer();else if(['1','2'].includes(e.key)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches?.('input,textarea,select'))setPage(e.key==='1'?'ideas':'books');else if(e.key==='/'&&!e.target.matches?.('input,textarea,select')){e.preventDefault();$('q').focus()}});
+document.addEventListener('pointerdown',e=>{if((openId||openBook)&&!e.target.closest('#drawer,.card,.quote,#toast,#dlg'))closeDrawer()});
+addEventListener('online',()=>{flushOutbox();for(const id of [...dirty])flush(id);for(const id of [...bookDirty])saveBook(id)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const id of [...bookDirty])saveBook(id,{keepalive:JSON.stringify(BK.get(id)||'').length<50000});for(const id of [...dirty])flush(id,{keepalive:JSON.stringify(I.get(id)||'').length<50000})}else if(loaded&&!openBook&&!bookDirty.size&&!bookBusy.size&&!document.activeElement?.value&&!dirty.size&&!busy.size&&!outbox.size&&!openId&&Date.now()-loadedAt>30000)load().catch(e=>status(e.message))});
+addEventListener('beforeunload',e=>{if(dirty.size||busy.size||bookDirty.size||bookBusy.size)e.preventDefault()});
 for(const x of outbox.values())I.set(x.id,x);
 status();draw();(async function start(){try{await load()}catch(e){status(e.message);$('view').replaceChildren(h('div',{class:'empty'},e.message),h('button',{onclick:start},'다시 불러오기'))}})();
 </script></body></html>

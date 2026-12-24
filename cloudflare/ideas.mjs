@@ -8,7 +8,8 @@ const ID=/^[A-Za-z0-9_-]{1,64}$/;
 export const SCHEMA=[
  "CREATE TABLE IF NOT EXISTS idea (id TEXT PRIMARY KEY, space TEXT NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL, doc TEXT NOT NULL, pick INTEGER NOT NULL DEFAULT 0, done_at TEXT, deleted_at TEXT, created_at TEXT NOT NULL, seen_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1)",
  "CREATE TABLE IF NOT EXISTS idea_config (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL, rev INTEGER NOT NULL)",
- "CREATE TABLE IF NOT EXISTS idea_image (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT NOT NULL)"
+ "CREATE TABLE IF NOT EXISTS idea_image (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS idea_book (id TEXT PRIMARY KEY, doc TEXT NOT NULL, deleted_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1)"
 ];
 let ready=null;
 function ensure(env){return ready||=env.DB.batch(SCHEMA.map(q=>env.DB.prepare(q))).catch(e=>{ready=null;throw e})}
@@ -30,6 +31,14 @@ function cleanDoc(d){
   const text=JSON.stringify(doc);if(new TextEncoder().encode(text).length>MAX_DOC)throw fail(413,"메모 하나에 담기에는 내용이 너무 깁니다.");return text
 }
 const row=r=>({id:r.id,space:r.space,kind:r.kind,title:r.title,doc:JSON.parse(r.doc),pick:!!r.pick,doneAt:r.done_at,deletedAt:r.deleted_at,createdAt:r.created_at,seenAt:r.seen_at,rev:r.rev});
+const day=v=>{if(v==null||v==="")return "";if(!/^\d{4}-\d{2}-\d{2}$/.test(v))throw fail(400,"날짜 형식이 올바르지 않습니다.");return v};
+function cleanBook(b){
+  if(!b||!["want","reading","done"].includes(b.status)||!Array.isArray(b.lines)||b.lines.length>3000||!Number.isInteger(b.stars)||b.stars<0||b.stars>5)throw fail(400,"책 정보가 올바르지 않습니다.");
+  const title=str(b.title,300).trim();if(!title)throw fail(400,"책 제목을 입력해 주세요.");
+  const text=JSON.stringify({title,author:str(b.author??"",300),tag:str(b.tag??"",60),status:b.status,stars:b.stars,start:day(b.start),end:day(b.end),lines:b.lines.map(l=>({id:key(l?.id),text:str(l.text,20000),star:!!l.star,sent:!!l.sent,group:str(l.group??"",60)}))});
+  if(new TextEncoder().encode(text).length>MAX_DOC)throw fail(413,"책 한 권에 담기에는 문장이 너무 많습니다.");return text
+}
+const book=r=>({id:r.id,doc:JSON.parse(r.doc),deletedAt:r.deleted_at,createdAt:r.created_at,rev:r.rev});
 function cleanConfig(c){
   if(!c||!Array.isArray(c.spaces)||c.spaces.length>30)throw fail(400,"분류 설정이 올바르지 않습니다.");
   const seen=new Set(),once=v=>{key(v);if(seen.has(v))throw fail(400,"분류가 중복되었습니다.");seen.add(v);return v},name=v=>{const s=str(v,60).trim();if(!s)throw fail(400,"분류 이름을 입력해 주세요.");return s};
@@ -65,6 +74,13 @@ async function route(request,env,url){
     await db.batch(rows.map(r=>db.prepare("INSERT INTO idea(id,space,kind,title,doc,created_at,seen_at,updated_at) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(...r)));
     const saved=[];for(const r of rows)saved.push(row(await db.prepare("SELECT * FROM idea WHERE id=?").bind(r[0]).first()));return json({ideas:saved});
   }
+  if(path==="/api/ideas/books"&&method==="GET")return json({books:(await db.prepare("SELECT * FROM idea_book ORDER BY created_at DESC, id").all()).results.map(book)});
+  if(path==="/api/ideas/books"&&method==="POST"){
+    const list=(await body(request)).books;if(!Array.isArray(list)||!list.length||list.length>100)throw fail(400,"저장할 책이 없습니다.");
+    const rows=list.map(b=>[key(b?.id),cleanBook(b.doc),typeof b.createdAt==="string"&&Number.isFinite(Date.parse(b.createdAt))?new Date(b.createdAt).toISOString():now,now]);
+    await db.batch(rows.map(r=>db.prepare("INSERT INTO idea_book(id,doc,created_at,updated_at) VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING").bind(...r)));
+    const saved=[];for(const r of rows)saved.push(book(await db.prepare("SELECT * FROM idea_book WHERE id=?").bind(r[0]).first()));return json({books:saved});
+  }
   if(path==="/api/ideas/config"&&method==="PUT"){
     const input=await body(request),config=cleanConfig(input.config),base=input.rev;if(!Number.isSafeInteger(base)||base<0)throw fail(400,"버전 정보가 없습니다.");
     const used=(await db.prepare("SELECT DISTINCT space,kind FROM idea").all()).results,ok=new Set(["|",...config.spaces.flatMap(s=>s.kinds.map(k=>s.id+"|"+k.id))]);
@@ -79,6 +95,14 @@ async function route(request,env,url){
   }
   let m=path.match(/^\/api\/ideas\/image\/([A-Za-z0-9_-]{1,64})$/);
   if(m&&method==="GET"){const r=await db.prepare("SELECT mime,data FROM idea_image WHERE id=?").bind(m[1]).first();if(!r)throw fail(404,"이미지를 찾을 수 없습니다.");return new Response(new Uint8Array(r.data),{headers:{"Content-Type":r.mime,"Cache-Control":"private, max-age=31536000, immutable","X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; sandbox"}})}
+  m=path.match(/^\/api\/ideas\/book\/([A-Za-z0-9_-]{1,64})$/);
+  if(m&&method==="PUT"){
+    const b=await body(request),doc=cleanBook(b.doc);if(!Number.isSafeInteger(b.rev))throw fail(400,"버전 정보가 없습니다.");
+    const r=await db.prepare("UPDATE idea_book SET doc=?1,deleted_at=CASE WHEN ?2 IS NULL THEN NULL ELSE COALESCE(deleted_at,?2) END,updated_at=?3,rev=rev+1 WHERE id=?4 AND rev=?5 RETURNING *").bind(doc,b.deletedAt?now:null,now,m[1],b.rev).first();
+    if(r)return json({book:book(r)});
+    const current=await db.prepare("SELECT * FROM idea_book WHERE id=?").bind(m[1]).first();if(!current)throw fail(404,"책을 찾을 수 없습니다.");
+    return json({error:"다른 화면에서 먼저 수정했습니다.",book:book(current)},409);
+  }
   m=path.match(/^\/api\/ideas\/item\/([A-Za-z0-9_-]{1,64})$/);
   if(m&&method==="PUT"){
     const i=await body(request),v=[key(i.space,true),key(i.kind,true),str(i.title,1000),cleanDoc(i.doc),i.pick&&!i.doneAt&&!i.deletedAt?1:0,i.doneAt?now:null,i.deletedAt?now:null,i.seen?now:null];
