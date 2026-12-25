@@ -3423,8 +3423,214 @@ body.dark #upper :is(.grouphead,.grouphead.common){background:#3d5468}
 .shell #upper>.panel>.panel-head :is(.column-section-fold,#home-calendar-toggle,#focus-road-hide,#home-today-show,#home-bank-show,#focus-road-show,#focus-road-show-today,#workspace-today,#workspace-strategy,#strategy-side-close,#cal-hide,#cal-show,#workspace-today-hide,#focus-bank-toggle,#bank-hide){display:none!important}
 }
 @container (min-width:200px){#calendar .cal-track .cal-event .cal-event-main strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--cal-wide-lines,2);overflow:hidden}}
+/* ================= V5.00 phone version ================= */
+#phone-head,#phone-tabs,#phone-sheet,.phone-more{display:none}
+.phone-view-return:not([hidden]){position:fixed;right:14px;bottom:18px;z-index:120;min-height:52px;padding:10px 20px;border-radius:26px;border:0;background:var(--focus-frame);color:#fff;font-size:20px;font-weight:700;box-shadow:0 4px 16px #0006}
+body.phone-device .schedule-resize-handle{display:none!important}
+.topbar>:is(.undo-button,.redo-button):disabled{opacity:.38}
+body.phone-view{display:flex;flex-direction:column;height:100vh;height:100dvh;margin:0;overflow:hidden;font-size:15px;-webkit-tap-highlight-color:transparent}
+body.phone-view>:is(.topbar,.sheet-toolbar,.warn:empty,#mobile-screen-lock){display:none!important}
+body.phone-view.mobile-screen-locked>#mobile-screen-lock{display:inline-flex!important;position:fixed;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));top:auto;left:auto;min-height:44px;padding:0 14px;border-radius:22px}
+.phone-view #phone-head{display:flex;align-items:center;gap:4px;flex:none;height:52px;padding:env(safe-area-inset-top) 6px 0 14px;background:#30434d;color:#fff;z-index:30}
+body.dark.phone-view #phone-head{background:#182530}
+.phone-view #phone-title{font-size:18px;font-weight:700;white-space:nowrap}
+.phone-view #phone-date{margin-left:6px;font-size:14px;opacity:.8;white-space:nowrap}
+.phone-view #phone-head button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:23px;background:transparent;color:#fff}
+.phone-view #phone-head button:active{background:#ffffff2e}
+.phone-view #phone-head button:disabled{opacity:.32}
+.phone-view #phone-tabs{display:flex;flex:none;height:calc(58px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box;background:var(--surface);border-top:1px solid var(--rule);z-index:30}
+.phone-view #phone-tabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;border:0;border-radius:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600}
+.phone-view #phone-tabs button[aria-current=true]{color:var(--focus-frame);box-shadow:inset 0 3px var(--focus-frame)}
+body.dark.phone-view #phone-tabs button[aria-current=true]{color:#7fd3b1}
+/* sheet */
+.phone-view #phone-sheet{display:flex;align-items:flex-end;position:fixed;inset:0;z-index:200;background:#0008}
+.phone-sheet-body{width:100%;max-height:82dvh;display:flex;flex-direction:column;box-sizing:border-box;padding:6px 12px calc(14px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0;background:var(--surface);color:var(--ink);box-shadow:0 -6px 30px #0005}
+.phone-sheet-head{display:flex;align-items:center;gap:10px;flex:none;padding:6px 2px 8px 6px}
+.phone-sheet-head strong{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-sheet-close{min-height:42px;padding:0 14px;font-size:14px}
+.phone-sheet-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain}
+.phone-sheet-list.is-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone-sheet-item{display:flex;align-items:center;gap:10px;flex:none;min-height:50px;padding:8px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--cell-alt);color:var(--ink);font-size:16px;font-weight:600;text-align:left}
+.phone-sheet-item small{margin-left:auto;font-size:13px;color:var(--muted);font-weight:500}
+.phone-sheet-item.is-on{border-color:var(--focus-frame);box-shadow:inset 0 0 0 1px var(--focus-frame)}
+.phone-sheet-item.is-danger{margin-top:8px;color:#b3372f;border-color:#d99a95}
+body.dark .phone-sheet-item.is-danger{color:#ff9d95;border-color:#7d4541}
+.phone-sheet-tone{flex:none;width:8px;height:26px;border-radius:3px}
+/* workspace: one panel, full width, one vertical scroll */
+.phone-view #mobile-workspace-scroll{flex:1 1 0;min-height:0;width:100%;max-width:none;overflow:hidden!important;touch-action:auto}
+.phone-view #mobile-workspace-scroll #shell{display:block;min-width:0!important;width:100%!important;max-width:none;height:100%!important;zoom:1!important;margin:0;padding:0!important;overflow:hidden}
+.phone-view #upper{display:block!important;height:100%!important;width:100%;padding:0!important}
+.phone-view #upper>.handle,.phone-view #resizev,.phone-view #daily-collapsed{display:none!important}
+.phone-view #upper>.panel:not([hidden]),.phone-view #record-panel:not([hidden]){display:block!important;width:100%!important;max-width:none!important;height:100%!important;max-height:none!important;box-sizing:border-box;margin:0!important;padding:8px 8px 24px!important;border:0!important;border-radius:0;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.phone-view #upper>.panel>.panel-head{display:none!important}
+.phone-view #upper :is(.panel-body,.extra-panel,.home-dock-module,.home-today-pair,.extra-panel-body,.situation-body){height:auto!important;max-height:none!important;min-height:0!important;flex:none!important;overflow:visible!important}
+.phone-view #upper :is(input,textarea,select){font-size:16px}
+.phone-view #upper .home-dock-slot,.phone-view .home-layout-grip,.phone-view .roadmap-focus-grip{display:none!important}
+/* headings: title and buttons on the first line, the entry box gets its own line */
+.phone-view #upper :is(.strategy-heading,.today-tasks-heading,.extra-panel-head,.production-message-head,.life-vision-head){display:flex!important;flex-wrap:wrap!important;align-items:center;gap:6px!important;min-height:44px!important;height:auto!important;padding:5px 8px!important;border-radius:6px;box-sizing:border-box}
+.phone-view #upper :is(.checklist-heading-title,.today-heading-title,.extra-panel-title,.production-message-title,.domino-heading>strong,.life-vision-head strong){flex:1 1 90px!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:0!important;padding:4px 2px!important;border:0!important;font-size:16px!important;font-weight:700!important;line-height:22px!important;white-space:pre-wrap!important;field-sizing:content}
+.phone-view #upper :is(.strategy-heading,.today-tasks-heading,.extra-panel-head,.production-message-head,.life-vision-head) button:not(.note-btn){min-height:36px!important;height:36px!important;padding:0 11px!important;font-size:13px!important}
+.phone-view #upper :is(.checklist-heading-add,.today-add,.domino-quick-add,.bank-add){order:20;flex:1 0 100%!important;width:100%!important;max-width:none!important;display:flex!important;gap:6px;margin:0!important}
+.phone-view #upper :is(.checklist-heading-add,.today-add,.domino-quick-add,.bank-add)>textarea{flex:1 1 auto!important;width:auto!important;min-width:0!important;height:42px;min-height:42px!important;padding:9px 10px!important;font-size:16px!important;line-height:22px!important;box-sizing:border-box}
+.phone-view #upper :is(.checklist-mobile-submit,.domino-mobile-add,.mobile-task-submit){display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;width:52px!important;height:42px!important;min-height:42px!important;font-size:20px!important;font-weight:700}
+.phone-view #upper .mobile-task-submit{font-size:14px!important;width:58px!important}
+/* list rows */
+.phone-view #upper .checklist-columns{display:none!important}
+.phone-view #upper :is(.checklist-rows,.today-compact-list,.domino-list,.bank-list){display:flex!important;flex-direction:column;gap:7px!important;max-height:none!important;overflow:visible!important}
+.phone-view #upper .checklist-row{display:flex!important;flex-wrap:wrap!important;align-items:center;gap:0 2px!important;height:auto!important;min-height:52px!important;margin:0!important;padding:4px 2px 4px 10px!important;border-radius:8px}
+.phone-view #upper .checklist-row>:is(.checklist-grip,.checklist-rank,.rank,.task-more){display:none!important}
+.phone-view #upper :is(.checklist-row,.domino-card,.bankrow) :is(.iconbtn,.cal-plan-button,.checklist-delete,.cal-return-arrow){display:none!important}
+.phone-view #upper .checklist-row .compact-outcome-trigger{flex:none;width:30px!important;height:30px!important;min-width:30px!important;margin:6px!important;position:relative}
+.phone-view #upper .checklist-row .compact-outcome-trigger::after{content:'';position:absolute;inset:-8px}
+.phone-view #upper .checklist-row .pareto-select-btn{flex:none;width:32px!important;min-width:32px!important;height:42px!important;padding:0!important;font-size:18px!important}
+.phone-view #upper .checklist-row .weekly-category-field{width:7px!important;pointer-events:none}
+.phone-view #upper .checklist-row>:is(.checklist-title,.tasktext,.taskedit),.phone-view #upper .checklist-row .weekly-action-field{flex:1 1 0!important;width:0!important;min-width:0!important;max-height:none!important;min-height:0!important;padding:4px 4px!important;font-size:16px!important;line-height:22px!important;-webkit-line-clamp:none!important;field-sizing:content;overflow:visible!important;border:0!important}
+.phone-view #upper .checklist-row>.weekly-fields{flex:1 1 0!important;width:auto!important;min-width:0!important}
+.phone-view #upper .checklist-row>.checklist-detail{order:9;flex:1 0 calc(100% - 82px)!important;width:auto!important;margin:0 8px 5px 74px!important;padding:5px 9px!important;border:0!important;border-left:2px solid color-mix(in srgb,var(--row-tone,#929ba2) 60%,var(--surface))!important;border-radius:0!important;max-height:none!important;font-size:15px!important;line-height:21px!important;font-weight:500!important;color:var(--ink)!important;field-sizing:content;overflow:visible!important}
+.phone-view #upper .checklist-row>.checklist-detail.is-empty:not(.phone-open,:focus){display:none!important}
+.phone-view #upper .checklist-row>.checklist-detail:is(.phone-open,:focus){font-size:16px!important;outline:2px solid var(--select)}
+.phone-view #upper :is(.checklist-row,.domino-card,.bankrow) .note-btn{flex:none;width:40px!important;height:44px!important;min-width:40px!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0!important}
+.phone-view #upper :is(.checklist-row,.domino-card,.bankrow) .note-btn svg{width:20px;height:20px}
+.phone-view .phone-more{display:inline-flex;align-items:center;justify-content:center;flex:none;order:8;width:40px;height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;font-weight:700;line-height:1}
+.phone-view .phone-more:active{background:color-mix(in srgb,var(--ink) 14%,transparent);border-radius:22px}
+.phone-view #upper .weekly-row-controls{flex:none;gap:2px}
+.phone-view #upper .weekly-row-controls input{width:34px!important;height:34px!important;font-size:15px!important}
+.phone-view #upper .home-today-pair{display:flex!important;flex-direction:column;gap:12px!important;margin:0 0 12px!important;padding:0 5px 8px!important;border-width:2px!important}
+.phone-view #upper .home-today-pair::before{margin:0 -5px 2px;padding:7px 12px;font-size:15px;line-height:20px}
+.phone-view #upper .home-today-pair>#home-checklist-panel{margin-top:0}
+.phone-view #upper :is(.daily-checklist,.home-today-pair>#today){padding:4px 0!important}
+.phone-view #upper .today-panel .home-dock-module,.phone-view #upper #today-panel>.home-checklist-block{margin-bottom:12px}
+.phone-view #upper .today-focus-priority-strip{flex-direction:column;gap:7px}
+.phone-view #upper .today-focus-priority-strip>*{width:100%!important;min-height:50px;box-sizing:border-box;font-size:15px}
+.phone-view #upper .priority-criterion-strip .pareto-strip-title{font-size:15px;line-height:21px;white-space:normal;-webkit-line-clamp:none}
+.phone-view #upper .priority-criterion-strip button{min-height:36px;padding:0 12px;font-size:13px}
+/* mid-term */
+.phone-view #upper #strategy-panel>*{margin-bottom:12px!important}
+.phone-view #upper .domino-card{display:flex!important;align-items:center;min-height:54px;padding:4px 2px 4px 10px!important;gap:6px!important;border-radius:8px}
+.phone-view #upper :is(.domino-grip,.domino-insert-gap){display:none!important}
+.phone-view #upper .domino-check{width:24px!important;height:24px!important;flex:none}
+.phone-view #upper .domino-title{flex:1 1 0;min-width:0;max-height:none!important;font-size:16px!important;line-height:22px!important;field-sizing:content;overflow:visible!important}
+.phone-view #upper .mind-lines{gap:14px;margin:10px 6px!important}
+.phone-view #upper .mind-lines p{font-size:16px;line-height:1.6;padding-left:12px}
+.phone-view #upper :is(#bottleneck-panel,#current-situation-panel) textarea{font-size:16px!important;line-height:1.55!important;field-sizing:content;max-height:none!important}
+/* life direction: one goal per line, grouped by its column */
+.phone-view #upper #roadmap{display:flex!important;flex-direction:column;gap:10px;padding:0!important}
+.phone-view #upper .road-section-visions{display:flex!important;flex-direction:column!important;gap:10px}
+.phone-view #upper .road-section-visions>.vision{width:100%!important;box-sizing:border-box;padding:0 0 8px!important;border:2px solid var(--focus-frame)!important;border-radius:8px;overflow:hidden}
+.phone-view #upper .vision>b.roadfield{display:flex;align-items:center;min-height:42px!important;padding:6px 84px 6px 12px!important;margin:0 0 6px!important;background:var(--focus-frame)!important;color:#fff!important;font-size:16px!important;text-align:left}
+.phone-view #upper .vision>.section-fold-toggle{position:absolute;top:4px;right:5px;height:34px!important;min-height:34px!important;padding:0 12px!important;font-size:13px!important}
+.phone-view #upper .vision{position:relative}
+.phone-view #upper :is(.vision>div.roadfield,.life-vision-text){padding:4px 12px!important;font-size:16px!important;line-height:1.6!important;text-align:left}
+.phone-view #upper .goalgrid{display:flex!important;flex-direction:column;gap:8px!important;background:transparent!important;border:0!important}
+.phone-view #upper .goalgrid>*{order:var(--phone-order,0)}
+.phone-view #upper .grouphead{margin-top:6px;padding:10px 12px!important;border-radius:6px;font-size:16px!important;line-height:22px!important;text-align:left}
+.phone-view #upper .goal{position:relative;padding:8px 8px 10px 16px!important;border:1px solid var(--rule);border-radius:8px;overflow:hidden;min-height:0!important;height:auto!important}
+.phone-view #upper .goal::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--row-tone,#929ba2)}
+.phone-view #upper .goal>strong.roadfield{padding:5px 9px!important;border-radius:5px;font-size:16px!important;line-height:22px!important;text-align:left;box-shadow:none!important}
+.phone-view #upper .goal>div.roadfield{padding:7px 9px 0!important;font-size:16px!important;line-height:1.6!important;text-align:left}
+.phone-view #upper .roadfield .sheet-text{word-break:keep-all}
+/* bank */
+.phone-view #upper #bank .controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.phone-view #upper #bank :is(select,input){min-height:42px;font-size:15px}
+.phone-view #upper #bank .bank-add{flex-wrap:nowrap;margin-bottom:10px!important}
+.phone-view #upper #bank .idea-import-open{width:100%;min-height:44px;margin-bottom:8px;font-size:15px}
+.phone-view #upper .bankrow{display:flex!important;align-items:center;flex-wrap:wrap;min-height:52px;padding:4px 2px 4px 8px!important;gap:6px!important;border:1px solid var(--rule)!important;border-radius:8px}
+.phone-view #upper .bankrow :is(.draggrip,.checklist-grip){display:none!important}
+.phone-view #upper .bankrow .tasktext{flex:1 1 0;min-width:0;font-size:16px!important;line-height:22px!important}
+/* calendar */
+.phone-view #upper #calendar-panel{padding:0!important}
+.phone-view #upper #calendar-panel>#calendar{height:100%!important;overflow:auto!important}
+.phone-view #calendar :is(button,select,.cal-hide-completed){min-height:38px;font-size:14px}
+.phone-view #calendar .cal-track{touch-action:pan-y}
+/* record */
+.phone-view #record-panel>.panel-head{position:static;flex-wrap:wrap;height:auto;gap:6px;padding:6px}
+.phone-view #record-panel>.panel-head :is(button,select){min-height:38px}
+.phone-view #record-panel #daily-full{display:none!important}
+/* dialogs and drawer fill the phone */
+.phone-view dialog.dialog,.phone-view #dialog{width:100vw!important;max-width:none!important;max-height:92dvh!important;margin:auto 0 0!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;box-sizing:border-box;padding:16px 14px calc(16px + env(safe-area-inset-bottom))!important;border-radius:16px 16px 0 0;font-size:15px;overflow-y:auto}
+.phone-view #dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){font-size:16px;min-height:42px}
+.phone-view #dialog button{min-height:40px;font-size:14px}
+.phone-view #dialog .dialog-foot{position:sticky;bottom:-16px;margin:12px -14px -16px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--rule)}
+.phone-view #dialog .dialog-foot button{min-height:46px;flex:1 1 auto;font-size:15px}
+.phone-view .detail-drawer{width:100vw!important;z-index:150}
+.phone-view .detail-drawer :is(textarea,input){font-size:16px}
+.phone-view .detail-drawer .detail-head button{min-height:44px;min-width:44px}
+.phone-view #toast{bottom:calc(74px + env(safe-area-inset-bottom))!important;left:12px!important;right:12px!important;transform:none!important;max-width:none;z-index:210;font-size:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.phone-view #toast.hide{display:none}
+.phone-view #toast button{min-height:42px;padding:0 16px;font-size:15px;font-weight:700}
+.phone-view #upper :is(.checklist-insert-gap,.checklist-insert-plus,.domino-insert-gap,.today-insert-gap){display:none!important}
+.phone-view #phone-date{display:none}
+.phone-view #upper .checklist-row .compact-outcome-trigger{box-sizing:border-box;height:30px!important;max-height:none!important;flex:0 0 30px!important;border-radius:50%!important;align-self:center}
+.phone-view #upper .checklist-row{padding-left:8px!important}
+.phone-view #upper .checklist-row .pareto-select-btn{width:28px!important;min-width:28px!important;margin:0!important}
+.phone-view #upper .checklist-row>:is(.checklist-row-actions,.checklist-actions,.task-actions,.weekly-row-controls),.phone-view #upper .checklist-row .hover-actions{display:flex!important;flex:none!important;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;gap:2px!important;opacity:1!important}
+.phone-view #upper :is(.checklist-row,.domino-card,.bankrow) .note-btn{width:36px!important;min-width:36px!important;margin:0!important}
+.phone-view .phone-more{width:34px}
+.phone-view #upper .domino-card-controls{gap:0;margin:0}
+.phone-view #upper .domino-card .domino-check{align-self:center;margin:0 2px}
+.phone-view #upper .domino-rank{align-self:center!important;margin:0!important}
+.phone-view #calendar :is(.cal-clear-date,.cal-zoom-select,select[aria-label*="배율"],select[aria-label*="간격"],select[aria-label*="높이"]){display:none!important}
+.phone-view #calendar .cal-track .cal-event .cal-category-badge,.phone-view #calendar .cal-month-event .cal-category-badge{display:none!important}
+.phone-view #calendar .cal-track .cal-event>.cal-pomo-button:not(.is-active),.phone-view #calendar .cal-month-event>.cal-pomo-button:not(.is-active){display:none!important}
+.phone-view #calendar .cal-track .cal-event .cal-check{width:20px;height:20px}
+.phone-view #upper #bottleneck-panel .focus-start-label{display:none!important}
+.phone-view #upper #bottleneck-panel input[type=date]{width:128px!important;min-width:128px!important;height:36px;border:1px solid var(--rule)!important;border-radius:6px}
+.phone-view #upper #bottleneck-panel .extra-panel-head .note-btn{width:38px;height:38px}
+.phone-view #upper[hidden]{display:none!important}
+.phone-view #upper .checklist-row>.checklist-row-actions{flex:0 0 auto!important;inline-size:auto!important;grid-template-columns:none!important}
+.phone-view #upper .checklist-row .life-score-entry{min-height:34px;padding:0 8px;font-size:12.5px}
+.phone-view #upper .weekly-row-controls input{width:29px!important;padding:0 3px!important;text-align:center!important}
+.phone-view #upper .weekly-row-controls .checklist-number{gap:2px;margin:0;padding:0;width:auto;min-width:0}
+.phone-view #upper .today-tasks-heading>textarea:not(.today-heading-title),.phone-view #upper .today-tasks-heading>input:not(.today-heading-title){order:20;flex:1 1 calc(100% - 64px)!important;width:auto!important;min-width:0!important;max-width:none!important;height:42px!important;min-height:42px!important;padding:9px 10px!important;font-size:16px!important;line-height:22px!important;white-space:nowrap}
+.phone-view #upper .today-tasks-heading>:is(.mobile-task-submit,.checklist-mobile-submit){order:21;width:52px!important;height:42px!important}
+.phone-view #upper .today-focus-priority-strip{display:flex!important;flex-direction:row;align-items:stretch;height:auto!important;max-height:none!important;margin-bottom:8px!important}
+.phone-view #upper .today-focus-priority-strip>*{width:auto!important;height:auto!important;max-height:none!important}
+.phone-view #upper .today-focus-priority-strip>.priority-criterion-strip{flex:1 1 0!important;min-width:0}
+.phone-view #upper .today-focus-priority-strip>.today-priority-button{flex:0 0 92px!important;padding:6px!important;white-space:normal;line-height:1.3}
+.phone-view #upper .priority-criterion-strip :is(.pareto-strip-title,.pareto-strip-title *){display:block!important;-webkit-line-clamp:none!important;max-height:none!important;overflow:visible!important}
+.phone-view #upper .extra-panel-head button:not(.note-btn){padding:0 9px!important}
+.phone-view #upper #bottleneck-panel .extra-panel-head .bottleneck-header-actions{flex:none;gap:5px;width:auto}
+.phone-view #upper #bottleneck-panel .focus-date-row{display:flex;align-items:center;gap:5px;width:auto!important;max-width:none!important;flex:none}
+.phone-view #upper #bottleneck-panel .focus-date-row label{width:auto!important;max-width:none!important;flex:none}
+.phone-view #upper #bottleneck-panel .extra-panel-title{flex:1 0 100%!important}
+.phone-view #upper .bankrow :is(.tasktext,.tasktext *,.taskedit){font-size:16px!important;line-height:22px!important;white-space:normal!important;-webkit-line-clamp:none!important;max-height:none!important}
+.phone-view #upper .bankrow .bank-count{order:7;font-size:12px;flex:none}
+.phone-view #upper .bankrow .catlabel{flex:0 0 auto;max-width:92px;font-size:12px;min-height:28px}
+.phone-view #upper .bankrow .bank-toggle{width:34px;height:42px;font-size:16px}
+.phone-view #upper .bankrow .task-actions{flex:none;width:auto!important;margin:0!important}
+.phone-view #upper .bankrow .bank-toggle-space{display:none}
+.phone-view #upper .task-action-placeholder{display:none!important}
+.phone-view #upper .bankrow .bankname{flex:1 1 0!important;min-width:0!important;font-size:16px!important;line-height:22px!important;white-space:normal!important;-webkit-line-clamp:4!important;max-height:none!important;text-align:left;padding:10px 2px!important}
+.phone-view #upper #bottleneck-panel .extra-panel-head{flex-wrap:wrap!important;gap:6px}
+.phone-view #upper #bottleneck-panel .bottleneck-panel-toggle{margin-left:auto!important}
+.phone-view #upper #bottleneck-panel .extra-panel-resize,.phone-view #upper #bottleneck-panel>.panel-resizer{display:none!important}
+.phone-view #calendar .cal-tools{gap:5px;padding:4px 6px 6px}
+.phone-view #calendar .cal-tools>button,.phone-view #calendar .cal-view button{padding:0 10px;font-size:14px}
+.phone-view #calendar .cal-view button{min-width:40px}
+.phone-view #calendar .cal-tools select[aria-label="정보 밀도"]{display:none!important}
+.phone-view #calendar .cal-tools .cal-hide-completed{font-size:12.5px;gap:3px;padding:0 2px;margin:0;white-space:nowrap}
+.phone-view #calendar .cal-tools-break~button{padding:0 7px;font-size:12.5px}
+.phone-view #toast button{background:var(--cell);color:var(--ink);border:1px solid var(--rule)}
+.phone-view #calendar .cal-month{min-width:0}
+.phone-view #calendar .cal-month-cell{padding:2px}
+.phone-view #calendar .cal-month-event .cal-check,.phone-view #calendar .cal-month-event input[type=checkbox]{display:none!important}
+.phone-view #calendar .cal-label{white-space:nowrap;letter-spacing:-.4px;margin:0 2px;font-size:clamp(12.5px,3.7vw,15px)!important}
+.phone-view #calendar .cal-view button{min-width:34px;padding:0 8px}
+.phone-view .dialog .cal-compact-meta .cal-dialog-times{flex:1 0 210px}
+.phone-view .dialog .cal-compact-meta .cal-dialog-times select{min-width:92px;max-width:none;font-size:16px}
+.phone-view .cal-compact-meta .cal-meta-row{flex-wrap:wrap}
+.phone-view #dialog:focus{outline:none}
+.phone-view #calendar .cal-grid.is-week :is(.cal-event .cal-check,.cal-pomo-button:not(.is-active)){display:none!important}
+.phone-view #calendar .cal-grid.is-week>.cal-axis{position:sticky;left:0;z-index:6;background:var(--surface)}
+.phone-view #calendar .cal-grid.is-week>.cal-day-head:first-child{left:0;z-index:8}
+.phone-view #upper .extra-panel-resizer{display:none!important}
+.phone-view #upper #bank .bankgroup,.phone-view #upper #bank .bank-group,.phone-view #upper #bank .bank-category-head{min-height:46px}
+.phone-view #upper #bank .collapsed-row{min-height:46px;display:flex;align-items:center;gap:8px}
+.phone-view #upper #bank .collapsed-row .catlabel{flex:1;width:auto;max-width:none;font-size:14px;min-height:34px;display:flex;align-items:center}
+.phone-view #upper #bank .collapsed-row .bank-count{font-size:12.5px}
+.phone-view #upper #bank .collapsed-row .bank-toggle{width:38px;height:42px;font-size:16px}
 </style></head><body>
-<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 4.03</span><div id="principles-strip" aria-label="사고 원칙"></div><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="idea-vault-open" title="아이디어 창고 (새 탭)" aria-label="아이디어 창고 열기" hidden>아이디어</button><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><button type="button" id="idea-vault-menu" hidden>아이디어 창고</button><button type="button" id="category-manage">카테고리 편집</button><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
+<header class="topbar"><button type="button" class="brand" id="brand" title="홈 화면으로 이동">2027 LIFE ROADMAP</button><span class="app-version" style="font-size:11px;opacity:.65">PHASE 5.00</span><div id="principles-strip" aria-label="사고 원칙"></div><button type="button" class="nav-icon undo-button" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 6 6v3"/></svg></button><button type="button" class="nav-icon redo-button" title="앞으로 되돌리기 (Ctrl+Y)" aria-label="앞으로 되돌리기" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4m4-4H10a6 6 0 0 0-6 6v3"/></svg></button><button id="format-toolbar-toggle" type="button" aria-controls="sheet-toolbar" aria-expanded="true" title="서식 도구 접기">서식 접기 ▴</button><span id="save-status" class="save-status" role="status" hidden>로컬 저장</span><button type="button" class="nav-icon ai-brief-trigger" id="idea-vault-open" title="아이디어 창고 (새 탭)" aria-label="아이디어 창고 열기" hidden>아이디어</button><button type="button" class="nav-icon ai-brief-trigger" id="ai-brief-open" title="AI 브리핑 복사 · 최신 실행 정보" aria-label="AI 브리핑 복사"><span class="ai-brief-short">AI</span><span class="ai-brief-long">브리핑</span></button><button type="button" class="nav-icon" id="global-search" title="통합 검색 (Ctrl+K)" aria-label="통합 검색"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button><button type="button" class="nav-icon" id="home-toggle" data-nav-key="1" aria-keyshortcuts="1" title="홈 화면" aria-label="홈 화면" aria-pressed="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button><button type="button" class="nav-icon" id="calendar-workspace-toggle" data-nav-key="2" aria-keyshortcuts="2" title="캘린더 열기" aria-label="캘린더 열기" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg></button><button type="button" class="nav-icon" id="focus-toggle" data-nav-key="3" aria-keyshortcuts="3" title="집중 모드" aria-label="집중 모드" aria-pressed="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg></button><button type="button" class="nav-icon" id="producer-open" data-nav-key="4" aria-keyshortcuts="4" title="생산 기록 · 평행세계의 나 (4)" aria-label="생산 기록 및 가상 경쟁자"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v6a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v6m-5 2h10"/></svg></button><button id="theme-toggle" aria-label="다크모드">다크모드</button><button id="home-layout-edit" class="panel-toggle" aria-pressed="false" title="영역 순서와 위치 편집">배치 편집</button><button id="home-layout-reset" class="panel-toggle" hidden title="홈 기본 배치 복원">기본 배치</button><button id="more-toggle" aria-expanded="false" aria-controls="more-menu" title="기타 기능" aria-label="기타 기능">⋯</button><div id="more-menu" class="more-menu" hidden><button type="button" id="idea-vault-menu" hidden>아이디어 창고</button><button type="button" id="category-manage">카테고리 편집</button><div id="mobile-menu-status" role="status" class="mobile-menu-status"></div><button id="undo" title="Ctrl+Z · 최근 변경 실행 취소" disabled>↶ 실행 취소 <small>Ctrl+Z</small></button><button id="redo" title="Ctrl+Y · 되돌린 변경 다시 적용" disabled>↷ 앞으로 되돌리기 <small>Ctrl+Y</small></button><div class="more-separator"></div><button id="backup">백업 다운로드</button><button id="local-recovery">로컬 자동 백업</button><button id="cloud-sync" hidden>클라우드 동기화</button><button id="restore">복원 / 시트 이전</button><button id="sheet-archive" hidden title="이전한 시트의 보관 자료 보기">이전 시트 원본 보기</button><button id="import-tsv">시트 기록 가져오기</button><div class="more-separator"></div><button id="help">사용 안내</button></div></header><button type="button" id="phone-view-return" class="phone-view-return" hidden>모바일 버전으로</button><header id="phone-head" aria-label="모바일 상단"><strong id="phone-title">오늘</strong><span id="phone-date"></span><span class="spacer"></span><button type="button" class="undo-button" aria-label="되돌리기" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 6 6v3"/></svg></button><button type="button" class="redo-button" aria-label="앞으로 되돌리기" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4m4-4H10a6 6 0 0 0-6 6v3"/></svg></button><button type="button" id="phone-search" aria-label="검색"></button></header><button type="button" id="mobile-screen-lock" aria-pressed="false" aria-label="화면 잠금" title="화면 잠금"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0"/></svg></button><div class="sheet-toolbar" id="sheet-toolbar" role="toolbar" aria-label="셀 서식"><span id="selection-label">셀 선택</span><span class="mobile-zoom-controls" role="group" aria-label="본문 확대 축소"><button type="button" id="mobile-zoom-out" aria-label="본문 축소">−</button><button type="button" id="mobile-zoom-fit" aria-label="전체 보기 / 기본 배율" title="전체 보기 / 기본 배율">100%</button><button type="button" id="mobile-zoom-in" aria-label="본문 확대">+</button></span><span class="mobile-zoom-break" aria-hidden="true"></span><button id="fmt-bold" title="굵게 · Ctrl+B"><b>B</b></button><button id="fmt-color-apply" class="palette-trigger" title="글자 색상 선택" aria-expanded="false">글자 <span id="fmt-color-chip" class="palette-chip"></span> ▾</button><button id="fmt-bg-apply" class="palette-trigger" title="셀 배경 색상 선택" aria-expanded="false">배경 <span id="fmt-bg-chip" class="palette-chip"></span> ▾</button><div id="sheet-palette" class="sheet-palette" hidden></div><select id="fmt-size" aria-label="글자 크기"><option value="">크기 자동</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option></select><select id="fmt-align" aria-label="가로 정렬" title="가로 정렬"><option value="" hidden>정렬</option><option value="left">왼쪽 정렬</option><option value="center">가운데 정렬</option><option value="right">오른쪽 정렬</option></select><select id="fmt-vertical" aria-label="세로 정렬"><option value="top">위쪽 정렬</option><option value="middle">세로 가운데</option><option value="bottom">아래쪽 정렬</option></select><button id="fmt-reset" title="기본 서식 복원">서식 지우기</button><button id="daily-merge" title="선택한 연속 DAILY 제목을 하나의 대분류로 병합" hidden>병합</button><button id="daily-unmerge" title="선택한 DAILY 대분류를 개별 항목으로 분리" hidden>병합 해제</button></div><div class="warn" id="warn"></div>
 <div id="mobile-workspace-scroll"><main class="shell" id="shell"><div class="upper" id="upper"><section class="panel" id="road-panel"><header class="panel-head"><span id="road-label">ROADMAP</span><small id="road-sub">삶의 방향</small><span class="spacer"></span><button id="home-calendar-toggle" class="panel-toggle" hidden aria-controls="calendar-panel" aria-expanded="false">캘린더 펼치기 ›</button><button id="focus-road-hide" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="true">접기 ‹</button><button id="home-today-show" class="panel-toggle" hidden title="TODAY 펼치기">TODAY 펼치기 ›</button><button id="home-bank-show" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ›</button></header><div class="panel-body" id="roadmap"></div><section class="extra-panel" id="bottleneck-panel" aria-label="핵심 병목"></section></section><div class="handle" id="resize1" title="가로 너비 조절"></div><section class="panel" id="strategy-panel" hidden aria-label="지금 병목과 도미노"><header class="panel-head"><textarea id="strategy-label" class="strategy-panel-title roadmap-multiline" rows="1" maxlength="80" aria-label="단기 큰 틀 제목 수정" title="클릭하여 제목 수정">단기 큰 틀</textarea><button id="strategy-side-close" class="panel-toggle" hidden aria-label="중단기 큰 틀 접기">접기 ‹</button></header><section class="extra-panel" id="current-situation-panel" hidden aria-label="현재 상황 및 제약조건"></section><div class="panel-body" id="domino-panel" aria-label="도미노 우선순위"></div><section class="extra-panel" id="ai-prompt-panel" hidden aria-label="AI 프롬프트"></section><section id="home-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="일간 체크리스트"></section><section id="home-weekly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="주간 체크리스트"></section><section id="home-monthly-checklist-panel" class="home-dock-module home-checklist-block" hidden aria-label="월간 체크리스트"></section></section><div class="handle" id="strategy-resize" hidden title="가로 너비 조절"></div><section class="panel focus-calendar" id="calendar-panel" hidden><header class="panel-head">CALENDAR <small>시간 계획</small><span class="spacer"></span><button id="focus-road-show" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="workspace-today" class="panel-toggle" hidden aria-expanded="false">TODAY 펼치기 ›</button><button id="workspace-strategy" class="panel-toggle" hidden aria-controls="strategy-panel" aria-expanded="false">중단기 큰 틀 펼치기 ›</button><button id="cal-hide" class="panel-toggle">접기 ‹</button></header><div id="calendar" class="calendar-body"></div></section><div class="handle" id="cal-resize" hidden title="캘린더 너비 조절"></div><section class="panel" id="today-panel"><header class="panel-head"><span id="today-label">TODAY</span><small id="today-sub">오늘의 실행 · 결과물 · 할 일</small><span id="pomodoro-panel-label">포모도로</span><span class="spacer"></span><button id="pomo-resume" class="panel-toggle" hidden title="진행 중인 포모도로 열기">⏱ 포모도로</button><button id="focus-road-show-today" class="panel-toggle" hidden aria-controls="road-panel" aria-expanded="false">‹ 삶의 방향 펼치기</button><button id="cal-show" class="panel-toggle" hidden title="왼쪽 캘린더 펼치기">‹ 캘린더 펼치기</button><button id="workspace-today-hide" class="panel-toggle" hidden title="TODAY 접기">TODAY 접기 ›</button><button id="focus-bank-toggle" class="panel-toggle" hidden aria-expanded="false">창고 펼치기 ›</button><button id="bank-expand" class="panel-toggle" hidden title="누적 할 일 창고 펼치기">창고 펼치기 ‹</button></header><div class="panel-body" id="today"></div><div id="pomodoro" class="panel-body" hidden aria-label="포모도로 타이머"></div><section class="extra-panel" id="producer-panel" aria-label="평행세계의 나"></section></section><div class="handle" id="resize2" title="가로 너비 조절"></div><section class="panel" id="bank-panel"><header class="panel-head"><span id="bank-label">TASK BANK</span><small id="bank-sub">누적 할 일</small><span class="spacer"></span><button id="bank-hide" class="panel-toggle" title="창고 접고 TODAY에 집중">접기 ›</button></header><div class="panel-body" id="bank"></div><section class="extra-panel" id="scratch-panel" aria-label="자유 메모장"></section></section></div><div class="vhandle" id="resizev" title="상하 영역 높이 조절"></div><section class="panel record" id="record-panel"><header class="panel-head"><span id="record-label">DAILY RECORD</span><small>완료한 실행 기록</small><span class="spacer"></span><button id="jump-today">오늘</button><button id="record-prev" title="이전 기간" aria-label="이전 기간">‹</button><button id="record-next" title="다음 기간" aria-label="다음 기간">›</button><label for="record-past">이전</label><select id="record-past" aria-label="이전 표시 일수"></select><label for="record-future">이후</label><select id="record-future" aria-label="이후 표시 일수"></select><span class="daily-structure-controls"><button id="category-edit-record" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-structure-drag" title="제목 드래그로 열 및 대분류 이동" aria-pressed="false">열 이동</button></span><button id="record-wrap" class="daily-icon" title="줄바꿈 · 전체 내용 보기" aria-label="줄바꿈 · 전체 내용 보기" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 11h12a4 4 0 0 1 0 8h-5m3-3-3 3 3 3M4 16h3"/></svg></button><button id="daily-full" class="daily-icon" title="DAILY 전체보기" aria-label="DAILY 전체보기" aria-pressed="false"></button><button id="daily-hide" title="날짜별 기록 접기">접기 ▾</button></header><div class="record-body" id="record"></div></section><div class="daily-collapsed" id="daily-collapsed" hidden><span class="daily-collapsed-label">DAILY RECORD</span><span class="spacer"></span><button id="category-edit-collapsed" title="분류 · 행동 유형 · DAILY 대분류 및 순서 편집">분류 편집</button><button id="daily-toggle" title="날짜별 기록 펼치기" aria-expanded="false">펼치기 ▴</button></div></main></div>
 <aside id="detail-drawer" class="detail-drawer" hidden aria-label="상세 메모"></aside><aside id="mobile-memo-reader" class="detail-drawer" hidden aria-label="읽기 전용 상세 메모"></aside><dialog class="dialog" id="dialog"></dialog><input type="file" id="file" accept="application/json,.json" hidden><div id="toast" class="toast hide" role="status"></div><script>/* Versioned data model. Persistence is injected; replace the adapter for v2 cloud sync. */
 const LifeModel = (()=>{
@@ -4168,7 +4374,7 @@ const M=LifeModel, $=id=>document.getElementById(id), adapter=M.localAdapter();
 installModel(M);
 let homeLayoutEditing=false,homeLayoutDrag=null;let sheetToolbarCollapsed=false;
 try{sheetToolbarCollapsed=localStorage.getItem('life-roadmap:format-toolbar:collapsed')==='1'}catch{}
-let data, persistence=true, selected=M.today(), recordAnchor=selected, recordSelected=selected, timer, dragged=null, bankQuery='', bankDraft='', bankCat='', bankScroll=0, refreshTimer, dragBank=null, undoStack=[], todayDraft='', todayCat='', todayFilterOpen=false;
+let data, persistence=true, selected=M.today(), recordAnchor=selected, recordSelected=selected, timer, dragged=null, bankQuery='', bankDraft='', bankCat='', bankScroll=0, refreshTimer, dragBank=null, undoStack=[], redoStack=[], todayDraft='', todayCat='', todayFilterOpen=false;
 let cloudNewDevice=false;try{const existing=adapter.load();cloudNewDevice=existing===null;data=M.ensureRange(existing||M.ensure(structuredClone(INITIAL_DATA)))}catch(e){data=M.ensureRange(M.fresh());persistence=false;warn('기존 데이터를 읽지 못했습니다. 자동 저장을 중지했습니다. 백업 복원 또는 내보내기로 데이터를 보호하세요.');}
 function warn(t){$('warn').style.display='block';$('warn').textContent=t;}
 function toast(t,undo){const x=$('toast');x.replaceChildren(document.createTextNode(t));if(undo)x.append(b('실행 취소',()=>{run(undo);x.classList.add('hide')}));x.classList.remove('hide');clearTimeout(timer);timer=setTimeout(()=>x.classList.add('hide'),undo?8500:3500)}
@@ -4201,6 +4407,12 @@ function cloudCanonical(v){if(Array.isArray(v))return v.map(cloudCanonical);if(v
 async function cloudDigest(obj){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(obj)));return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')}
 async function cloudLegacyHash(raw){const obj=JSON.parse(raw);delete obj.updatedAt;return cloudDigest(obj)}
 function cloudRecordText(raw){const obj=typeof raw==='string'?JSON.parse(raw):structuredClone(raw);delete obj.updatedAt;if(obj.settings)for(const k of cloudViewKeys)delete obj.settings[k];return JSON.stringify(cloudCanonical(obj))}
+/* Another device's changes arrive as a merge. Undo steps are replayed onto the merged record, so an early tap can still be taken back; a step that no longer fits is dropped. */
+function cloudCarryHistory(old,next){
+ const now=JSON.stringify(cloudCanonical(M.snapshot(next)));
+ const carry=stack=>{const out=[];for(const step of stack.slice(-12).reverse()){try{const was=M.restoreSnapshot(structuredClone(old),step),merged=M.snapshot(M.ensureRange(M.ensure({...structuredClone(next),...cloudMerge(old,was,next)})));if(JSON.stringify(cloudCanonical(merged))!==now)out.push(merged)}catch{break}}return out.reverse()};
+ try{undoStack=carry(undoStack);redoStack=carry(redoStack)}catch{undoStack=[];redoStack=[]}updateUndo()
+}
 async function cloudHash(raw){return cloudDigest(JSON.parse(cloudRecordText(raw)))}
 const cloudBaseKey='life-roadmap:cloud:base:v3';
 async function cloudFindBase(meta){
@@ -4287,7 +4499,7 @@ async function cloudCycle(initial=false,manual=false){
     const applied=cloudPreserveView(next,JSON.parse(cloudState())),appliedRaw=JSON.stringify(applied),appliedHash=await cloudHash(appliedRaw);
     await recoveryWrite(cloudState(),'restore');if(!stable()||!cloudAutoIdle())return;
     const focus=document.activeElement?.getAttribute('aria-label');
-    adapter.save(applied);data=applied;undoStack=[];cloudMark(remote.revision,appliedHash,appliedRaw);cloudFreshRaw=null;clearSheetSelection();renderAll();cloudLabel('저장 완료');
+    adapter.save(applied);cloudCarryHistory(data,applied);data=applied;cloudMark(remote.revision,appliedHash,appliedRaw);cloudFreshRaw=null;clearSheetSelection();renderAll();cloudLabel('저장 완료');
     if(focus==='오늘 할 일 바로 입력'||focus==='새로운 할 일')document.querySelector('textarea[aria-label="'+focus+'"]')?.focus({preventScroll:true});
     return true;
    }
@@ -4312,7 +4524,7 @@ async function cloudCycle(initial=false,manual=false){
   const result=await cloudRequest('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({baseRevision:remote.revision,data:JSON.parse(upload)})});
   if(mergedUpload){
    if(!stable()||!cloudAutoIdle()){cloudBlock();cloudError='병합 저장 중 로컬 기록이 변경되었습니다.';cloudLabel('충돌 · 확인 필요');return}
-   const applied=cloudPreserveView(JSON.parse(upload),JSON.parse(cloudState()));adapter.save(applied);data=applied;undoStack=[];cloudMark(result.revision,uploadHash,upload);clearSheetSelection();renderAll();
+   const applied=cloudPreserveView(JSON.parse(upload),JSON.parse(cloudState()));adapter.save(applied);cloudCarryHistory(data,applied);data=applied;cloudMark(result.revision,uploadHash,upload);clearSheetSelection();renderAll();
   }else{cloudMark(result.revision,hash,before);retry=cloudRecordText(cloudState())!==record}
   cloudFreshRaw=null;cloudLabel('저장 완료');try{ideaChannel?.postMessage('saved')}catch{}return !retry;
  }catch(e){cloudError=e.message||'요청 실패';if(e.status===409){cloudBlock();cloudLabel('충돌 · 재확인')}else cloudLabel('동기화 실패 · 재시도');if(manual||initial)toast(e.message)}
@@ -4345,7 +4557,7 @@ async function cloudPull(){
  await recoveryWrite(before,'restore');
  if(cloudState()!==before)throw Error('불러오는 동안 기록이 바뀌었습니다. 다시 시도하세요.');
  const hash=await cloudHash(JSON.stringify(next));if(cloudState()!==before)throw Error('기록이 변경되었습니다. 다시 시도하세요.');
- adapter.save(next);data=next;undoStack=[];cloudMark(remote.revision,hash);close();if(detailTarget)closeDetail();clearSheetSelection();renderAll();cloudLabel('저장 완료');toast('클라우드 기록을 불러왔습니다.');
+ adapter.save(next);data=next;undoStack=[];redoStack=[];cloudMark(remote.revision,hash);close();if(detailTarget)closeDetail();clearSheetSelection();renderAll();cloudLabel('저장 완료');toast('클라우드 기록을 불러왔습니다.');
  }catch(e){cloudLabel('확인 필요');toast(e.message)}finally{cloudBusy=false}
 }
 async function cloudBackups(){try{const r=await cloudRequest('/api/backups');dialog('클라우드 날짜별 백업',[div('muted','최근 최대 30개 날짜별 마지막 저장본입니다. 다운로드한 파일은 기존 복원 메뉴로 복원할 수 있습니다.'),...r.backups.map(x=>div('recovery-row',span('',x.day+' · 버전 '+x.revision),b('다운로드',async()=>{try{const d=await cloudRequest('/api/backup?day='+encodeURIComponent(x.day));downloadRecovery(JSON.stringify(d,null,2),'life-roadmap-cloud-'+x.day+'.json')}catch(e){toast(e.message)}})))],[])}catch(e){toast(e.message)}}
@@ -4394,9 +4606,18 @@ async function compareCloud(){
 }
 function openCloud(){if(!cloudEnabled)return;dialog('클라우드 동기화',[div('muted','기존 GitHub Pages에서 백업 JSON을 내려받고 이 사이트에서 복원하세요. 기록 비교를 통해 서버와 이 기기의 기록을 확인할 수 있습니다.'),div('','상태: '+cloudStatus+' / 이 기기 버전 '+(cloudMeta?.revision||'미연결')+' / 확인한 서버 버전 '+(cloudRemoteRevision??'미확인')),div('muted','최근 서버 확인: '+(cloudLastCheck?new Date(cloudLastCheck).toLocaleString('ko-KR'):'아직 없음')+(cloudError?' · '+cloudError:'')),div('muted','실제 기록은 자동 저장되며, 앱을 열거나 약 5초마다 최신 기록을 확인합니다. 화면 배치·필터는 기기별로 유지됩니다. 편집 중에는 자동 반영을 보류하고, 양쪽 기록이 다르면 자동 덮어쓰지 않습니다.')],[b('기록 비교 / 충돌 해결',compareCloud,'primary'),b('최초 업로드',()=>{if(!cloudMeta&&confirm('기존 백업을 복원했고 현재 화면의 기록이 맞습니까?'))cloudPush(true)}),b('지금 저장',()=>cloudPush()),b('클라우드 불러오기',cloudPull),b('날짜별 백업',cloudBackups)])}
 function save(){if(persistence)M.detachDailyRecord(data);todayParetoPrune(data);M.calSync(data);M.pruneMemoImages(data);data.updatedAt=new Date().toISOString();if(!persistence){setSaveStatus('자동 저장 중지 · 백업 권장',true);return}try{adapter.save(data);setSaveStatus('로컬 저장 완료');scheduleRecovery();scheduleCloud()}catch(e){persistence=false;warn(e.message?.includes('다른 탭')?e.message:'브라우저 저장이 차단되었거나 용량이 부족합니다. 백업을 내려받으세요.');setSaveStatus('저장 실패',true);}}
-function updateUndo(){const x=$('undo');if(x)x.disabled=!undoStack.length}
-function pushUndo(before){if(JSON.stringify(before)===JSON.stringify(M.snapshot(data)))return;undoStack.push(before);if(undoStack.length>50)undoStack.shift();updateUndo()}
-function undoLast(){finishDetailEdit();if(!undoStack.length){toast('되돌릴 변경이 없습니다.');return}clearTimeout(refreshTimer);M.restoreSnapshot(data,undoStack.pop());M.ensureRange(data);if(data.settings.bankFilter!=='all'&&!cat(data.settings.bankFilter))data.settings.bankFilter='all';save();renderAll();updateUndo();toast('이전 변경으로 되돌렸습니다.')}
+function updateUndo(){for(const n of document.querySelectorAll('#undo,.undo-button'))n.disabled=!undoStack.length;for(const n of document.querySelectorAll('#redo,.redo-button'))n.disabled=!redoStack.length}
+function pushUndo(before){if(JSON.stringify(before)===JSON.stringify(M.snapshot(data)))return;undoStack.push(before);redoStack=[];if(undoStack.length>50)undoStack.shift();updateUndo()}
+/* V5.00: undo and redo share one path. Whatever is being typed is committed first, so the button always takes back the last thing seen. */
+function stepHistory(back){
+ if(document.body.classList.contains('mobile-screen-locked')){toast('화면 잠금 중입니다.');return}
+ const active=document.activeElement;if(active&&active!==document.body&&active.matches?.('input,textarea,select,[contenteditable]')&&!$('dialog').open)active.blur();
+ finishDetailEdit();if(activeFormat)activeFormat.finish();const from=back?undoStack:redoStack,to=back?redoStack:undoStack;
+ if(!from.length){toast(back?'되돌릴 변경이 없습니다.':'앞으로 되돌릴 변경이 없습니다.');return}
+ clearTimeout(refreshTimer);to.push(M.snapshot(data));if(to.length>50)to.shift();M.restoreSnapshot(data,from.pop());M.ensureRange(data);if(data.settings.bankFilter!=='all'&&!cat(data.settings.bankFilter))data.settings.bankFilter='all';save();renderAll();if(detailTarget)try{renderDetail()}catch{closeDetail()}updateUndo();toast(back?'되돌렸습니다.':'다시 적용했습니다.')
+}
+function undoLast(){stepHistory(true)}
+function redoLast(){stepHistory(false)}
 function run(f,{render=true}={}){finishDetailEdit();if(activeFormat)activeFormat.finish();const before=M.snapshot(data);try{f();pushUndo(before);save();if(render)renderAll()}catch(e){M.restoreSnapshot(data,before);toast(e.message)}}
 
 /* V3.18: make free-text controls multiline without changing typed inputs. */
@@ -4416,7 +4637,7 @@ function el(tag,attrs={},...children){
 const b=(text,fn,cls='',attrs={})=>el('button',{class:cls,type:'button',onclick:fn,...attrs},text), div=(cls,...children)=>el('div',{class:cls},...children), span=(cls,t)=>el('span',{class:cls},t), cat=id=>data.categories.find(c=>c.id===id), title=t=>cat(t.category)?.name||'기타';
 function select(options,value,change,attrs={}){const s=el('select',{onchange:e=>change(e.target.value),...attrs},options.map(o=>el('option',{value:o[0]},o[1])));s.value=value;return s}
 function input(value,ph,oninput,attrs={}){return el('input',{value,placeholder:ph,oninput:e=>oninput(e.target.value),...attrs})}
-function dialog(title,body,actions,back=null){const d=$('dialog');resetCalendarPopup(d);d.oncancel=back?e=>{e.preventDefault();back()}:null;d.replaceChildren(el('h2',{},title),...body.filter(node=>node!==null&&node!==undefined),div('dialog-foot',b('닫기',back||(()=>d.close())),...actions));if(!d.open)d.showModal()}
+function dialog(title,body,actions,back=null){const d=$('dialog');resetCalendarPopup(d);d.oncancel=back?e=>{e.preventDefault();back()}:null;d.replaceChildren(el('h2',{},title),...body.filter(node=>node!==null&&node!==undefined),div('dialog-foot',b('닫기',back||(()=>d.close())),...actions));if(!d.open)d.showModal();if(phoneView()&&document.activeElement?.matches('input,textarea')){d.tabIndex=-1;d.focus({preventScroll:true})}}
 function close(){$('dialog').close()}
 function resetCalendarPopup(d){d.classList.remove('cal-anchored');for(const p of ['left','top','width','maxHeight'])d.style[p]='';d._calAnchor=null}
 function anchorCalendarPopup(anchor){if(!anchor)return;const d=$('dialog');const r=anchor.getBoundingClientRect?anchor.getBoundingClientRect():anchor.rect||anchor;const col=anchor.closest?.('.cal-month-cell,.cal-day-head,.cal-track')?.getBoundingClientRect()||anchor.column||r;d._calAnchor={rect:{left:r.left,right:r.right,top:r.top,bottom:r.bottom},column:{left:col.left,right:col.right,top:col.top,bottom:col.bottom}};positionCalendarPopup(d)}
@@ -5041,6 +5262,7 @@ function renderRoad(){
  const life=vision('vision'),day=vision('idealDay'),ultimate=lifeVisionPanel();life.id='road-vision';day.id='road-ideal-day';ultimate.id='road-ultimate';life.classList.add('road-section-4');day.classList.add('road-section-5');
  // Only replace the roadmap's own cells; other blocks may be docked inside this column.
  for(const id of M.homeRoadBlocks)$(id)?.remove();
+ {const heads=[...grid.children].filter(n=>n.classList.contains('grouphead')&&!n.classList.contains('common')),goals=[...grid.children].slice(heads.length,heads.length+main.length);heads.forEach((n,i)=>n.style.setProperty('--phone-order',String(i*100)));goals.forEach((n,i)=>n.style.setProperty('--phone-order',String(i%3*100+Math.floor(i/3)+1)));[...grid.children].slice(heads.length+main.length).forEach((n,i)=>n.style.setProperty('--phone-order',String(1000+i)))}
  grid.style.setProperty('--road-rows','max-content '+'auto '.repeat(Math.max(1,Math.ceil(main.length/3)))+'max-content '+'auto '.repeat(Math.max(1,Math.ceil(common.length/3))));
  const content=homeRoadContent();content.append(ultimate,grid,life,day);
  placeHomeModules(M.workspaceLayout(data.settings));decorateHomeLayout();
@@ -7274,10 +7496,10 @@ function bindTimeGridRange(track,{lo=0,hi=1440,minuteHeight,step=5,clickMinutes=
   if(active||e.isPrimary===false||e.button!==0||e.target!==track||!enabled()||document.body.classList.contains('mobile-screen-locked'))return;
   e.preventDefault();
   const label=span('time-grid-selection-label',''),mark=el('div',{class:'cal-selection time-grid-selection','aria-hidden':'true'},label);
-  track.append(mark);active={id:e.pointerId,y:e.clientY,anchor:snap(e),moved:false,mark,label};paint(e);
+  track.append(mark);active={id:e.pointerId,x:e.clientX,y:e.clientY,anchor:snap(e),moved:false,mark,label};paint(e);
   try{track.setPointerCapture(e.pointerId)}catch{clear(false)}
  });
- track.addEventListener('pointermove',e=>{if(active?.id===e.pointerId)paint(e)});
+ track.addEventListener('pointermove',e=>{if(active?.id!==e.pointerId)return;if(e.pointerType==='touch'){if(Math.hypot(e.clientX-(active.x??e.clientX),e.clientY-active.y)>8)clear();return}paint(e)});
  track.addEventListener('pointerup',e=>{
   const a=active;if(!a||a.id!==e.pointerId)return;
   paint(e,true);const range=a.range,anchor={rect:a.mark.getBoundingClientRect(),column:track.getBoundingClientRect()},submit=a.moved||clickMinutes>0;
@@ -7337,11 +7559,13 @@ function calendarClearAction(){
 }
 function renderCalendar(){
  const root=$('calendar');if(!M.workspaceLayout(data.settings).calendar)return;const prior=root.querySelector('.cal-scroll'),oldHour=CAL_HOUR,oldScroll=prior?.scrollTop||0,view=data.settings.calView,today=M.today(),same=calRenderedView===view&&calRenderedDate===selected;const hours=calVisibleHours(),cropped=hours.to-hours.from<24;CAL_HOUR=M.calendarHour(data.settings.calDensity,prior?.clientHeight||Math.max(0,root.clientHeight-48),cropped?hours.to-hours.from:0,(prior?.querySelector('.cal-day-head')?.offsetHeight||62)+2);root.style.setProperty('--cal-hour',CAL_HOUR+'px');root.style.setProperty('--cal-now-width',calNowWidth()+'px');root.style.setProperty('--cal-from',String(hours.from));root.style.setProperty('--cal-rest',String(24-hours.to));root.classList.toggle('cal-cropped',cropped);
- const tools=div('cal-tools',b('오늘',()=>setDate(M.today()),'cal-go-today',{'aria-label':'오늘 날짜로 이동','title':'오늘 날짜로 이동','aria-pressed':String(selected===today)}),b('‹',()=>calNav(-1)),b('›',()=>calNav(1)),span('cal-label',view==='month'?selected.slice(0,4)+'년 '+Number(selected.slice(5,7))+'월':view==='week'?calDateLabel(M.calWeek(selected))+' ~ '+M.shift(M.calWeek(selected),6).slice(5).replace('-','/'):calDateLabel(selected)),div('cal-view',...[['day','일 Q','Q'],['week','주 W','W'],['month','월 E','E']].map(([v,t,key])=>b(t,()=>calView(v),'',{'aria-pressed':String(view===v),'aria-keyshortcuts':key,title:t}))),div('cal-tools-break'),b('+ 일정',ev=>calDialog({anchor:ev.currentTarget})),b('시간표',timetableDialog,'',{'aria-label':'주간 시간표 편집',title:'요일별 반복 시간표 편집'}),calendarHideCompletedControl(),calendarHideTimetableControl(),view==='month'?null:b(calHoursLabel(),calHoursDialog,'cal-hours-button',{title:'보이는 시간 범위 · 현재 시간 선 굵기 설정','aria-label':'캘린더 표시 설정'}),view==='month'?null:select([['auto','화면 자동 맞춤'],['wide','넓게'],['compact','좁게']],data.settings.calDensity,v=>{data.settings.calDensity=v;save();renderCalendar()},{'aria-label':'정보 밀도',title:'정보 밀도: 좁게는 더 많은 시간, 넓게는 더 큰 일정'}),b('캘린더 비우기',calendarClearAction,'cal-clear-date',{'aria-label':'캘린더 비우기',title:'선택한 날짜의 일정만 비우기',disabled:!persistence}));
+ const tools=div('cal-tools',b('오늘',()=>setDate(M.today()),'cal-go-today',{'aria-label':'오늘 날짜로 이동','title':'오늘 날짜로 이동','aria-pressed':String(selected===today)}),b('‹',()=>calNav(-1)),b('›',()=>calNav(1)),span('cal-label',view==='month'?selected.slice(0,4)+'년 '+Number(selected.slice(5,7))+'월':view==='week'?(phoneView()?M.calWeek(selected).slice(5).replace('-','/'):calDateLabel(M.calWeek(selected)))+' ~ '+M.shift(M.calWeek(selected),6).slice(5).replace('-','/'):calDateLabel(selected)),div('cal-view',...[['day','일 Q','Q'],['week','주 W','W'],['month','월 E','E']].map(([v,t,key])=>b(phoneView()?t.slice(0,1):t,()=>calView(v),'',{'aria-pressed':String(view===v),'aria-keyshortcuts':key,title:t}))),div('cal-tools-break'),b('+ 일정',ev=>calDialog({anchor:ev.currentTarget})),b('시간표',timetableDialog,'',{'aria-label':'주간 시간표 편집',title:'요일별 반복 시간표 편집'}),calendarHideCompletedControl(),calendarHideTimetableControl(),view==='month'?null:b(calHoursLabel(),calHoursDialog,'cal-hours-button',{title:'보이는 시간 범위 · 현재 시간 선 굵기 설정','aria-label':'캘린더 표시 설정'}),view==='month'?null:select([['auto','화면 자동 맞춤'],['wide','넓게'],['compact','좁게']],data.settings.calDensity,v=>{data.settings.calDensity=v;save();renderCalendar()},{'aria-label':'정보 밀도',title:'정보 밀도: 좁게는 더 많은 시간, 넓게는 더 큰 일정'}),b('캘린더 비우기',calendarClearAction,'cal-clear-date',{'aria-label':'캘린더 비우기',title:'선택한 날짜의 일정만 비우기',disabled:!persistence}));
  const scroll=div('cal-scroll'),weekdays=['일','월','화','수','목','금','토'];
  if(view==='month'){const first=selected.slice(0,7)+'-01',begin=M.calWeek(first),[y,m]=selected.split('-').map(Number),count=Math.ceil((new Date(y,m,0).getDate()+new Date(first+'T12:00:00').getDay())/7)*7,grid=div('cal-month');for(const [i,wd] of weekdays.entries())grid.append(div('cal-month-head'+(i===0?' cal-day-kind-sunday':i===6?' cal-day-kind-saturday':''),wd));for(let i=0;i<count;i++){const date=M.shift(begin,i),cell=div('cal-month-cell cal-day-kind-'+M.krDayKind(date)+(date.slice(0,7)!==selected.slice(0,7)?' outside':'')+(date===selected?' selected':'')+calendarDateClass(date,today));const openDay=()=>{data.settings.calView='day';save();setDate(date)};const add=el('button',{class:'cal-month-top cal-month-add',type:'button',title:date+' 일정 추가','aria-label':date+' 일정 추가'},el('span',{class:'cal-month-date','aria-current':date===today?'date':null},String(Number(date.slice(8)))),M.krHolidays[date]?el('span',{class:'cal-holiday-name',title:M.krHolidays[date]},M.krHolidays[date]):null,el('span',{class:'cal-month-plus','aria-hidden':'true'},'+'));add.addEventListener('click',ev=>{ev.stopPropagation();calDialog({date,allDay:true,anchor:add})});cell.append(add);calDrop(add,date,null,'allDay');add.addEventListener('dragover',ev=>{if(ev.defaultPrevented){ev.stopPropagation();cell.classList.remove('drop-target')}});add.title=date+' 일정 추가 · 일정 드래그 시 종일 일정으로 변경';cell.addEventListener('click',ev=>{if(ev.target===cell)openDay()});calDrop(cell,date,null,'month');cell.addEventListener('dragover',ev=>{if(ev.defaultPrevented&&!add.contains(ev.target))add.classList.remove('drop-target')});for(const v of calendarEventsForDate(date).sort((a,b)=>Number(b.allDay)-Number(a.allDay)||a.start-b.start))cell.append(calendarChip(v));grid.append(cell)}scroll.append(grid)}
- else{const dates=view==='day'?[selected]:Array.from({length:7},(_,i)=>M.shift(M.calWeek(selected),i)),grid=div('cal-grid');grid.style.gridTemplateColumns='43px repeat('+dates.length+',minmax(0,1fr))';if(view==='week')grid.style.minWidth='520px';grid.append(div('cal-day-head',div('cal-date-label','시간'),div('cal-all-day cal-all-day-label','종일')));for(const date of dates){const label=el('button',{class:'cal-date-label',type:'button',style:{border:'0',background:'transparent',color:'inherit',padding:'0'},title:date===today?'오늘 · 종일 일정 추가':'종일 일정 추가','aria-current':date===today?'date':null},span('cal-weekday-name',weekdays[new Date(date+'T12:00:00').getDay()]),span('cal-day-number',String(Number(date.slice(8)))));label.onclick=()=>calDialog({date,allDay:true,anchor:label});const head=div('cal-day-head cal-day-kind-'+M.krDayKind(date)+(date===selected?' selected':'')+calendarDateClass(date,today),label,calAllDay(date));grid.append(head)}const axis=div('cal-axis');for(let h=1;h<24;h++){const n=span('cal-hour',String(h).padStart(2,'0')+':00');n.style.top=h*CAL_HOUR+'px';if(cropped&&h===hours.from)n.classList.add('is-first');if(cropped&&h===hours.to)n.classList.add('is-last');axis.append(n)}grid.append(axis);for(const date of dates)grid.append(calTrack(date));scroll.append(grid)}
- root.replaceChildren(tools,scroll);if(homeLayoutEditing)decorateHomeLayout();timetableRefresh();calRenderedView=view;calRenderedDate=selected;scroll.scrollTop=same?(view==='month'?oldScroll:oldScroll/oldHour*CAL_HOUR):view==='month'?0:Math.max(0,6-hours.from)*CAL_HOUR
+ else{const dates=view==='day'?[selected]:Array.from({length:7},(_,i)=>M.shift(M.calWeek(selected),i)),grid=div('cal-grid is-'+view);grid.style.gridTemplateColumns='43px repeat('+dates.length+',minmax(0,1fr))';if(view==='week')grid.style.minWidth=phoneView()?'780px':'520px';grid.append(div('cal-day-head',div('cal-date-label','시간'),div('cal-all-day cal-all-day-label','종일')));for(const date of dates){const label=el('button',{class:'cal-date-label',type:'button',style:{border:'0',background:'transparent',color:'inherit',padding:'0'},title:date===today?'오늘 · 종일 일정 추가':'종일 일정 추가','aria-current':date===today?'date':null},span('cal-weekday-name',weekdays[new Date(date+'T12:00:00').getDay()]),span('cal-day-number',String(Number(date.slice(8)))));label.onclick=()=>calDialog({date,allDay:true,anchor:label});const head=div('cal-day-head cal-day-kind-'+M.krDayKind(date)+(date===selected?' selected':'')+calendarDateClass(date,today),label,calAllDay(date));grid.append(head)}const axis=div('cal-axis');for(let h=1;h<24;h++){const n=span('cal-hour',String(h).padStart(2,'0')+':00');n.style.top=h*CAL_HOUR+'px';if(cropped&&h===hours.from)n.classList.add('is-first');if(cropped&&h===hours.to)n.classList.add('is-last');axis.append(n)}grid.append(axis);for(const date of dates)grid.append(calTrack(date));scroll.append(grid)}
+ root.replaceChildren(tools,scroll);if(homeLayoutEditing)decorateHomeLayout();timetableRefresh();calRenderedView=view;calRenderedDate=selected;scroll.scrollTop=same?(view==='month'?oldScroll:oldScroll/oldHour*CAL_HOUR):view==='month'?0:Math.max(0,6-hours.from)*CAL_HOUR;
+ if(view==='week'&&phoneView())scroll.scrollLeft=same?prior?.phoneLeft||0:Math.max(0,new Date(selected+'T12:00:00').getDay()-1)*105;
+ scroll.phoneLeft=scroll.scrollLeft;scroll.addEventListener('scroll',()=>{if(scroll.isConnected)scroll.phoneLeft=scroll.scrollLeft},{passive:true})
 }
 
 /* V2.85 home docking: layout-only preferences; actual task/record nodes are never duplicated. */
@@ -7403,6 +7627,17 @@ function todayPairContentHeight(node){
  }
  return Math.ceil(bottom+px(cs.paddingBottom)+px(cs.borderBottomWidth))
 }
+/* V5.00: phone version. One tab shows one area at full width. The tab is a view of this device only: it overrides the layout
+   that is drawn, never the saved panel settings, so the PC screen is untouched. '모바일/PC 버전' is remembered per device. */
+const PHONE_VIEW_KEY='life-roadmap:device-view:local',PHONE_TABS={today:['오늘','today-panel'],calendar:['캘린더','calendar-panel'],strategy:['중단기','strategy-panel'],road:['삶의 방향','road-panel'],bank:['창고','bank-panel'],record:['기록','record-panel']};
+const phoneDevice=Math.min(screen.width||innerWidth,screen.height||innerHeight)<=800&&matchMedia('(pointer:coarse)').matches,phoneMedia=matchMedia('(max-width:800px)');
+let phoneChoice='mobile';try{if(localStorage.getItem(PHONE_VIEW_KEY)==='pc')phoneChoice='pc'}catch{}
+let phoneTab='today',phoneCalendarOpened=false;
+function phoneView(){return phoneChoice==='mobile'&&phoneMedia.matches}
+function applyViewport(){const meta=document.querySelector('meta[name=viewport]');if(meta)meta.content=phoneDevice&&phoneChoice==='pc'?'width=1280':'width=device-width, initial-scale=1, viewport-fit=cover'}
+applyViewport();
+{const base=M.workspaceLayout;M.workspaceLayout=s=>{if(!phoneView()||s!==data?.settings)return base(s);const t=phoneTab;if(t==='record')return base({...s,dailyFull:true});return {workspace:false,focus:true,full:true,calendar:t==='calendar',today:t==='today',bank:t==='bank',daily:false,road:t==='road',strategy:false,strategyPane:t==='strategy'}}}
+for(const name of ['goHome','goCalendarWorkspace','goFocusWorkspace','goTodayFocus']){const base=M[name];M[name]=s=>phoneView()&&s===data?.settings?s:base(s)}
 /* V3.91: the home screen shows the same lists as focus mode on any screen wider than a phone. */
 const listModeWide=matchMedia('(min-width:801px)');listModeWide.addEventListener?.('change',()=>{const shell=$('shell');shell.classList.toggle('list-mode',shell.classList.contains('focus-only')||listModeWide.matches);scheduleTodayPairFit();scheduleDividers()});
 let todayPairFitFrame=0,todayPairFitObserver=null,todayPairObserved=null;
@@ -7588,7 +7823,7 @@ function applySize(){
  const homeCal=$('home-calendar-toggle');homeCal.hidden=!home;homeCal.textContent=calOpen?'캘린더 접기 ‹':'캘린더 펼치기 ›';homeCal.setAttribute('aria-expanded',String(home&&calOpen));
  $('focus-road-hide').hidden=!focus||!l.road;$('focus-road-show').hidden=!focus||l.road||!calOpen;$('focus-road-show-today').hidden=!focus||l.road||calOpen||!l.today;
  $('upper').hidden=!!l.dailyFull;$('record-panel').hidden=dailyHidden;$('resizev').hidden=dailyHidden||!!l.dailyFull;updateSheetToolbar(l);$('shell').classList.toggle('daily-full',!!l.dailyFull);const fullButton=$('daily-full');fullButton.setAttribute('aria-pressed',String(!!l.dailyFull));fullButton.title=l.dailyFull?'DAILY 전체보기 종료':'DAILY 전체보기';fullButton.setAttribute('aria-label',fullButton.title);fullButton.innerHTML=l.dailyFull?dailyCollapseIcon:dailyExpandIcon;
- $('shell').classList.toggle('full-upper',dailyHidden);$('shell').classList.toggle('focus-only',l.full);$('shell').classList.toggle('list-mode',l.full||listModeWide.matches);$('shell').classList.toggle('calendar-workspace',workspace);
+ $('shell').classList.toggle('full-upper',dailyHidden);$('shell').classList.toggle('focus-only',l.full);$('shell').classList.toggle('list-mode',l.full||listModeWide.matches);$('shell').classList.toggle('calendar-workspace',workspace);syncPhoneView();
  const upperShare=Math.max(25,Math.min(78,data.settings.upperHeight||57));
  $('shell').classList.toggle('mobile-road-flow',l.road&&!l.full&&!l.dailyFull&&!desktopRoadMode());
  $('shell').style.setProperty('--mobile-upper-share',String(upperShare/100));
@@ -7692,8 +7927,8 @@ $('daily-toggle').onclick=toggleDaily;$('daily-hide').onclick=toggleDaily;
 function searchJump(r,destination){
  panelFull=null;
  close();if(detailTarget)closeDetail();clearSheetSelection();
- if(destination==='calendar'&&r.eventId){const v=data.calendarEvents.find(x=>x.id===r.eventId);if(!v){toast('일정을 찾을 수 없습니다.');return}M.goHome(data.settings);data.settings.calendarWorkspace=true;data.settings.calView='day';selected=v.date;save();renderAll();calDialog({id:v.id});return}
- M.goHome(data.settings);
+ if(destination==='calendar'&&r.eventId){const v=data.calendarEvents.find(x=>x.id===r.eventId);if(!v){toast('일정을 찾을 수 없습니다.');return}M.goHome(data.settings);if(phoneView())setPhoneTab('calendar',false);else data.settings.calendarWorkspace=true;data.settings.calView='day';selected=v.date;save();renderAll();calDialog({id:v.id});return}
+ M.goHome(data.settings);if(phoneView())setPhoneTab(destination==='bank'?'bank':destination==='daily'||r.kind==='daily'?'record':destination==='today'?'today':/^domino:|^focus-/.test(r.cellKey||'')?'strategy':destination==='memo'?phoneTab:'road',false);
  if(destination==='bank')data.settings.bankHidden=false;
  if(destination==='daily'||r.kind==='daily')data.settings.dailyHidden=false;
  if(r.date){if(destination==='daily'||r.kind==='daily'){recordSelected=r.date;recordAnchor=r.date}else if(destination==='today')selected=r.date}
@@ -9452,7 +9687,7 @@ try{const v=Number(localStorage.getItem(DIVIDER_KEY));if(v>.05&&v<.95)dividerAt=
 function dividerSave(){try{if(dividerAt==null)localStorage.removeItem(DIVIDER_KEY);else localStorage.setItem(DIVIDER_KEY,String(dividerAt))}catch{}}
 function dividerScale(){const p=$('today-panel');return p.getBoundingClientRect().width/p.offsetWidth||1}
 function fitChecklistDividers(){
- const panel=$('today-panel');if(!panel.closest('.shell.list-mode')||!panel.offsetWidth)return;dividerInk??=document.createElement('canvas').getContext('2d');
+ const panel=$('today-panel');if(phoneView()||!panel.closest('.shell.list-mode')||!panel.offsetWidth)return;dividerInk??=document.createElement('canvas').getContext('2d');
  const base=panel.getBoundingClientRect().left,k=dividerScale(),lists=[];
  for(const rows of panel.querySelectorAll('.checklist-rows')){
   const oneLine=Number(panel.dataset.pack)>=2,list=[...rows.querySelectorAll(':scope>.checklist-row')].filter(x=>x.offsetWidth&&x.querySelector(':scope>.checklist-detail'));if(!list.length)continue;let need=0,room=0,left=0,gap=0;
@@ -9469,13 +9704,13 @@ function fitChecklistDividers(){
 /* Focus mode: pack the TODAY column just enough to show every list at once. Text size never changes. */
 function settleDividers(){for(let i=0;i<3&&fitChecklistDividers();i++);}
 function fitTodayDensity(){
- const panel=$('today-panel');if(!panel.closest('.shell.list-mode')||panel.classList.contains('pomodoro-open')){panel.removeAttribute('data-pack');return}
+ const panel=$('today-panel');if(phoneView()||!panel.closest('.shell.list-mode')||panel.classList.contains('pomodoro-open')){panel.removeAttribute('data-pack');return}
  if(!panel.clientHeight)return;
  if(panel.contains(document.activeElement)&&document.activeElement.matches('.checklist-row textarea,.checklist-row input')){settleDividers();return}
  const top=panel.scrollTop;for(const level of ['0','1','2','3','4','5']){panel.dataset.pack=level;settleDividers();if(panel.scrollHeight<=panel.clientHeight+1)break}panel.scrollTop=top
 }
 function scheduleDividers(){if(!dividerFrame)dividerFrame=requestAnimationFrame(()=>{dividerFrame=0;fitTodayDensity()})}
-function dividerNear(e){const hit=e.target===$('today-panel')?document.elementFromPoint(e.clientX,e.clientY):e.target,row=hit?.closest?.('.shell.list-mode #today-panel .checklist-row'),cell=row?.querySelector(':scope>.checklist-detail');if(!cell)return null;const r=cell.getBoundingClientRect(),name=row.querySelector('.weekly-action-field,.checklist-title').getBoundingClientRect();return r.top<name.bottom&&Math.abs(e.clientX-r.left)<=5?row:null}
+function dividerNear(e){if(phoneView())return null;const hit=e.target===$('today-panel')?document.elementFromPoint(e.clientX,e.clientY):e.target,row=hit?.closest?.('.shell.list-mode #today-panel .checklist-row'),cell=row?.querySelector(':scope>.checklist-detail');if(!cell)return null;const r=cell.getBoundingClientRect(),name=row.querySelector('.weekly-action-field,.checklist-title').getBoundingClientRect();return r.top<name.bottom&&Math.abs(e.clientX-r.left)<=5?row:null}
 function dividerStart(e){
  if(e.button!==0||e.isPrimary===false)return;const handle=e.target.closest?.('.checklist-divider');if(!handle&&!dividerNear(e))return;
  e.preventDefault();e.stopPropagation();document.activeElement?.blur?.();dividerDrag=e.pointerId;document.body.classList.add('divider-dragging');try{$('today-panel').setPointerCapture(e.pointerId)}catch{}
@@ -10648,7 +10883,7 @@ $('record-past').onchange=e=>run(()=>{data.settings.recordPast=Number(e.target.v
 $('record-future').onchange=e=>run(()=>{data.settings.recordFuture=Number(e.target.value);recordAnchor=recordSelected});
 $('local-recovery').onclick=showRecovery;
 $('cloud-sync').hidden=!cloudEnabled;$('cloud-sync').onclick=openCloud;if(cloudEnabled)cloudLabel(cloudBlocked?'충돌 · 확인 필요':cloudMeta?'연결됨':'미연결');
-$('backup').onclick=()=>{finishDetailEdit();if(activeFormat)activeFormat.finish();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:`life-roadmap-${M.today()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('백업 다운로드를 요청했습니다.')};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const parsed=JSON.parse(await f.text());if(parsed?.kind==='life-roadmap-daily-patch'){const preview=structuredClone(data),p=M.mergeDailyPatch(preview,parsed);if(p.duplicate){toast('이미 이전한 기록입니다.');return}dialog('시트 일일 기록 및 상세 메모 이전',[div('',p.added+'개 새 실행 기록 · '+p.existing+'개 기존 일치 항목 · '+p.notes+'개 새 메모'),div('muted','현재 기록은 덮어쓰지 않습니다. 원본 셀의 줄바꿈을 유지하여 DAILY RECORD에 추가합니다. TODAY 할 일은 생성하지 않으며 메모는 기록 셀 또는 분류/로드맵 셀에 추가됩니다.')],[b('가져오기',()=>run(()=>{M.mergeDailyPatch(data,parsed);M.ensureRange(data);if(parsed.entries.length){recordSelected=parsed.entries[0].date;recordAnchor=recordSelected}close();toast('일일 기록 및 메모 이전 완료')}),'primary')]);return}if(parsed?.kind==='life-roadmap-sheet-import'){const preview=structuredClone(data),p=M.mergeSheet(preview,parsed);if(p.duplicate){toast('이미 이전한 시트입니다.');return}dialog('기존 시트 데이터 이전',[div('',p.goals+'개 빈 목표 채우기 · '+p.cells+'개 날짜별 기록 가져오기'),div('muted','이미 작성한 목표와 할 일은 유지합니다. 날짜별 기록은 일반 메모로 합치며, 만다라트 및 날짜 없는 기록은 시트 원본에 보존합니다.'),div('muted','기존 데이터는 자동으로 덮어쓰지 않습니다. Ctrl+Z로 이전을 취소할 수 있습니다.')],[b('가져오기',()=>run(()=>{M.mergeSheet(data,parsed);M.ensureRange(data);close();toast('시트 이전 완료')}),'primary')]);return}const next=M.ensureRange(M.ensure(parsed));dialog('백업 복원',[div('',`${next.tasks.length}개 할 일 · ${next.executions.length}개 실행 기록 · ${Object.keys(next.notes).length}일 자유 기록`),div('muted','현재 데이터를 교체합니다. 필요하면 먼저 백업 버튼으로 저장하세요.')],[b('현재 데이터 교체',async()=>{const btn=document.activeElement;if(btn?.disabled)return;if(btn)btn.disabled=true;try{finishDetailEdit();if(activeFormat)activeFormat.finish();const previous=localStorage.getItem('life-roadmap:v1');if(previous){try{await recoveryWrite(previous,'restore')}catch{if(!confirm('복원 전 자동 백업에 실패했습니다. 수동 백업을 먼저 저장하지 않았다면 취소하세요. 계속 복원할까요?'))return}}adapter.save(next);closeDetail();data=next;undoStack=[];persistence=true;$('warn').style.display='none';close();save();renderAll();toast('복원 완료')}catch(err){toast('복원 실패: '+err.message)}finally{if(btn)btn.disabled=false}},'primary')])}catch(err){toast(err.message)}};
+$('backup').onclick=()=>{finishDetailEdit();if(activeFormat)activeFormat.finish();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a',{href:url,download:`life-roadmap-${M.today()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('백업 다운로드를 요청했습니다.')};$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const parsed=JSON.parse(await f.text());if(parsed?.kind==='life-roadmap-daily-patch'){const preview=structuredClone(data),p=M.mergeDailyPatch(preview,parsed);if(p.duplicate){toast('이미 이전한 기록입니다.');return}dialog('시트 일일 기록 및 상세 메모 이전',[div('',p.added+'개 새 실행 기록 · '+p.existing+'개 기존 일치 항목 · '+p.notes+'개 새 메모'),div('muted','현재 기록은 덮어쓰지 않습니다. 원본 셀의 줄바꿈을 유지하여 DAILY RECORD에 추가합니다. TODAY 할 일은 생성하지 않으며 메모는 기록 셀 또는 분류/로드맵 셀에 추가됩니다.')],[b('가져오기',()=>run(()=>{M.mergeDailyPatch(data,parsed);M.ensureRange(data);if(parsed.entries.length){recordSelected=parsed.entries[0].date;recordAnchor=recordSelected}close();toast('일일 기록 및 메모 이전 완료')}),'primary')]);return}if(parsed?.kind==='life-roadmap-sheet-import'){const preview=structuredClone(data),p=M.mergeSheet(preview,parsed);if(p.duplicate){toast('이미 이전한 시트입니다.');return}dialog('기존 시트 데이터 이전',[div('',p.goals+'개 빈 목표 채우기 · '+p.cells+'개 날짜별 기록 가져오기'),div('muted','이미 작성한 목표와 할 일은 유지합니다. 날짜별 기록은 일반 메모로 합치며, 만다라트 및 날짜 없는 기록은 시트 원본에 보존합니다.'),div('muted','기존 데이터는 자동으로 덮어쓰지 않습니다. Ctrl+Z로 이전을 취소할 수 있습니다.')],[b('가져오기',()=>run(()=>{M.mergeSheet(data,parsed);M.ensureRange(data);close();toast('시트 이전 완료')}),'primary')]);return}const next=M.ensureRange(M.ensure(parsed));dialog('백업 복원',[div('',`${next.tasks.length}개 할 일 · ${next.executions.length}개 실행 기록 · ${Object.keys(next.notes).length}일 자유 기록`),div('muted','현재 데이터를 교체합니다. 필요하면 먼저 백업 버튼으로 저장하세요.')],[b('현재 데이터 교체',async()=>{const btn=document.activeElement;if(btn?.disabled)return;if(btn)btn.disabled=true;try{finishDetailEdit();if(activeFormat)activeFormat.finish();const previous=localStorage.getItem('life-roadmap:v1');if(previous){try{await recoveryWrite(previous,'restore')}catch{if(!confirm('복원 전 자동 백업에 실패했습니다. 수동 백업을 먼저 저장하지 않았다면 취소하세요. 계속 복원할까요?'))return}}adapter.save(next);closeDetail();data=next;undoStack=[];redoStack=[];persistence=true;$('warn').style.display='none';close();save();renderAll();toast('복원 완료')}catch(err){toast('복원 실패: '+err.message)}finally{if(btn)btn.disabled=false}},'primary')])}catch(err){toast(err.message)}};
 $('import-tsv').onclick=()=>{const ta=el('textarea',{rows:8,placeholder:'로드맵 시트 A13:S… 범위를 복사하여 붙여넣기'});dialog('기존 스프레드시트 기록 가져오기',[div('muted','날짜 열(A)부터 회고 열(S)까지 복사하세요. 과거 기록은 자유 메모로 가져오며, 자동으로 할 일이나 완료 기록으로 판단하지 않습니다. 원본 시트는 수정하지 않습니다.'),ta],[b('가져오기',()=>run(()=>{const next=structuredClone(data);const res=M.importTSV(next,ta.value);if(!res.count)throw Error('가져올 날짜별 기록이 없습니다.');data=next;close();toast(`${res.count}개 기록 반영 · 날짜 없는 행 ${res.skipped}개 제외`)}),'primary')])};
 $('help').onclick=()=>dialog('1차 사용 안내',[div('', '1. 셀은 한 번 클릭하여 선택하고 방향키로 이동합니다. Enter/F2 또는 더블클릭으로 편집하며 Enter로 저장, Alt+Enter 또는 Shift+Enter로 줄바꿈, Esc로 취소합니다. 선택한 셀에서 복사/붙여넣기 및 상단 서식 도구를 사용하세요. 셀을 드래그하거나 Shift+클릭하면 여러 셀의 서식을 함께 수정할 수 있습니다.'),div('', '2. 오른쪽 창고에서 텍스트를 직접 수정하고 내용·버튼 이외의 행 영역을 드래그하여 같은 분류 내 정렬 또는 TODAY 이동을 합니다. ← 버튼도 사용할 수 있습니다.'),div('', '3. 중앙의 내용·버튼 이외 행 영역을 드래그하거나 ↑↓로 정렬합니다. 분류 필터와 직접 정렬 / 분류 순서 선택, 바로 입력을 사용할 수 있습니다. 문장은 직접 수정하고 체크박스로 완료/해제합니다. × 또는 빈 내용 저장으로 삭제할 수 있습니다. 최대 줄 수를 설정할 수 있습니다.'),div('', '4. 하단 셀과 항목·그룹 제목을 선택하고 Enter로 편집합니다. 셀 표시를 줄바꿈 · 전체로 바꾸면 날짜 행 높이가 내용에 따라 늘어납니다. 어제 미완료 이월 버튼으로 전날의 미완료 할 일만 오늘로 이동할 수 있습니다. 직접 입력은 한 줄에 할 일 하나, 외부에서 여러 줄을 붙여넣으면 한 할 일로 저장합니다. # 다음에 공백을 붙이면 일반 메모입니다. Enter 또는 다른 곳 클릭으로 저장, Alt+Enter로 줄바꿈, Esc로 취소합니다. 선택 상태와 편집 중 복사·붙여넣기가 가능합니다. 완료 상태는 중앙과 하단에 동시에 반영됩니다.'),div('', '5. 할 일 옆 ▤ 버튼으로 공유 상세 메모를 열고, 셀 선택 후 Shift+F2로 셀 자체의 상세 메모를 엽니다. 메모 본문에 바로 입력하고 Enter로 줄바꿈합니다. 참고 링크 입력칸에 URL을 추가할 수 있습니다. 바깥 클릭, Esc 또는 같은 메모 버튼으로 닫고 왼쪽 테두리를 드래그하여 너비를 조절합니다. 상하/좌우 구분선을 끌어 화면 크기를 조절합니다. Ctrl+Z 또는 상단 ⋯ 메뉴의 실행 취소로 최근 변경을 되돌립니다. 편집 중 Ctrl+Z는 텍스트 입력을 되돌립니다.'),div('muted','데이터는 이 브라우저에만 저장됩니다. 같은 주소와 브라우저 프로필을 사용하고 상단 ⋯ 메뉴에서 JSON 백업을 정기적으로 다운로드하세요. 메모는 입력마다, 셀과 할 일은 편집 확정 시 저장됩니다. 클라우드 및 모바일 최적화는 아직 없습니다.')],[]);
 
@@ -10951,11 +11186,11 @@ moreToggle.onclick=()=>{if(!moreMenu.hidden){closeMore();return}moreMenu.hidden=
 moreMenu.addEventListener('click',e=>{if(e.target.closest('button:not(:disabled)'))closeMore()});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#more-menu,#more-toggle'))closeMore()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!moreMenu.hidden){e.preventDefault();e.stopPropagation();closeMore();moreToggle.focus()}},true);
-$('undo').onclick=undoLast;
+$('undo').onclick=undoLast;$('redo').onclick=redoLast;for(const n of document.querySelectorAll('.undo-button'))n.onclick=undoLast;for(const n of document.querySelectorAll('.redo-button'))n.onclick=redoLast;updateUndo();
 document.addEventListener('keydown',ev=>{
- if(!(ev.ctrlKey||ev.metaKey)||ev.shiftKey||ev.altKey||ev.key.toLowerCase()!=='z'||ev.isComposing||ev.keyCode===229)return;
+ const historyKey=ev.key.toLowerCase(),redoing=historyKey==='y'&&!ev.shiftKey||historyKey==='z'&&ev.shiftKey;if(!(ev.ctrlKey||ev.metaKey)||ev.altKey||!(redoing||historyKey==='z')||ev.isComposing||ev.keyCode===229)return;
  const a=ev.target;if(a?.matches?.('textarea,input:not([type=checkbox]):not([type=date]),[contenteditable]:not([contenteditable=false])')||a?.closest?.('[contenteditable]:not([contenteditable=false])')||$('dialog').open)return;
- ev.preventDefault();if(!document.body.classList.contains('mobile-screen-locked')){const eventId=a?.closest?.('[data-cal-event-id]')?.dataset.calEventId;undoLast();if(eventId)focusCalendarBlock(eventId)}
+ ev.preventDefault();if(!document.body.classList.contains('mobile-screen-locked')){const eventId=a?.closest?.('[data-cal-event-id]')?.dataset.calEventId;stepHistory(!redoing);if(eventId)focusCalendarBlock(eventId)}
 });
 function todayReturnableEvent(d,id){return (d.calendarEvents||[]).find(v=>v.id===id&&(v.execId||v.focusId||v.checklistId))}
 $('today').addEventListener('dragover',ev=>{
@@ -11220,6 +11455,73 @@ function startMobileScreenLock(){
  media.addEventListener?.('change',()=>apply(remembered));apply(remembered);
 }
 $('pomo-resume').onclick=()=>pomoDeskOpen&&M.workspaceLayout(data.settings).focus&&M.workspaceLayout(data.settings).today?pomoMinimize():pomoShowView();window.addEventListener('storage',e=>{if(e.key===PRODUCTION_ACTIVE_KEY){try{productionActive=productionRestore(JSON.parse(e.newValue||'null'))}catch{productionActive=null}pomoSignature='';pomoRenderView()}});setInterval(pomoTick,250);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pomoTick();else pomoFlushEdit(pomoInlineEdit,{finish:true,refresh:false})});window.addEventListener('pagehide',()=>pomoFlushEdit(pomoInlineEdit,{finish:true,refresh:false}));window.addEventListener('focus',pomoTick);
+/* ---------- V5.00 phone version ---------- */
+const PHONE_ICONS={
+ today:'<path d="M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',strategy:'<path d="M5 21V4h12l-2 4 2 4H5"/>',road:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>'};
+function phoneIcon(name,size=24){return '<svg viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+PHONE_ICONS[name]+'</svg>'}
+function setPhoneTab(tab,draw=true){
+ closePhoneSheet();finishDetailEdit();if(detailTarget)closeDetail();clearSheetSelection();phoneTab=PHONE_TABS[tab]?tab:'today';
+ if(phoneTab==='calendar'&&!phoneCalendarOpened){phoneCalendarOpened=true;data.settings.calView='day'}
+ if(draw){renderAll();const panel=$(PHONE_TABS[phoneTab][1]);panel.scrollTop=0}
+}
+function chooseDeviceView(choice){phoneChoice=choice;try{localStorage.setItem(PHONE_VIEW_KEY,choice)}catch{}closePhoneSheet();applyViewport();location.reload()}
+function syncPhoneView(){
+ const on=phoneView(),body=document.body;body.classList.toggle('phone-view',on);$('phone-view-return').hidden=on||phoneChoice!=='pc'||!phoneDevice&&!phoneMedia.matches;if(!on||!$('phone-tabs'))return;
+ body.dataset.phoneTab=phoneTab;$('phone-title').textContent=PHONE_TABS[phoneTab][0];const date=phoneTab==='today'?new Date(M.today()+'T00:00').toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'}):'';$('phone-date').textContent=date;
+ for(const n of $('phone-tabs').children)n.setAttribute('aria-current',String(n.dataset.tab===phoneTab||n.dataset.tab==='more'&&['bank','record'].includes(phoneTab)));
+ decoratePhoneRows()
+}
+function closePhoneSheet(){const n=$('phone-sheet');if(n)n.remove()}
+function phoneSheet(title,items,{grid=false}={}){
+ closePhoneSheet();$('toast').classList.add('hide');const close=()=>closePhoneSheet(),list=div('phone-sheet-list'+(grid?' is-grid':''),...items.filter(Boolean).map(x=>{const n=el('button',{type:'button',class:'phone-sheet-item'+(x.danger?' is-danger':'')+(x.on?' is-on':''),onclick:()=>{close();x.run()}});if(x.icon)n.innerHTML=phoneIcon(x.icon,22);if(x.tone)n.append(el('i',{class:'phone-sheet-tone',style:{background:x.tone}}));n.append(span('',x.label));if(x.note)n.append(el('small',{},x.note));return n}));
+ const root=el('div',{id:'phone-sheet',role:'dialog','aria-modal':'true','aria-label':title,onclick:e=>{if(e.target===root)close()}},div('phone-sheet-body',div('phone-sheet-head',el('strong',{},title),el('button',{type:'button',class:'phone-sheet-close','aria-label':'닫기',onclick:close},'닫기')),list));
+ root.addEventListener('keydown',e=>{if(e.key==='Escape')close()});document.body.append(root);root.querySelector('.phone-sheet-close').focus({preventScroll:true})
+}
+/* every small or destructive row button waits behind one ⋮, so a slipped finger cannot delete anything */
+const PHONE_ROWS='.checklist-row,.domino-card,.bankrow';
+function decoratePhoneRows(root=$('upper')){
+ if(!phoneView())return;for(const row of root.querySelectorAll(PHONE_ROWS))if(!row.querySelector(':scope>.phone-more')){const more=el('button',{type:'button',class:'phone-more','aria-label':'이 항목 메뉴',onclick:e=>{e.stopPropagation();openRowSheet(row)}},'⋮');row.append(more)}
+}
+function phoneRowTitle(row){const n=row.querySelector('.checklist-title,.weekly-action-field,.tasktext,.bankname,.taskedit,.domino-title');return ((n?.value??n?.textContent)||'항목').trim().split('\n')[0].slice(0,40)}
+function openRowSheet(row){
+ const items=[],name=phoneRowTitle(row),press=n=>()=>{if(n.isConnected)n.click()},find=q=>[...row.querySelectorAll(q)].find(n=>!n.disabled&&!n.hidden);
+ const detail=row.querySelector('.checklist-detail');if(detail&&!detail.readOnly&&!detail.disabled)items.push({label:detail.value.trim()?'상세 업무 고치기':'상세 업무 적기',run:()=>{detail.classList.add('phone-open');detail.focus();detail.addEventListener('blur',()=>detail.classList.remove('phone-open'),{once:true})}});
+ const memo=find('.note-btn');if(memo)items.push({label:'메모 열기',run:press(memo)});
+ const plan=find('.cal-plan-button,[title*="시간 배정"]:not(.checklist-grip):not(.today-task-grip)');if(plan)items.push({label:'캘린더에 시간 정하기',run:press(plan)});
+ const score=find('.life-score-open,[title*="점수"]');if(score)items.push({label:'점수 기록',run:press(score)});
+ const chip=row.querySelector('.weekly-category-field');if(chip&&!chip.disabled)items.push({label:'카테고리 바꾸기',note:chip.title&&!/선택$/.test(chip.title)?chip.title:'',run:()=>openCategorySheet(chip,name)});
+ const today=find('.bank-today,.to-today,[title*="TODAY로"]:not([role=img])');if(today&&row.matches('.bankrow'))items.push({label:'오늘 할 일로 보내기',run:press(today)});
+ const grip=find('button.checklist-grip');if(grip)items.push({label:'순서 · 위치 옮기기',run:press(grip)});
+ const menu=find('.task-more-trigger');if(menu)items.push({label:'날짜 · 순서 옮기기',run:press(menu)});
+ const del=find('.checklist-delete,.domino-delete,.bank-delete,[title^="할 일 삭제"],[aria-label$=" 삭제"]');if(del)items.push({label:'삭제',danger:true,run:()=>{const depth=undoStack.length;del.click();setTimeout(()=>{if(undoStack.length>depth)toastUndo('삭제했습니다.')},60)}});
+ phoneSheet(name,items)
+}
+function toastUndo(text){toast(text);const x=$('toast');x.append(b('되돌리기',()=>{x.classList.add('hide');undoLast()}));clearTimeout(timer);timer=setTimeout(()=>x.classList.add('hide'),8500)}
+function openCategorySheet(field,name){
+ const pick=v=>{field.value=v;field.dispatchEvent(new Event('change',{bubbles:true}))};
+ phoneSheet(name+' · 카테고리',[...field.options].filter(o=>o.value!=='__edit'&&!o.disabled).map(o=>({label:o.textContent.trim(),on:o.value===field.value,tone:/^goal:|^extra:/.test(o.value)?toneShow((g=>g?categoryShown(data,g):'#929ba2')(categoryAll(data).find(g=>g.id===o.value.replace(/^(goal|extra):/,'')))).strip:'',run:()=>pick(o.value)})))
+}
+function openPhoneMore(){
+ const go=id=>()=>$(id).click(),shown=id=>{const n=$(id);return n&&!n.hidden};
+ phoneSheet('더보기',[
+  {label:'창고',run:()=>setPhoneTab('bank'),on:phoneTab==='bank'},{label:'기록',run:()=>setPhoneTab('record'),on:phoneTab==='record'},
+  shown('idea-vault-open')||shown('idea-vault-menu')?{label:'아이디어',run:go('idea-vault-open')}:null,{label:'AI 브리핑',run:go('ai-brief-open')},
+  {label:'포모도로',run:()=>{setPhoneTab('today');$('pomo-resume').click()}},{label:'생산 기록',run:go('producer-open')},
+  {label:'카테고리 편집',run:go('category-manage')},{label:document.body.classList.contains('dark')?'라이트 모드':'다크 모드',run:go('theme-toggle')},
+  {label:document.body.classList.contains('mobile-screen-locked')?'화면 잠금 해제':'화면 잠금',run:go('mobile-screen-lock')},{label:'PC 버전으로 보기',run:()=>chooseDeviceView('pc')},
+  {label:'백업 · 동기화',run:()=>phoneSheet('백업 · 동기화',[{label:'백업 다운로드',run:go('backup')},{label:'로컬 자동 백업',run:go('local-recovery')},shown('cloud-sync')?{label:'클라우드 동기화',run:go('cloud-sync')}:null,{label:'복원 / 시트 이전',run:go('restore')},{label:'사용 안내',run:go('help')}])}
+ ],{grid:true})
+}
+{
+ const tabs=el('nav',{id:'phone-tabs','aria-label':'모바일 영역 이동'},...['today','calendar','strategy','road','more'].map(t=>{const n=el('button',{type:'button','data-tab':t,onclick:()=>t==='more'?openPhoneMore():setPhoneTab(t)});n.innerHTML=phoneIcon(t)+'<span>'+(t==='more'?'더보기':PHONE_TABS[t][0])+'</span>';return n}));document.body.append(tabs);
+ $('phone-search').innerHTML=phoneIcon('search');$('phone-search').onclick=()=>openGlobalSearch();$('phone-view-return').onclick=()=>chooseDeviceView('mobile');
+ new MutationObserver(()=>decoratePhoneRows()).observe($('upper'),{childList:true,subtree:true});
+ phoneMedia.addEventListener?.('change',()=>{applySize();renderAll()});
+ // fingers never drag rows or events: on a phone every move goes through a menu or a dialog
+ window.addEventListener('click',e=>{if(!phoneDevice||phoneView()||!e.target.closest?.('#upper .checklist-delete,#upper .domino-delete,#upper .delete-btn'))return;const depth=undoStack.length;setTimeout(()=>{if(undoStack.length>depth)toastUndo('삭제했습니다.')},60)},true);
+ window.addEventListener('dragstart',e=>{if(phoneView()||phoneDevice){e.preventDefault();e.stopImmediatePropagation()}},true);
+ document.body.classList.toggle('phone-device',phoneDevice);syncPhoneView()
+}
 startMobileWorkspaceZoom();startMobileScreenLock();startCloudAuto();
 function checkDayRollover(){rolloverDateView();if(!cloudEnabled)automaticRollover()}
 setInterval(checkDayRollover,15000);setInterval(()=>timetableRefresh(true),15000);
