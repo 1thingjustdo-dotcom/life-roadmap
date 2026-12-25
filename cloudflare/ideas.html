@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>창고</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>콘텐츠 창고</title>
 <style>
 :root{--bg:#eef2f4;--col:#e2e9ed;--card:#fff;--ink:#22323c;--sub:#5d6f7a;--line:#c8d4db;--head:#33454f;--on:#fff;--accent:#1f6f9e;--soft:#dcebf4;--star:#b7791f;--bad:#b23b3b;color-scheme:light}
 :root[data-theme=dark]{--bg:#19222a;--col:#212d36;--card:#2a3843;--ink:#e6edf1;--sub:#a3b4be;--line:#3c4d59;--head:#121a20;--on:#e6edf1;--accent:#7cc0e8;--soft:#24465a;--star:#f0bd5a;--bad:#f08c8c;color-scheme:dark}
@@ -50,7 +50,7 @@ dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border
 .grp{font-weight:700;margin:14px 0 4px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}.meta label{font-size:12px;color:var(--sub)}.meta :is(input,select){width:100%;padding:5px 8px;min-height:32px;color:var(--ink)}
 @media(max-width:700px){main{padding:12px 10px 60px}header{padding:8px 10px}header>small:not(#status){display:none}#pages button{padding:4px 9px}header h1{display:none}#q{order:9;width:100%}.board{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.col{min-height:0}input,select,textarea,#text{font-size:16px}#drawer .scroll{padding:12px}}
 </style></head><body>
-<header><h1>창고</h1><nav id="pages" aria-label="페이지"><button data-page="ideas">아이디어 <small>1</small></button><button data-page="books">독서 <small>2</small></button></nav><small>V1.3</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
+<header><h1>콘텐츠 창고</h1><nav id="pages" aria-label="페이지"><button data-page="ideas">아이디어 <small>1</small></button><button data-page="books">독서 <small>2</small></button></nav><small>V1.4</small><small id="status" role="status"></small><span class="gap"></span><input id="q" type="search" placeholder="전체 검색 ( / )" aria-label="전체 검색"><a href="/">로드맵</a><button id="more">더보기</button></header>
 <main>
 <section id="capture" aria-label="새 아이디어"><textarea id="text" rows="1" spellcheck="false" aria-label="새 아이디어" placeholder="떠오른 생각, 링크, 긴 글, 이미지를 붙여넣고 Enter"></textarea><div id="chips" class="bar"></div>
 <div class="bar"><select id="where" aria-label="분류"></select><button id="pic">이미지</button><span class="gap"></span><span class="sub">Shift+Enter 줄바꿈</span><button id="save" class="primary">저장</button></div></section>
@@ -336,7 +336,7 @@ $('file').onchange=()=>{addImages([...$('file').files]);$('file').value=''};
 $('import').onchange=async()=>{
  const f=$('import').files[0];$('import').value='';if(!f)return;let list;
  let shelf=[];
- try{const data=JSON.parse(await f.text());list=data.ideas||[];shelf=data.books||[];if(!Array.isArray(list)||!Array.isArray(shelf)||!list.length&&!shelf.length)throw 0}catch{toast('아이디어 창고용 파일이 아닙니다.');return}
+ try{const data=JSON.parse(await f.text());list=data.ideas||[];shelf=data.books||[];if(!Array.isArray(list)||!Array.isArray(shelf)||!list.length&&!shelf.length)throw 0}catch{toast('콘텐츠 창고용 파일이 아닙니다.');return}
  if(!loaded){toast('불러오는 중입니다. 잠시 후 다시 시도해 주세요.');return}
  shelf=shelf.filter(b=>b?.id&&!BK.has(b.id)&&!b.deletedAt);let added=0;
  if(shelf.length){if(!confirm('책 '+shelf.length+'권을 가져올까요?'))return;try{for(let i=0;i<shelf.length;i+=10){const d=await send('/books','POST',{books:shelf.slice(i,i+10).map(({id,doc,createdAt})=>({id,doc,createdAt}))});for(const b of d.books)BK.set(b.id,b);added+=d.books.length}}catch(e){draw();toast('책 '+added+'권까지 가져왔습니다. '+e.message);return}setPage('books');draw();if(!list.length){$('dlg').close();toast('책 '+added+'권을 모두 가져왔습니다.');return}}
