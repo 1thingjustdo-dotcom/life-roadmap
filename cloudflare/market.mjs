@@ -60,12 +60,28 @@ function apply(data,changes,today){
   }
   if(data.competitors.length>300||data.ideas.length>300)throw fail(413,"항목이 너무 많습니다.");
 }
+// How the AI team is built and where it stands. The AIs keep team.json; job results are read from the files themselves:
+// on main the owner has accepted it, on a claude/ branch it is waiting for review or approval.
+async function team(env){
+  const r=await github(env,"GET","/contents/team.json?ref="+encodeURIComponent(BRANCH),null,[404]);if(r.status===404)throw fail(404,"ai-team 저장소에 AI 팀 현황이 아직 없습니다.");
+  let data;try{data=JSON.parse(text(r.data.content))}catch{throw fail(422,"AI 팀 현황 파일의 형식이 깨졌습니다. AI에게 team.json을 고쳐 달라고 해 주세요.")}
+  if(!data||!Array.isArray(data.stages)||!Array.isArray(data.jobs))throw fail(422,"AI 팀 현황 파일의 형식이 깨졌습니다. AI에게 team.json을 고쳐 달라고 해 주세요.");
+  const results={};
+  try{
+    const files=async ref=>new Set(((await github(env,"GET","/git/trees/"+encodeURIComponent(ref)+"?recursive=1",null,[404])).data?.tree||[]).map(f=>f.path));
+    const heads=((await github(env,"GET","/git/matching-refs/heads/claude/",null,[404])).data||[]).map(x=>x.ref.slice(11)).filter(x=>x!==BRANCH).slice(-25);
+    const [main,...rest]=await Promise.all([files("main"),...heads.map(files)]);
+    for(const j of data.jobs)results[j.id]=main.has(j.file)?"완료":rest.some(b=>b.has(j.file))?"결과 도착":"";
+  }catch{}
+  return {...data,results}
+}
 async function route(request,env,url){
   const method=request.method;
   if(url.pathname==="/market"){if(!["GET","HEAD"].includes(method))throw fail(405,"허용되지 않은 요청입니다.");return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"SAMEORIGIN"}})}
-  if(url.pathname!=="/api/market")throw fail(404,"없는 주소입니다.");
+  if(url.pathname!=="/api/market"&&url.pathname!=="/api/team")throw fail(404,"없는 주소입니다.");
   if(method!=="GET"&&(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json")))throw fail(403,"허용되지 않은 요청입니다.");
   if(!env.BRIEFING_TOKEN)throw fail(503,"GitHub 열쇠가 등록되어 있지 않습니다.");
+  if(url.pathname==="/api/team"){if(method!=="GET")throw fail(405,"허용되지 않은 요청입니다.");return json(await team(env))}
   if(method==="GET")return json(await read(env));
   if(method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
   const raw=await request.arrayBuffer();if(raw.byteLength>MAX)throw fail(413,"내용이 너무 큽니다.");

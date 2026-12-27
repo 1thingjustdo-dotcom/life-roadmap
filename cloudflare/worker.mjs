@@ -37,7 +37,7 @@ export default {async fetch(request,env){
   const url=new URL(request.url),path=url.pathname;
   if(/^\/(api\/)?ideas(\/|$)/.test(path))return ideas(request,env,url);
   if(path==="/api/briefing")return briefing(request,env,url);
-  if(path==="/market"||path==="/api/market")return market(request,env,url);
+  if(path==="/market"||path==="/api/market"||path==="/api/team")return market(request,env,url);
   if(!path.startsWith("/api/")){
     if(!["GET","HEAD"].includes(request.method))return json({error:"Method not allowed"},405);
     const response=await env.ASSETS.fetch(request);const headers=new Headers(response.headers);headers.set("Cache-Control","private, no-store");return new Response(response.body,{status:response.status,headers});

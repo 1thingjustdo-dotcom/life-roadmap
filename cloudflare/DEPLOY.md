@@ -42,5 +42,7 @@ After each cloud save the page sends its AI briefing (today and the next day) to
 
 Key: a GitHub fine-grained token limited to the ai-team repository with Contents read and write only. Store it as the encrypted Worker secret BRIEFING_TOKEN; never in source, chat or a file. Without the secret nothing is sent. To stop, turn off AI 브리핑 > AI 팀에 자동 전송, or delete the secret. The briefing_sync table is created on first use.
 
-## Market map (V5.44)
-The 시장 button opens /market inside the roadmap: competitors, revenue numbers and idea verdicts. There is one copy of the data, market.json on the claude/market branch of the private ai-team repository, which the AIs read and edit too. GET and POST /api/market check the owner, reuse the BRIEFING_TOKEN secret, save item by item, and refuse to overwrite an item that someone else changed first. Subscriber and view changes add a dated line to history. No personal data belongs in that file.
+## Page 4: AI business (V5.45)
+Key 4 or the fourth page button opens page 4 below the top bar: AI team, competitors, revenue numbers, idea verdicts and the briefing desk. The first four are the /market page in embed mode; the briefing desk is part of index.html.
+
+Both data files live on the claude/market branch of the private ai-team repository, which the AIs read and edit too. market.json: GET and POST /api/market check the owner, reuse the BRIEFING_TOKEN secret, save item by item, and refuse to overwrite an item that someone else changed first. Subscriber and view changes add a dated line to history. team.json: GET /api/team is read-only and adds the state of each job from where its result file is (main = done, another claude/ branch = waiting for review). No personal data belongs in these files.
