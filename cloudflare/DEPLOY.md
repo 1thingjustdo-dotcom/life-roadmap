@@ -36,3 +36,8 @@ Use a new Worker named life-roadmap and a NEW D1 database named life-roadmap-db.
 
 ## Current preview limitations
 Automatic uploads occur after 1.8 seconds of inactivity once paired; other device updates are loaded manually, not live bidirectional sync. Conflicts block uploads until manual resolution; save a local JSON before loading remote. Failed requests can be retried manually or on reconnect. No silent merge. A single JSON snapshot is limited to 1.8 MB (D1 row limit 2 MB); a later migration to normalized tables or chunked storage is needed before that. Up to 30 distinct dates of latest successful save are retained in the same database (Korea time). These are not independent external backups; export important copies. No actual account authorization, Worker deployment, real D1 transaction, or browser test performed here.
+
+## AI team briefing (V5.41)
+After each cloud save the page sends its AI briefing (today and the next day) to POST /api/briefing. The Worker checks the owner and the saved revision, masks account, card, phone and ID numbers and keys, then replaces the `briefing` branch of the private 1thingjustdo-dotcom/ai-team repository with a single commit. It is one way: nothing outside can read the roadmap. Life-direction memos are never included. A failed send does not affect saving.
+
+Key: a GitHub fine-grained token limited to the ai-team repository with Contents read and write only. Store it as the encrypted Worker secret BRIEFING_TOKEN; never in source, chat or a file. Without the secret nothing is sent. To stop, turn off AI 브리핑 > AI 팀에 자동 전송, or delete the secret. The briefing_sync table is created on first use.
