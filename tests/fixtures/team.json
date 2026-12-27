@@ -1,0 +1,347 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-27T07:47:25Z",
+ "updatedBy": "Claude",
+ "now": {
+  "you": "대표님이 할 일 예시",
+  "ai": "AI 팀이 할 일 예시"
+ },
+ "flow": [
+  {
+   "name": "로드맵",
+   "does": "저장하면 오늘과 내일 브리핑을 AI 팀에 보냄",
+   "state": "작동"
+  },
+  {
+   "name": "Muse",
+   "does": "우선순위를 정하고 업무를 맡김",
+   "state": "확인 필요"
+  },
+  {
+   "name": "Claude",
+   "does": "업무가 등록되면 제작",
+   "state": "작동"
+  },
+  {
+   "name": "GPT",
+   "does": "원고가 올라오면 검수",
+   "state": "작동"
+  },
+  {
+   "name": "Claude",
+   "does": "검수 의견을 1번 반영",
+   "state": "작동"
+  },
+  {
+   "name": "Muse",
+   "does": "매일 아침 6시 결과 보고",
+   "state": "확인 필요"
+  },
+  {
+   "name": "대표님",
+   "does": "승인, 의견, 개선할 점 말하기",
+   "state": "직접",
+   "me": true
+  }
+ ],
+ "stages": [
+  {
+   "name": "단계 1",
+   "summary": "단계 1 설명",
+   "state": "완료",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    },
+    {
+     "t": "할 일 3",
+     "done": true
+    }
+   ]
+  },
+  {
+   "name": "단계 2",
+   "summary": "단계 2 설명",
+   "state": "완료",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    }
+   ]
+  },
+  {
+   "name": "단계 3",
+   "summary": "단계 3 설명",
+   "state": "완료",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    }
+   ]
+  },
+  {
+   "name": "단계 4",
+   "summary": "단계 4 설명",
+   "state": "완료",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    }
+   ]
+  },
+  {
+   "name": "단계 5",
+   "summary": "단계 5 설명",
+   "state": "완료",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    },
+    {
+     "t": "할 일 3",
+     "done": true
+    }
+   ]
+  },
+  {
+   "name": "단계 6",
+   "summary": "단계 6 설명",
+   "state": "작업 중",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": true
+    },
+    {
+     "t": "할 일 2",
+     "done": true
+    },
+    {
+     "t": "할 일 3",
+     "done": false
+    },
+    {
+     "t": "할 일 4",
+     "done": false
+    },
+    {
+     "t": "할 일 5",
+     "done": false
+    },
+    {
+     "t": "할 일 6",
+     "done": false
+    },
+    {
+     "t": "할 일 7",
+     "done": false
+    }
+   ]
+  },
+  {
+   "name": "단계 7",
+   "summary": "단계 7 설명",
+   "state": "다음",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": false
+    },
+    {
+     "t": "할 일 2",
+     "done": false
+    },
+    {
+     "t": "할 일 3",
+     "done": false
+    }
+   ]
+  },
+  {
+   "name": "단계 8",
+   "summary": "단계 8 설명",
+   "state": "다음",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": false
+    },
+    {
+     "t": "할 일 2",
+     "done": false
+    }
+   ]
+  },
+  {
+   "name": "단계 9",
+   "summary": "단계 9 설명",
+   "state": "나중",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": false
+    },
+    {
+     "t": "할 일 2",
+     "done": false
+    }
+   ]
+  },
+  {
+   "name": "단계 10",
+   "summary": "단계 10 설명",
+   "state": "나중",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": false
+    },
+    {
+     "t": "할 일 2",
+     "done": false
+    }
+   ]
+  },
+  {
+   "name": "단계 11",
+   "summary": "단계 11 설명",
+   "state": "나중",
+   "steps": [
+    {
+     "t": "할 일 1",
+     "done": false
+    }
+   ]
+  }
+ ],
+ "jobs": [
+  {
+   "id": "KR-101",
+   "name": "업무 KR-101",
+   "file": "content/korean/ops/KR-101.md",
+   "after": []
+  },
+  {
+   "id": "SYS-101",
+   "name": "업무 SYS-101",
+   "file": "content/system/SYS-101.md",
+   "after": []
+  },
+  {
+   "id": "KR-104",
+   "name": "업무 KR-104",
+   "file": "content/korean/ops/KR-104.md",
+   "after": []
+  },
+  {
+   "id": "KR-102",
+   "name": "업무 KR-102",
+   "file": "content/korean/ops/KR-102.md",
+   "after": [
+    "KR-101"
+   ]
+  },
+  {
+   "id": "KR-103",
+   "name": "업무 KR-103",
+   "file": "content/korean/ops/KR-103.md",
+   "after": [
+    "KR-101"
+   ]
+  },
+  {
+   "id": "KR-105",
+   "name": "업무 KR-105",
+   "file": "content/korean/ops/KR-105.md",
+   "after": [
+    "KR-101"
+   ]
+  },
+  {
+   "id": "KR-106",
+   "name": "업무 KR-106",
+   "file": "content/korean/ops/KR-106.md",
+   "after": [
+    "KR-101",
+    "KR-103"
+   ]
+  },
+  {
+   "id": "SYS-102",
+   "name": "업무 SYS-102",
+   "file": "content/system/SYS-102.md",
+   "after": [
+    "KR-102"
+   ],
+   "wait": "조건 예시"
+  },
+  {
+   "id": "KR-107",
+   "name": "업무 KR-107",
+   "file": "content/korean/ops/KR-107.md",
+   "after": [
+    "KR-103",
+    "KR-104",
+    "KR-105"
+   ],
+   "wait": "조건 예시"
+  }
+ ],
+ "improvements": [
+  {
+   "title": "개선 1",
+   "state": "완료",
+   "result": "달라진 점 예시",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "개선 2",
+   "state": "완료",
+   "result": "달라진 점 예시",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "개선 3",
+   "state": "완료",
+   "result": "달라진 점 예시",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "개선 4",
+   "state": "완료",
+   "result": "달라진 점 예시",
+   "date": "2026-12-27"
+  },
+  {
+   "title": "개선 5",
+   "state": "완료",
+   "result": "달라진 점 예시",
+   "date": "2026-12-27"
+  }
+ ]
+}

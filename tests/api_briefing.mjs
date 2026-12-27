@@ -1,0 +1,23 @@
+const U='http://127.0.0.1:8799',O='https://life-roadmap.test.workers.dev';let bad=0;const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':x);if(!c)bad++};
+const call=async(m,b,h={})=>{const r=await fetch(U+'/api/briefing',{method:m,headers:{origin:O,'content-type':'application/json',...h},...(b?{body:JSON.stringify(b)}:{})});return [r.status,await r.json()]};
+const st=async(q='')=>(await fetch(U+'/__set'+q)).json();let s,j;
+[s]=await call('GET',null,{'x-who':'none'});ok('로그인 없으면 거부',s===403);[s]=await call('GET',null,{'x-who':'other@x.com'});ok('다른 사람 거부',s===403);
+[s]=await call('POST',{revision:1,files:[{date:'2026-12-27',text:'a'}]},{origin:'https://evil.com'});ok('다른 사이트에서 온 요청 거부',s===403);
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-27',text:'a'}]});ok('열쇠 없으면 전송 안 함',s===200&&j.sent===false&&!j.ready);
+await st('?token=TESTKEY');
+[s]=await call('POST',{revision:1,files:[{date:'2026-12-27',text:'a'}]});ok('저장된 로드맵 버전과 다르면 거부',s===409);
+const data={schemaVersion:1,roadmap:{goals:[]},categories:[],tasks:[],executions:[],notes:{}};
+await fetch(U+'/api/state',{method:'PUT',headers:{origin:O,'content-type':'application/json'},body:JSON.stringify({baseRevision:0,data})});
+const T='계좌 110-234-567890 전화 010-1234-5678 주민 900101-1234567 카드 1234-5678-9012-3456 비밀번호: abc123! 키 ghp_abcdefghijklmnop1234 날짜 2026-12-27 시간 09:00-10:00 목표 2,000,000원 링크 https://x.com/a/status/1234567890123456789';
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-27',text:T},{date:'2026-12-28',text:'내일'}]});let g=await st();ok('첫 전송(브랜치 생성)',s===200&&j.sent&&g.files&&g.log.every(l=>l[2]&&l[3]),JSON.stringify(j));
+const f=g.files['2026-12-27.md'];console.log('  ',f.trim());ok('민감 번호 가림',!/110-234|010-1234|900101|-3456|abc123|ghp_/.test(f));ok('날짜/시간/금액/링크 유지',f.includes('2026-12-27')&&f.includes('09:00-10:00')&&f.includes('2,000,000')&&f.includes('1234567890123456789'));
+ok('이전 기록 없는 커밋',g.parents.length===0);ok('열쇠가 저장 내용에 없음',!JSON.stringify([g.files,g.sync,j]).includes('TESTKEY'));ok('열쇠 만료일 기록',/2027-03-27/.test(j.keyExpires));
+let c=g.log.length;[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-27',text:T},{date:'2026-12-28',text:'내일'}]});g=await st();ok('같은 내용은 다시 보내지 않음',j.sent===false&&g.log.length===c);
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'새날'}]});g=await st();ok('지난 날짜 파일 사라짐',!g.files['2026-12-27.md']&&!!g.files['2026-12-28.md']);
+await st('?mode=401');[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'x'}]});ok('만료된 열쇠 안내',s===502&&/만료/.test(j.error),JSON.stringify(j));
+await st('?mode=down');[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'x'}]});ok('GitHub 장애 안내',s===502&&/연결/.test(j.error));await st('?mode=ok');
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'새날'}]});ok('장애 뒤 다시 전송',j.sent===true&&!j.error);
+[s,j]=await call('PUT',{enabled:false});c=(await st()).log.length;[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'y'}]});ok('끄면 전송 안 함',j.sent===false&&(await st()).log.length===c);
+for(const b of [{revision:1,files:[]},{revision:1,files:[{date:'../x',text:'a'}]},{revision:'1',files:[{date:'2026-12-28',text:'a'}]},{revision:1,files:[{date:'2026-12-28',text:'a'.repeat(200001)}]}]){[s]=await call('POST',b);ok('잘못된 형식 거부',s===400,s)}
+[s]=await call('DELETE',{});ok('다른 방식 거부',s===405);const r=await fetch(U+'/api/state');ok('기존 기록 읽기 정상',r.status===200);console.log(bad?'FAILED '+bad:'ALL PASS');
+process.exit(bad?1:0);
