@@ -4,6 +4,7 @@ pressed=lambda: pg.evaluate("[...document.querySelectorAll('.topbar [data-nav-ke
 pg.goto(O+'/'); pg.wait_for_timeout(1500); ok('버전',re.match(r'PHASE \d+\.\d+$',pg.locator('.app-version').inner_text())); pg.evaluate("cloudPush(true)"); pg.wait_for_timeout(1000)
 pg.screenshot(path=S+'q0.png'); pg.mouse.click(5,5); pg.keyboard.press('4'); f=pg.frame_locator('#biz-page iframe'); f.locator('.stage').first.wait_for(); pg.wait_for_timeout(500); pg.screenshot(path=S+'b1.png')
 ok('4번 단축키로 열림',pg.locator('#biz-page').is_visible() and pressed()=='4',pressed()); ok('예전 버튼 없음',pg.locator('#market-open,#ai-brief-open').count()==0); ok('위 메뉴 가리지 않음',pg.evaluate("$('biz-page').getBoundingClientRect().top>=document.querySelector('.topbar').getBoundingClientRect().bottom-1"))
+fold=f.locator('.finished'); ok('완료는 접힘, 개수만 보임',fold.get_attribute('open') is None and fold.locator('summary').inner_text()=='완료 1개' and not fold.locator('tr',has_text='SYS-101').is_visible()); fold.locator('summary').click(); ok('누르면 완료가 펼쳐짐',fold.locator('tr',has_text='SYS-101').is_visible())
 t=lambda x:f.locator('tr',has_text=x).last.inner_text(); ok('업무 상태 자동','결과 도착' in f.locator('tr',has_text='KR-101').first.inner_text() and '완료' in f.locator('tr',has_text='SYS-101').first.inner_text() and '맡길 차례' in f.locator('tr',has_text='KR-104').first.inner_text() and '대기' in f.locator('tr',has_text='KR-102').first.inner_text())
 ok('지금 단계',f.locator('.stage.doing').count()==1 and '단계 6' in f.locator('.now').inner_text()); ok('저장 시각 표시','마지막 수정' in pg.inner_text('#biz-status'))
 pg.evaluate("bizFrame().contentWindow.scrollTo(0,420)"); pg.wait_for_timeout(200); pg.screenshot(path=S+'b2.png')
@@ -27,6 +28,8 @@ pg.locator('.ai-brief-preview').fill('내가 고친 글'); tab('team'); tab('bri
 pg.get_by_role('button',name='미리보기 브리핑 복사').click(); pg.wait_for_timeout(200); ok('브리핑 복사',pg.evaluate("navigator.clipboard.readText()")=='내가 고친 글')
 pg.click('#theme-toggle'); pg.wait_for_timeout(300); pg.screenshot(path=S+'b8.png'); tab('ideas'); pg.screenshot(path=S+'b9.png'); tab('team'); pg.screenshot(path=S+'b10.png'); tab('rivals'); pg.screenshot(path=S+'b11.png'); ok('다크 모드 함께 바뀜',pg.evaluate("bizFrame().contentDocument.documentElement.dataset.theme")=='dark'); pg.click('#theme-toggle')
 pg.keyboard.press('Control+k'); pg.wait_for_timeout(300); ok('검색하면 로드맵으로',pg.locator('#dialog').is_visible() and not pg.locator('#biz-page').is_visible()); pg.evaluate("$('dialog').close()")
+st('?side=content/korean/ops/KR-103.md'); pg.evaluate("openBiz('team')"); tab('rivals'); tab('team'); states=f.locator('#view .two tbody').first.locator('tr td:nth-child(2)').all_inner_texts()
+ok('결과 도착, 맡길 차례, 대기 순서',states[0]=='결과 도착' and states==sorted(states,key=['결과 도착','맡길 차례','대기'].index) and {'맡길 차례','대기'}<=set(states),states); ok('다시 그려도 펼친 상태 유지',f.locator('.finished').get_attribute('open') is not None)
 st('?noteam=1'); pg.reload(); pg.wait_for_timeout(1500); pg.evaluate("openBiz('team')"); pg.wait_for_timeout(1200); ok('현황 파일이 없을 때 안내','아직 없습니다' in pg.frame_locator('#biz-page iframe').locator('#view').inner_text()); st('?noteam=0')
 for w in (1100,820):
     pg.set_viewport_size({'width':w,'height':800}); pg.wait_for_timeout(300)

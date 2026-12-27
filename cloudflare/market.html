@@ -43,6 +43,7 @@ details.idea{padding:0;gap:0}details.idea summary{cursor:pointer;padding:11px 16
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:start}.stage.done .sub{display:none}.stage.done[open] .sub{display:block}
 .stage{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:7px 0}.stage summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px}.stage summary::-webkit-details-marker{display:none}.stage .no{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--col);color:var(--sub)}.stage.done .no{background:var(--goodbg);color:var(--good)}.stage.doing{border:2px solid var(--accent)}.stage.doing .no{background:var(--accent);color:var(--card)}.stage .sub{display:block}.stage ul{list-style:none;margin:0;padding:0 14px 13px 50px;max-width:none}.stage li{display:grid;grid-template-columns:20px 1fr;gap:4px}.stage li.ok{color:var(--sub)}.stage.done{margin:4px 0}.stage.done summary{padding:6px 14px}.stage .sub{line-height:1.45}
 .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.step.stop{border:2px solid var(--bad)}.step label{font-size:12.5px;color:var(--sub);display:block}.step input{width:100%;font-size:17px;font-weight:700;margin:3px 0}.step .sub{min-height:20px}
+.finished{margin-top:8px}.finished summary{cursor:pointer;padding:9px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;font-weight:600}.finished[open] summary{margin-bottom:8px}
 .say{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0;max-width:86ch}
 td .sub{white-space:nowrap}#rows td:nth-child(5) .sub,#rows td:nth-child(2) .sub{white-space:normal}td.n{vertical-align:middle}td input{width:96px;text-align:right}td input.name{width:190px;text-align:left}
 ul{margin:4px 0;padding-left:20px;max-width:86ch}li{margin:3px 0}a{color:var(--accent)}
@@ -185,11 +186,15 @@ function ideas(){
    return [h('div',{class:'sec'},h('h2',{},v+' '+a.length+'개'),h('p',{class:'sub'},NOTE[v])),h('div',{class:'ideas'},a.map(x=>quiet?h('details',{class:'idea'},h('summary',{},x.title),h('div',{},both(x),foot(x),h('div',{},fix(x)))):h('article',{class:'idea'},h('h3',{},x.title,fix(x)),both(x),foot(x))))]}))
 }
 /* ---------- AI 팀 ---------- */
+let doneOpen=false;
+const ORDER=['결과 도착','맡길 차례','대기'];
 const STATE={'완료':'good','작동':'good','작업 중':'main','결과 도착':'main','맡길 차례':'main','확인 필요':'warn','꺼짐':'warn','요청':'warn'};
 function team(){
  const t=(v)=>h('span',{class:'tag '+(STATE[v]||'')},v),list=T.stages||[],now=list.find(x=>x.state==='작업 중'),done=x=>(x.steps||[]).filter(s=>s.done).length;
  const jobs=(T.jobs||[]).map(j=>({...j,state:T.results?.[j.id]||'대기'})),finished=new Set(jobs.filter(j=>j.state==='완료').map(j=>j.id));
  for(const j of jobs)if(j.state==='대기'&&(j.after||[]).every(x=>finished.has(x))&&!j.wait)j.state='맡길 차례';
+ const waiting=jobs.filter(j=>j.state!=='완료').sort((a,b)=>ORDER.indexOf(a.state)-ORDER.indexOf(b.state));
+ const jobTable=rows=>h('div',{class:'wrap lines'},h('table',{},h('thead',{},h('tr',{},['업무','상태','먼저 끝낼 것'].map(x=>h('th',{},x)))),h('tbody',{},rows.map(j=>h('tr',{},h('td',{},h('b',{},j.name),h('div',{class:'sub'},j.id)),h('td',{},t(j.state)),h('td',{class:'sub'},[...(j.after||[]).filter(x=>!finished.has(x)).map(x=>jobs.find(y=>y.id===x)?.name||x),j.wait].filter(Boolean).join(', ')||'없음'))))));
  $('view').replaceChildren(
   h('div',{class:'now'},h('div',{},h('span',{class:'lab'},'지금 만드는 단계'),h('p',{},now?(list.indexOf(now)+1)+'. '+now.name:'모든 단계를 마쳤습니다.'),now?.steps?.length?h('div',{class:'sub'},done(now)+' / '+now.steps.length+' 완료'):null),
    h('div',{},h('span',{class:'lab'},'대표님이 할 일'),h('p',{},T.now?.you||'없음')),h('div',{},h('span',{class:'lab'},'AI 팀이 할 일'),h('p',{},T.now?.ai||'없음'))),
@@ -198,7 +203,8 @@ function team(){
   h('div',{class:'two'},h('div',{},h('div',{class:'sec'},h('h2',{},'구축 단계'),h('p',{class:'sub'},list.filter(x=>x.state==='완료').length+' / '+list.length+' 완료')),
   ...list.map((x,i)=>h('details',{class:'stage '+(x.state==='완료'?'done':x.state==='작업 중'?'doing':''),open:x===now},h('summary',{},h('span',{class:'no'},x.state==='완료'?'✓':String(i+1)),h('span',{},h('b',{},x.name),h('span',{class:'sub'},x.summary)),h('span',{},t(x.state))),h('ul',{},(x.steps||[]).map(s=>h('li',{class:s.done?'ok':''},h('span',{'aria-label':s.done?'완료':'남음'},s.done?'✓':'○'),h('span',{},s.t))))))),
   h('div',{},h('div',{class:'sec'},h('h2',{},'업무 목록'),h('p',{class:'sub'},'결과물이 저장소에 올라오면 상태가 저절로 바뀝니다.')),
-  h('div',{class:'wrap lines'},h('table',{},h('thead',{},h('tr',{},['업무','상태','먼저 끝낼 것'].map(x=>h('th',{},x)))),h('tbody',{},jobs.map(j=>h('tr',{},h('td',{},h('b',{},j.name),h('div',{class:'sub'},j.id)),h('td',{},t(j.state)),h('td',{class:'sub'},[...(j.after||[]).filter(x=>!finished.has(x)).map(x=>jobs.find(y=>y.id===x)?.name||x),j.wait].filter(Boolean).join(', ')||'없음')))))),
+  waiting.length?jobTable(waiting):h('p',{class:'sub'},'남은 업무가 없습니다.'),
+  finished.size?h('details',{class:'finished',open:doneOpen,ontoggle:e=>doneOpen=e.target.open},h('summary',{},'완료 '+finished.size+'개'),jobTable(jobs.filter(j=>j.state==='완료'))):null,
   h('div',{class:'sec'},h('h2',{},'개선 기록'),h('p',{class:'sub'},'Muse에게 말한 개선점은 바로 작업하고 결과를 여기에 남깁니다.')),
   T.improvements?.length?h('div',{class:'wrap lines'},h('table',{},h('thead',{},h('tr',{},['개선한 것','상태','달라진 점'].map(x=>h('th',{},x)))),h('tbody',{},[...T.improvements].reverse().slice(0,30).map(x=>h('tr',{},h('td',{},h('b',{},x.title),h('div',{class:'sub'},x.date)),h('td',{},t(x.state)),h('td',{},x.result||'')))))):h('p',{class:'sub'},'아직 없습니다.')))
 )}
