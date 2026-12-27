@@ -1,0 +1,157 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>시장</title>
+<style>
+:root{--bg:#eef2f4;--col:#e2e9ed;--card:#fff;--ink:#22323c;--sub:#566874;--line:#c8d4db;--head:#33454f;--on:#fff;--accent:#1f6f9e;--soft:#dcebf4;--good:#1f7a4d;--goodbg:#dcefe4;--warn:#8a5a0a;--warnbg:#f6e9cc;--bad:#b23b3b;--badbg:#f5dede;color-scheme:light}
+:root[data-theme=dark]{--bg:#19222a;--col:#212d36;--card:#2a3843;--ink:#e6edf1;--sub:#a3b4be;--line:#3c4d59;--head:#121a20;--on:#e6edf1;--accent:#7cc0e8;--soft:#24465a;--good:#83d3a8;--goodbg:#214435;--warn:#f0bd5a;--warnbg:#47391c;--bad:#f08c8c;--badbg:#4d2c2f;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+button{cursor:pointer;padding:5px 11px;min-height:34px}button:hover{border-color:var(--accent)}input,select{padding:5px 8px;min-height:34px;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+header{position:sticky;top:0;z-index:5;background:var(--head);color:var(--on);display:flex;align-items:center;gap:6px;padding:8px 18px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 8px 0 0}header button{color:var(--on);background:transparent;border-color:rgba(255,255,255,.28);font-size:13px}header button[aria-pressed=true]{background:rgba(255,255,255,.2);font-weight:700}
+#status{font-size:12px;opacity:.8;margin-left:auto}
+main{padding:16px 18px 70px;max-width:1500px;margin:auto}
+h2{font-size:16px;margin:26px 0 8px}h2:first-child{margin-top:0}p{margin:4px 0 10px;max-width:78ch}
+.sub{color:var(--sub);font-size:12.5px}.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.bar label{display:inline-flex;gap:6px;align-items:center;min-height:34px}.bar input[type=checkbox]{min-height:0;width:16px;height:16px}
+.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}
+.wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
+th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap;background:var(--col)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rows tr{cursor:pointer}#rows tr:hover td{background:var(--soft)}#rows b{font-size:14px}#rows td{overflow-wrap:anywhere}
+.open{border:0;background:transparent;padding:0;min-height:0;font-weight:700;text-align:left}
+.tag{display:inline-block;border-radius:4px;padding:1px 7px;font-size:12px;white-space:nowrap;background:var(--col)}.tag.good{background:var(--goodbg);color:var(--good)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.main{background:var(--soft);color:var(--accent)}
+.empty{color:var(--sub);padding:16px}
+#drawer{position:fixed;z-index:10;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--bg);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.25);display:flex;flex-direction:column}
+#drawer .top{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}#drawer .top b{flex:1;min-width:0}#drawer form{overflow:auto;padding:14px 16px 30px;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+#drawer label{font-size:12px;color:var(--sub);display:block}#drawer label.w{grid-column:1/-1}#drawer :is(input,select,textarea){width:100%;color:var(--ink);font-size:14px;margin-top:2px}#drawer textarea{padding:8px 10px;line-height:1.6;resize:vertical;min-height:64px}
+.idea{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0}.idea h3{font-size:14.5px;margin:0 0 6px;display:flex;gap:8px;align-items:center}.idea h3 button{margin-left:auto}.idea dl{margin:0;display:grid;grid-template-columns:78px 1fr;gap:3px 10px}.idea dt{color:var(--sub);font-size:12.5px}.idea dd{margin:0;max-width:86ch}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.step{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.step.stop{border:2px solid var(--bad)}.step label{font-size:12.5px;color:var(--sub);display:block}.step input{width:100%;font-size:17px;font-weight:700;margin:3px 0}.step .sub{min-height:20px}
+.say{background:var(--soft);border-radius:8px;padding:10px 14px;margin:10px 0;max-width:86ch}
+td .sub{white-space:nowrap}#rows td:nth-child(5) .sub,#rows td:nth-child(2) .sub{white-space:normal}td.n{vertical-align:middle}td input{width:96px;text-align:right}td input.name{width:190px;text-align:left}
+ul{margin:4px 0;padding-left:20px;max-width:86ch}li{margin:3px 0}a{color:var(--accent)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:30;background:var(--head);color:var(--on);border-radius:8px;padding:9px 15px;max-width:92vw}
+@media(max-width:760px){main{padding:12px 10px 70px}header{padding:8px 10px}header h1{display:none}#status{flex-basis:100%;margin:0}input,select,textarea,#drawer :is(input,select,textarea){font-size:16px}
+ #list table,#list tbody,#list tr,#list td{display:block}#list thead{display:none}#list tr{padding:10px 12px;border-bottom:1px solid var(--line)}#list td{border:0;padding:1px 0;text-align:left!important;white-space:normal}#list td[data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub);font-size:12px}
+ #drawer form{grid-template-columns:1fr}.idea dl{grid-template-columns:1fr}.idea dd{margin-bottom:6px}}
+</style></head><body>
+<header><h1>시장</h1><button data-tab="rivals">경쟁자</button><button data-tab="money">수익 계산</button><button data-tab="ideas">아이디어 판단</button><span id="status" role="status"></span></header>
+<main id="view"></main><aside id="drawer" hidden aria-label="자세히 보기와 수정"></aside><div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=i=>document.getElementById(i),store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function h(tag,attrs,...kids){const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k.startsWith('on'))n.addEventListener(k.slice(2),v);else if(k==='class')n.className=v;else if(k==='value')n.value=v;else n.setAttribute(k,v===true?'':v)}n.append(...kids.flat().filter(x=>x!=null&&x!==false));return n}
+const theme=new URLSearchParams(location.search).get('theme')||store.get('idea-theme',matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme==='dark'?'dark':'light';
+const GRADES=['1순위','후보','참고','제외'],STATES=['성장 중','운영 중','느려짐','멈춤','미확인'],FACES=['얼굴 없음','얼굴 공개','미확인','해당 없음'],VERDICTS=['채택','후보','보류','제외'];
+const TONE={'성장 중':'good','운영 중':'main','느려짐':'warn','멈춤':'bad','채택':'good','후보':'main','보류':'warn','제외':'bad','1순위':'good'};
+let D=null,tab=store.get('market-tab','rivals'),view=store.get('market-view',{live:true,face:'',sort:'grade',q:''}),open=null,busy=false;
+const tag=v=>v?h('span',{class:'tag '+(TONE[v]||'')},v):null;
+const big=n=>n==null?'':n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':n.toLocaleString('ko-KR');
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const say=t=>{const n=$('toast');n.textContent=t;n.hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>n.hidden=true,4500)};
+function status(t){$('status').textContent=t??(D?'마지막 수정 '+new Date(D.updatedAt).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+(D.updatedBy||''):'불러오는 중…')}
+async function api(options={}){
+ let res;try{res=await fetch('/api/market',{credentials:'same-origin',redirect:'manual',...options})}catch{throw Error('인터넷 연결을 확인해 주세요.')}
+ if(res.type==='opaqueredirect'||res.status===403)throw Error('로그인이 만료되었습니다. 로드맵을 새로고침해 주세요.');
+ let d;try{d=await res.json()}catch{throw Error('서버 응답을 읽지 못했습니다.')}
+ if(!res.ok)throw Object.assign(Error(d.error||'저장하지 못했습니다.'),{status:res.status,data:d.data});return d
+}
+async function load(){status();try{D=(await api()).data;status();draw()}catch(e){status('');$('view').replaceChildren(h('p',{},e.message),h('button',{onclick:load},'다시 불러오기'))}}
+/* Returns true when saved. On a conflict the newer copy is shown and the typed text stays in the form. */
+async function save(changes){
+ if(busy)return false;busy=true;status('저장 중…');
+ try{D=(await api({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes})})).data;status();return true}
+ catch(e){if(e.data){D=e.data;say(e.message+(changes[0].list==='money'?' 최신 숫자로 바꿨으니 다시 입력해 주세요.':' 최신 내용을 불러왔습니다. 입력한 내용은 그대로 있으니 확인 후 다시 저장해 주세요.'))}else say(e.message);status();return false}
+ finally{busy=false}
+}
+const months=s=>{if(!s)return null;const [y,m]=s.split('-').map(Number),n=new Date();return Math.max(1,(n.getFullYear()-y)*12+n.getMonth()+1-m)};
+const days=s=>s&&s.length>7?Math.round((Date.now()-Date.parse(s))/864e5):null;
+/* ---------- 경쟁자 ---------- */
+function shown(){
+ const q=view.q.trim().toLowerCase(),rate=x=>x.followers&&x.medianViews?x.medianViews/x.followers:-1,speed=x=>x.followers&&months(x.started)?x.followers/months(x.started):-1;
+ const sort={grade:(a,b)=>GRADES.indexOf(a.grade)-GRADES.indexOf(b.grade)||speed(b)-speed(a),speed:(a,b)=>speed(b)-speed(a),rate:(a,b)=>rate(b)-rate(a),followers:(a,b)=>(b.followers??-1)-(a.followers??-1)}[view.sort];
+ return D.competitors.filter(x=>(!view.live||!['멈춤','느려짐'].includes(x.state))&&(!view.face||(view.face==='sell'?!!x.price&&!/미확인/.test(x.price):x.face===view.face))&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort(sort)
+}
+function rivals(){
+ const rows=h('div',{id:'rows'}),fresh=D.competitors.filter(x=>x.state==='성장 중'),noface=fresh.filter(x=>x.face==='얼굴 없음'),sells=fresh.filter(x=>x.price&&!/미확인/.test(x.price));
+ const set=(k,v)=>{view[k]=v;store.set('market-view',{...view,q:''});list()};
+ const list=()=>{const a=shown();rows.replaceChildren(a.length?h('div',{class:'wrap',id:'list'},h('table',{},h('thead',{},h('tr',{},['등급','이름','상태','형식','파는 것과 가격'].map(t=>h('th',{},t)),['구독자','조회수 중간값','월평균 증가'].map(t=>h('th',{class:'n'},t)))),h('tbody',{},a.map(x=>{const m=months(x.started),old=days(x.lastPost);return h('tr',{onclick:e=>{if(!e.target.closest('a'))edit('competitors',x)}},
+   h('td',{},tag(x.grade)),h('td',{},h('button',{class:'open'},x.name),h('div',{class:'sub'},x.platform,x.face&&!['미확인','해당 없음'].includes(x.face)?' · '+x.face:'')),
+   h('td',{},tag(x.state),old!=null?h('div',{class:'sub'},'최근 게시 약 '+(old<1?'오늘':old+'일 전')):null),h('td',{},x.format),h('td',{'data-l':''},x.price&&x.price!=='미확인'?h('div',{},x.price):null,h('div',{class:'sub'},x.sells,x.price==='미확인'?' (가격 미확인)':'')),
+   h('td',{class:'n','data-l':'구독자'},big(x.followers)),h('td',{class:'n','data-l':'조회수 중간값'},big(x.medianViews)),h('td',{class:'n','data-l':'월평균 증가'},x.followers&&m?'+'+big(Math.round(x.followers/m)):''))})))):h('div',{class:'empty'},'조건에 맞는 계정이 없습니다.'))};
+ const facesel=h('select',{'aria-label':'조건',onchange:e=>set('face',e.target.value)},[['','모든 형식'],['얼굴 없음','얼굴 없음'],['얼굴 공개','얼굴 공개'],['sell','가격 확인됨']].map(([v,t])=>h('option',{value:v},t)));facesel.value=view.face;
+ const sort=h('select',{'aria-label':'정렬',onchange:e=>set('sort',e.target.value)},[['grade','등급순'],['speed','월평균 증가순'],['rate','구독자 대비 조회수순'],['followers','구독자순']].map(([v,t])=>h('option',{value:v},t)));sort.value=view.sort;
+ $('view').replaceChildren(h('div',{class:'say'},'성장 중인 '+fresh.length+'곳 가운데 얼굴 없는 곳은 '+noface.length+'곳, 가격이 확인된 곳은 '+sells.length+'곳입니다.'),
+  h('div',{class:'bar'},h('input',{type:'search',placeholder:'이름, 상품, 배울 점 검색','aria-label':'검색',value:view.q,oninput:e=>{view.q=e.target.value;list()}}),facesel,sort,h('label',{},h('input',{type:'checkbox',checked:view.live,onchange:e=>set('live',e.target.checked)}),'멈춘 곳 숨기기'),h('button',{onclick:()=>edit('competitors',null)},'＋ 추가'),h('button',{onclick:ask},'분석 요청 복사')),
+  rows,h('p',{class:'sub'},'월평균 증가는 구독자 수를 시작 후 지난 달수로 나눈 값입니다. 조회수는 최근 긴 영상 10~12개의 중간값이며 쇼츠는 빠져 있습니다.'));list()
+}
+async function ask(){
+ const t='ai-team 저장소 claude/market 브랜치의 README.md와 market.json을 읽고 경쟁자를 분석해 줘.\n\n1. 성장 중인 곳들의 공통점 3가지와 그 근거\n2. 내 현재 상황에서 따라 할 수 있는 것과 없는 것\n3. 아이디어 판단 가운데 바꿔야 할 것과 이유\n4. 다음에 시험할 것 1가지\n\n확인된 숫자와 추정을 구분하고, 내가 전에 말한 예시에 맞추지 말고 근거로 판단해 줘. 파일은 고치지 말고 답만 해 줘.';
+ try{await navigator.clipboard.writeText(t);say('복사했습니다. Muse나 GPT, Claude에 붙여 넣으면 됩니다.')}catch{say('복사하지 못했습니다.')}
+}
+/* ---------- 수정 ---------- */
+const FORM={competitors:[['name','이름'],['platform','플랫폼'],['grade','등급',GRADES],['state','상태',STATES],['url','링크','w'],['started','시작한 달 (2026-12)'],['lastPost','최근 게시일 (2026-12-27)'],['followers','구독자·팔로워 수','n'],['medianViews','조회수 중간값','n'],['face','얼굴',FACES],['checkedAt','확인한 날 (2026-12-27)'],['format','형식','t'],['sells','파는 것','t'],['price','가격','t'],['proof','판매·성장 근거','t'],['learn','배울 점','t'],['caution','주의할 점','t'],['source','근거 링크','w']],
+ ideas:[['title','아이디어','w'],['verdict','판단',VERDICTS],['by','처음 낸 곳'],['why','근거','t'],['against','반대 근거','t'],['next','다음 확인','t'],['date','판단한 날 (2026-12-27)']]};
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function edit(list,item){
+ const base=item?structuredClone(item):null,id=item?.id||'i'+Date.now().toString(36),fresh=list==='competitors'?{grade:'후보',state:'미확인',face:'미확인',checkedAt:today()}:{verdict:'후보',by:'대표님',date:today()},v=base||fresh,inputs={};
+ const form=h('form',{onsubmit:e=>{e.preventDefault();done()}},FORM[list].map(([k,name,type])=>{const n=Array.isArray(type)?h('select',{},type.map(t=>h('option',{value:t},t))):type==='t'?h('textarea',{rows:3}):h('input',{type:'text',inputmode:type==='n'?'numeric':null});n.value=v[k]??(Array.isArray(type)?type[0]:'');inputs[k]=n;return h('label',{class:type==='t'||type==='w'?'w':''},name,n)}));
+ const read=()=>Object.fromEntries(FORM[list].map(([k,,type])=>{const t=inputs[k].value.trim();return [k,type==='n'?(t===''?null:Number(t.replace(/,/g,''))):t]}));
+ open={dirty:()=>JSON.stringify(read())!==first};
+ async function done(){const value=read();if(!(value.name||value.title)){say('이름을 입력해 주세요.');return}if(Object.values(value).some(x=>Number.isNaN(x))){say('숫자 칸에는 숫자만 입력해 주세요.');return}
+  const latest=D[list].find(x=>x.id===id)??null;if(await save([{list,id,base:latest,value}])){shut(true);draw();say('저장했습니다. AI 팀도 같은 내용을 봅니다.')}}
+ const del=base?h('button',{type:'button',onclick:async()=>{if(!confirm('"'+(base.name||base.title)+'"을 삭제할까요?'))return;if(await save([{list,id,base:D[list].find(x=>x.id===id)??null,value:null}])){shut(true);draw();say('삭제했습니다.')}}},'삭제'):null;
+ const first=JSON.stringify(read()),box=$('drawer');
+ box.replaceChildren(h('div',{class:'top'},h('b',{},base?(base.name||base.title):'새로 추가'),base?.url&&/^https?:/.test(base.url)?h('a',{href:base.url,target:'_blank',rel:'noopener noreferrer'},'열기'):null,del,h('button',{class:'primary',onclick:done},'저장'),h('button',{onclick:()=>shut(),'aria-label':'닫기'},'×')),form);
+ box.hidden=false;if(!base)inputs.name?.focus()??inputs.title?.focus();for(const t of form.querySelectorAll('textarea'))t.style.height=Math.max(64,t.scrollHeight+2)+'px'
+}
+function shut(force){if(!open)return true;if(!force&&open.dirty()&&!confirm('저장하지 않은 내용이 있습니다. 닫을까요?'))return false;open=null;$('drawer').hidden=true;return true}
+/* ---------- 수익 ---------- */
+const STEPS=[['posts','올린 콘텐츠','아직 올린 것이 없습니다. 첫 콘텐츠를 올리는 일이 먼저입니다.'],['impressions','노출','주제가 사람들이 찾는 것인지, 대상이 맞는지 봅니다.'],['views','조회 (클릭)','제목과 첫 화면을 바꿔 봅니다.'],['visits','상품 페이지 방문','영상에서 상품으로 가는 길과 안내 문장을 봅니다.'],['orders','신청·구매','가격, 믿음, 상품 설명을 봅니다.']];
+function money(){
+ const m=structuredClone(D.money);let timer=0,saved=structuredClone(D.money);
+ const later=()=>{clearTimeout(timer);status('수정 중…');timer=setTimeout(flush,900)};
+ async function flush(){const sent=structuredClone(m);if(JSON.stringify(sent)===JSON.stringify(saved)){status();return}if(busy){later();return}if(await save([{list:'money',base:saved,value:sent}]))saved=structuredClone(D.money);else if(JSON.stringify(D.money)!==JSON.stringify(saved))money()}
+ money.flush=()=>{if(timer){clearTimeout(timer);timer=0;flush()}};
+ const numeric=(o,k,after,attrs={})=>h('input',{type:'text',inputmode:'decimal',value:o[k]==null?'':o[k].toLocaleString('ko-KR',{maximumFractionDigits:4}),...attrs,oninput:e=>{const t=e.target.value.replace(/[,\s]/g,'');if(t!==''&&!/^\d*\.?\d*$/.test(t)||t==='.')return;o[k]=t===''?null:Number(t);after();later()},onblur:e=>{e.target.value=o[k]==null?'':o[k].toLocaleString('ko-KR',{maximumFractionDigits:4})}});
+ const flow=h('div',{class:'flow'}),talk=h('div',{class:'say'}),notes={},boxes={};
+ flow.append(...STEPS.map(([k,name])=>boxes[k]=h('div',{class:'step'},h('label',{},name,numeric(m,k,stage)),notes[k]=h('div',{class:'sub'}))),
+  h('div',{class:'step'},h('label',{},'매출 (원)',numeric(m,'revenue',stage)),notes.revenue=h('div',{class:'sub'})),h('div',{class:'step'},h('label',{},'쓴 돈 (원)',numeric(m,'cost',stage)),notes.cost=h('div',{class:'sub'})));
+ function stage(){
+  let prev=null,stop=null,gap=null;for(const [k,,why] of STEPS){const v=m[k];notes[k].textContent=v==null?'미입력':prev&&k!=='impressions'?'앞 단계의 '+(v/prev*100).toLocaleString('ko-KR',{maximumFractionDigits:2})+'%':'';boxes[k].classList.remove('stop');if(v===0&&!stop&&!gap)stop=[k,why];if(v==null&&!gap&&!stop)gap=k;prev=v||null}
+  notes.revenue.textContent=m.revenue!=null&&m.orders?'1건 평균 '+won(m.revenue/m.orders):'';notes.cost.textContent=m.revenue!=null?'남은 돈 '+won(m.revenue-(m.cost||0)):'';
+  if(stop){boxes[stop[0]].classList.add('stop');talk.textContent='지금 막힌 곳: '+STEPS.find(s=>s[0]===stop[0])[1]+'. '+stop[1]}
+  else talk.textContent=gap?STEPS.find(s=>s[0]===gap)[1]+' 숫자를 입력하면 어디가 막혔는지 보입니다. 앱에 표시되지 않으면 비워 두면 됩니다.':'0인 단계가 없습니다. 비율이 가장 낮은 단계부터 하나씩 바꿔 봅니다.'
+ }
+ const body=h('tbody'),goal=h('div',{class:'bar'},h('label',{},'한 달 목표 이익',numeric(m,'goal',calc,{style:'width:140px;text-align:right'}),'원'));
+ let outs=[];
+ function calc(){for(const [p,cells] of outs){const each=p.price!=null&&p.margin!=null?p.price*p.margin/100:0,n=m.goal!=null&&each>0?Math.ceil(m.goal/each):null;cells[0].textContent=n==null?'':n.toLocaleString('ko-KR')+'건';cells[1].textContent=n!=null&&p.conversion>0?Math.ceil(n/(p.conversion/100)).toLocaleString('ko-KR')+'회':'';cells[2].textContent=n!=null&&p.hours!=null?(Math.round(n*p.hours*10)/10).toLocaleString('ko-KR')+'시간':''}}
+ function products(){outs=[];body.replaceChildren(...m.products.map((p,i)=>{const cells=[h('td',{class:'n'}),h('td',{class:'n'}),h('td',{class:'n'})];outs.push([p,cells]);return h('tr',{},h('td',{},h('input',{class:'name','aria-label':'상품 이름',maxlength:120,value:p.name,oninput:e=>{p.name=e.target.value;later()}})),['price','margin','conversion','hours'].map((k,j)=>h('td',{class:'n'},numeric(p,k,calc,{'aria-label':p.name+' '+['가격','이익률','구매 비율','건당 시간'][j]}))),cells,h('td',{},h('button',{'aria-label':p.name+' 삭제',onclick:()=>{if(p.name&&!confirm('"'+p.name+'"을 삭제할까요?'))return;m.products.splice(i,1);products();later()}},'×')))}));calc()}
+ const link=(n,t)=>h('a',{href:'https://viewtrap.stibee.com/p/'+n,target:'_blank',rel:'noopener noreferrer'},t);
+ $('view').replaceChildren(h('h2',{},'이번 달 어디서 막혔나'),h('p',{},'왼쪽부터 순서대로 봅니다. 앞 단계가 0이면 뒤를 고쳐도 매출은 0입니다.'),flow,talk,
+  h('h2',{},'목표에서 거꾸로 계산하기'),h('p',{},'가격, 이익률, 구매 비율은 아직 실적이 아니라 가정입니다. 숫자를 바꾸면 바로 다시 계산됩니다.'),goal,
+  h('div',{class:'wrap'},h('table',{},h('thead',{},h('tr',{},h('th',{},'상품'),['가격 (원)','이익률 (%)','조회 대비 구매 (%)','건당 시간','필요 판매','필요 조회수','필요 시간'].map(t=>h('th',{class:'n'},t)),h('th',{}))),body)),
+  h('div',{class:'bar'},h('button',{onclick:()=>{m.products.push({id:'p'+Date.now().toString(36),name:'새 상품',price:10000,margin:90,conversion:0.1,hours:0});products();later()}},'＋ 상품 추가')),
+  h('h2',{},'공식과 원칙'),h('ul',{},
+   h('li',{},h('b',{},'매출'),' = 노출 × 클릭 비율 × 상품 페이지로 간 비율 × 구매 비율 × 가격 (',link(75,'75호'),')'),
+   h('li',{},h('b',{},'이익'),' = 가격 × 이익률 × 조회 대비 구매 비율 × 조회수 (',link(62,'62호'),')'),
+   h('li',{},'두 공식의 구매 비율은 뜻이 다릅니다. 앞은 상품 페이지에 온 사람 기준, 뒤는 영상을 본 사람 기준이라 섞어 곱하면 안 됩니다.'),
+   h('li',{},h('b',{},'모으는 콘텐츠'),'는 새 사람을 데려오고 ',h('b',{},'설득하는 콘텐츠'),'는 살 사람을 골라 구매로 이끕니다. 둘 다 무료일 수 있고, 성공을 재는 숫자가 다릅니다. (',link(61,'61호'),')'),
+   h('li',{},'조회수만 늘릴 필요는 없습니다. 가격, 이익률, 구매 비율 가운데 대표님이 가장 올리기 쉬운 것을 고릅니다. 다만 가격을 올리면 구매 비율은 떨어질 수 있습니다.'),
+   h('li',{},'대표님은 혼자 일하므로 공식에 없는 ',h('b',{},'건당 시간'),'도 함께 봅니다. 필요 시간이 한 달에 쓸 수 있는 시간을 넘으면 그 상품만으로는 목표에 닿을 수 없습니다.')),
+  h('p',{class:'sub'},'출처는 주언규 PD 쪽 뷰트랩레터이며 유료 교육을 함께 홍보하는 자료입니다. 수강생 매출 사례는 확인되지 않아 넣지 않았습니다.'));
+ stage();products()
+}
+/* ---------- 아이디어 ---------- */
+function ideas(){
+ const sorted=[...D.ideas].sort((a,b)=>VERDICTS.indexOf(a.verdict)-VERDICTS.indexOf(b.verdict));
+ $('view').replaceChildren(h('p',{},'누가 냈는지와 관계없이 근거와 반대 근거를 같이 적고 판단합니다.'),h('div',{class:'bar'},h('button',{onclick:()=>edit('ideas',null)},'＋ 추가')),
+  ...sorted.map(x=>h('article',{class:'idea'},h('h3',{},tag(x.verdict),x.title,h('button',{'aria-label':x.title+' 수정',onclick:()=>edit('ideas',x)},'수정')),h('dl',{},[['근거',x.why],['반대 근거',x.against],['다음 확인',x.next],['처음 낸 곳',[x.by,x.date].filter(Boolean).join(' · ')]].filter(r=>r[1]).flatMap(([t,v])=>[h('dt',{},t),h('dd',{},v)])))))
+}
+function draw(){for(const b of document.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===tab));if(D)({rivals,money,ideas}[tab]||rivals)()}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{if(!shut())return;money.flush?.();tab=b.dataset.tab;store.set('market-tab',tab);draw()};
+addEventListener('keydown',e=>{if(e.key!=='Escape'||e.isComposing)return;if(open)shut();else if(parent!==window)parent.postMessage('market-close',location.origin)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)money.flush?.();else if(D&&!open&&!busy&&tab!=='money')load()});
+addEventListener('beforeunload',e=>{money.flush?.();if(open?.dirty()||busy)e.preventDefault()});
+load();
+</script></body></html>

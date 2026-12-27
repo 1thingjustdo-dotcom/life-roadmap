@@ -1,0 +1,87 @@
+// Market map (V5.44): competitors, idea verdicts and revenue numbers shared by the owner and the AI team.
+// The one copy lives in the private ai-team repository, branch claude/market, file market.json. AIs edit that file there;
+// the owner edits it through this route. Reached only after the Worker has verified the owner. Same key as the briefing.
+import page from "./market.html";
+const REPO="1thingjustdo-dotcom/ai-team",BRANCH="claude/market",FILE="market.json",MAX=600000;
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+const fail=(status,error,extra)=>Object.assign(Error(error),{status,extra});
+const LISTS=["competitors","ideas"],ID=/^[A-Za-z0-9_-]{1,64}$/;
+const FIELDS={
+ competitors:{name:200,url:2000,platform:60,grade:20,state:20,face:40,format:2000,sells:2000,price:1000,proof:2000,learn:3000,caution:3000,started:10,lastPost:10,checkedAt:10,source:2000,followers:0,medianViews:0},
+ ideas:{title:300,verdict:20,why:3000,against:3000,next:2000,by:60,date:10}
+};
+const day=v=>v===""||/^\d{4}-\d{2}(-\d{2})?$/.test(v);
+function clean(list,v){
+  if(!v||typeof v!=="object"||!ID.test(v.id||""))throw fail(400,"항목 형식이 올바르지 않습니다.");
+  const out={id:v.id};
+  for(const [k,max] of Object.entries(FIELDS[list])){const x=v[k];
+    if(max===0){if(x==null||x===""){out[k]=null;continue}if(!Number.isFinite(x)||x<0||x>1e12)throw fail(400,"숫자 형식이 올바르지 않습니다.");out[k]=x;continue}
+    if(x==null){out[k]="";continue}if(typeof x!=="string"||x.length>max)throw fail(400,"입력이 너무 길거나 형식이 다릅니다.");out[k]=x.trim()}
+  for(const k of ["started","lastPost","checkedAt","date"])if(k in out&&!day(out[k]))throw fail(400,"날짜는 2026-12 또는 2026-12-27 형식으로 적어 주세요.");
+  for(const k of ["url","source"])if(out[k]&&!/^https?:\/\//.test(out[k]))throw fail(400,"링크는 http로 시작해야 합니다.");
+  if(!(out.name||out.title))throw fail(400,"이름을 입력해 주세요.");return out
+}
+const NUMBERS=["goal","posts","impressions","views","visits","orders","revenue","cost"];
+function cleanMoney(m){
+  if(!m||typeof m!=="object"||!Array.isArray(m.products)||m.products.length>20)throw fail(400,"수익 계산 형식이 올바르지 않습니다.");
+  const num=v=>{if(v==null||v==="")return null;if(!Number.isFinite(v)||v<0||v>1e12)throw fail(400,"숫자 형식이 올바르지 않습니다.");return v},out={month:/^\d{4}-\d{2}$/.test(m.month||"")?m.month:""};
+  for(const k of NUMBERS)out[k]=num(m[k]);
+  out.products=m.products.map(p=>{if(!ID.test(p?.id||"")||typeof p.name!=="string"||p.name.length>120)throw fail(400,"상품 형식이 올바르지 않습니다.");return {id:p.id,name:p.name.trim(),price:num(p.price),margin:num(p.margin),conversion:num(p.conversion),hours:num(p.hours)}});return out
+}
+// Same content with keys in another order counts as the same item, so an AI rewriting the file is not a conflict by itself.
+const same=(a,b)=>JSON.stringify(sort(a))===JSON.stringify(sort(b));
+const sort=v=>Array.isArray(v)?v.map(sort):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,sort(v[k])])):v;
+const b64=text=>{let s="";const b=new TextEncoder().encode(text);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const text=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,"")),c=>c.charCodeAt(0)));
+async function github(env,method,path,data,allow=[]){
+  let res;try{res=await fetch("https://api.github.com/repos/"+REPO+path,{method,redirect:"manual",signal:AbortSignal.timeout(10000),...(data?{body:JSON.stringify(data)}:{}),
+   headers:{Authorization:"Bearer "+env.BRIEFING_TOKEN,Accept:"application/vnd.github+json","Content-Type":"application/json","User-Agent":"life-roadmap","X-GitHub-Api-Version":"2022-11-28"}})}catch{throw fail(502,"GitHub에 연결하지 못했습니다.")}
+  if(!res.ok&&!allow.includes(res.status))throw fail(502,res.status===401?"GitHub 열쇠가 만료되었거나 올바르지 않습니다.":"GitHub에서 자료를 가져오지 못했습니다. ("+res.status+")");
+  return {status:res.status,data:res.ok?await res.json():null}
+}
+async function read(env){
+  const r=await github(env,"GET","/contents/"+FILE+"?ref="+encodeURIComponent(BRANCH),null,[404]);
+  if(r.status===404)throw fail(404,"ai-team 저장소에 시장 자료가 아직 없습니다.");
+  let data;try{data=JSON.parse(text(r.data.content))}catch{throw fail(422,"시장 자료 파일의 형식이 깨졌습니다. AI에게 market.json을 고쳐 달라고 해 주세요.")}
+  if(!data||LISTS.some(k=>!Array.isArray(data[k]))||!Array.isArray(data.history)||!data.money)throw fail(422,"시장 자료 파일의 형식이 깨졌습니다. AI에게 market.json을 고쳐 달라고 해 주세요.");
+  return {data,sha:r.data.sha}
+}
+function apply(data,changes,today){
+  for(const c of changes){
+    if(c.list==="money"){if(!same(c.base,data.money))throw fail(409,"AI나 다른 화면에서 먼저 고친 내용이 있습니다.");data.money=cleanMoney(c.value);continue}
+    if(!LISTS.includes(c.list)||!ID.test(c.id||""))throw fail(400,"형식이 올바르지 않습니다.");
+    const rows=data[c.list],i=rows.findIndex(x=>x.id===c.id),old=i<0?null:rows[i];
+    if(!same(c.base??null,old))throw fail(409,"AI나 다른 화면에서 먼저 고친 내용이 있습니다.");
+    if(c.value===null){if(i>=0)rows.splice(i,1);continue}
+    const next=clean(c.list,{...c.value,id:c.id});if(i<0)rows.push(next);else rows[i]=next;
+    if(c.list==="competitors"&&(next.followers!=null||next.medianViews!=null)&&(!old||old.followers!==next.followers||old.medianViews!==next.medianViews)){
+      data.history=data.history.filter(h=>!(h.id===c.id&&h.date===today));data.history.push({date:today,id:c.id,followers:next.followers,medianViews:next.medianViews});
+    }
+  }
+  if(data.competitors.length>300||data.ideas.length>300)throw fail(413,"항목이 너무 많습니다.");
+}
+async function route(request,env,url){
+  const method=request.method;
+  if(url.pathname==="/market"){if(!["GET","HEAD"].includes(method))throw fail(405,"허용되지 않은 요청입니다.");return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"SAMEORIGIN"}})}
+  if(url.pathname!=="/api/market")throw fail(404,"없는 주소입니다.");
+  if(method!=="GET"&&(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json")))throw fail(403,"허용되지 않은 요청입니다.");
+  if(!env.BRIEFING_TOKEN)throw fail(503,"GitHub 열쇠가 등록되어 있지 않습니다.");
+  if(method==="GET")return json(await read(env));
+  if(method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
+  const raw=await request.arrayBuffer();if(raw.byteLength>MAX)throw fail(413,"내용이 너무 큽니다.");
+  let input;try{input=JSON.parse(new TextDecoder().decode(raw))}catch{throw fail(400,"형식이 올바르지 않습니다.")}
+  if(!Array.isArray(input?.changes)||!input.changes.length||input.changes.length>50)throw fail(400,"저장할 내용이 없습니다.");
+  // Another writer between the read and the write is retried; a change to the same item is reported instead of overwritten.
+  for(let n=0;n<4;n++){
+    const {data,sha}=await read(env),now=new Date(),today=new Date(now.getTime()+32400000).toISOString().slice(0,10);
+    try{apply(data,input.changes,today)}catch(e){if(e.status===409)e.extra={data};throw e}
+    data.updatedAt=now.toISOString();data.updatedBy="대표님";
+    const body=JSON.stringify(data,null,1)+"\n";if(new TextEncoder().encode(body).length>MAX)throw fail(413,"시장 자료가 너무 큽니다.");
+    const w=await github(env,"PUT","/contents/"+FILE,{message:"시장 자료 수정 · 로드맵",content:b64(body),sha,branch:BRANCH},[409]);
+    if(w.status!==409)return json({data,sha:w.data.content.sha});
+  }
+  throw fail(409,"다른 곳에서 동시에 고치고 있습니다. 잠시 뒤 다시 시도해 주세요.")
+}
+export async function market(request,env,url){
+  try{return await route(request,env,url)}catch(e){if(url.pathname==="/market")return new Response(e.message,{status:e.status||503});return json({error:e.status?e.message:"시장 자료를 처리하지 못했습니다.",...e.extra},e.status||503)}
+}
