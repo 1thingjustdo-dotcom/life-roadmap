@@ -3,7 +3,7 @@ import {registerHooks} from 'node:module';import http from 'node:http';import fs
 registerHooks({load(u,c,n){return u.endsWith('.html')?{format:'module',shortCircuit:true,source:'export default '+JSON.stringify(fs.readFileSync(new URL(u),'utf8'))}:n(u,c)}});
 const ROOT=process.env.ROOT||new URL('..',import.meta.url).pathname,FIX=new URL('fixtures/',import.meta.url).pathname,PORT=+(process.env.PORT||8799),ORIGIN='https://life-roadmap.test.workers.dev';
 const db=new DatabaseSync(':memory:');db.exec(fs.readFileSync(ROOT+'cloudflare/schema.sql','utf8'));
-const stmt=(q,a=[])=>({q,a,bind:(...v)=>stmt(q,v),first:async()=>db.prepare(q).get(...a)??null,all:async()=>({results:db.prepare(q).all(...a)}),run:async()=>db.prepare(q).run(...a)});
+const stmt=(q,a=[])=>({q,a,bind:(...v)=>stmt(q,v.map(x=>x instanceof ArrayBuffer?new Uint8Array(x):x)),first:async()=>db.prepare(q).get(...a)??null,all:async()=>({results:db.prepare(q).all(...a)}),run:async()=>db.prepare(q).run(...a)});
 const DB={prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push({results:/^\s*(SELECT|WITH)/i.test(s.q)?db.prepare(s.q).all(...s.a):(db.prepare(s.q).run(...s.a),[])});return o}};
 const key=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
 const jwk={...await crypto.subtle.exportKey('jwk',key.publicKey),kid:'k1'};const b64=x=>Buffer.from(x).toString('base64url');

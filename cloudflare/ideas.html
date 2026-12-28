@@ -91,6 +91,8 @@ async function load(){
  for(const [id,x] of outbox)if(!I.has(id))I.set(id,x);
  doing=new Set(d.doing||[]);loaded=true;loadedAt=Date.now();
  if(d.config){C=d.config;configRev=d.configRev}else{try{const r=await send('/config','PUT',{config:DEFAULT,rev:0});C=r.config;configRev=r.configRev}catch(e){if(e.status===409)return load()}}
+ // A task sent from the roadmap arrives unsorted; until it is opened it is sorted by the same rules as a new note.
+ for(const x of I.values())if(x.seenAt===x.createdAt&&!x.space&&x.doc.from?.startsWith('로드맵 할 일')&&!outbox.has(x.id)){const [space,kind]=guess([x.doc.from,x.title,...x.doc.sections.flatMap(v=>[v.title,v.text])].join('\n'),'-');if(space){x.space=space;x.kind=kind;touch(x,50)}}
  status();draw();flushOutbox();for(const id of [...bookDirty])saveBook(id)
 }
 const keepOutbox=()=>store.set('idea-outbox',[...outbox.values()]);

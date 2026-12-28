@@ -80,9 +80,9 @@ async function route(request,env,url){
     const c=config.results[0];return json({ideas:items.results.map(row),doing:tasks.results.map(r=>r.idea_id),config:c?JSON.parse(c.body):null,configRev:c?.rev||0});
   }
   if(path==="/api/ideas/picks"&&method==="GET"){
-    const [items,config]=await db.batch([db.prepare("SELECT id,space,kind,title FROM idea WHERE pick=1 AND done_at IS NULL AND deleted_at IS NULL ORDER BY space,updated_at DESC LIMIT 60"),db.prepare("SELECT body FROM idea_config WHERE id=1")]);
+    const [items,config]=await db.batch([db.prepare(url.searchParams.get("all")?"SELECT id,space,kind,title,pick FROM idea WHERE done_at IS NULL AND deleted_at IS NULL ORDER BY pick DESC,updated_at DESC LIMIT 1000":"SELECT id,space,kind,title,pick FROM idea WHERE pick=1 AND done_at IS NULL AND deleted_at IS NULL ORDER BY space,updated_at DESC LIMIT 60"),db.prepare("SELECT body FROM idea_config WHERE id=1")]);
     const names=new Map();for(const s of config.results[0]?JSON.parse(config.results[0].body).spaces:[]){names.set(s.id,s.name);for(const k of s.kinds)names.set(k.id,k.name)}
-    return json({picks:items.results.map(r=>({id:r.id,space:names.get(r.space)||"미분류",kind:names.get(r.kind)||"",title:r.title}))});
+    return json({picks:items.results.map(r=>({id:r.id,space:names.get(r.space)||"미분류",kind:names.get(r.kind)||"",title:r.title,pick:!!r.pick}))});
   }
   if(path==="/api/ideas"&&method==="POST"){
     const list=(await body(request)).ideas;if(!Array.isArray(list)||!list.length||list.length>200)throw fail(400,"저장할 내용이 없습니다.");
