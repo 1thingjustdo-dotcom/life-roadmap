@@ -1,0 +1,32 @@
+"""The ordinary day as time + content rows in two versions. The earlier single text must survive."""
+from lib import *
+OLD='작성중\n이른 시간에 일어나서\n산책을 하고'
+pg.goto(O+'/'); pg.wait_for_timeout(1500)
+pg.evaluate("t=>{data.roadmap.idealDay=t;run(()=>{})}",OLD); pg.wait_for_timeout(300)
+R='#road-ideal-day '; rows=lambda p:pg.evaluate("p=>[...document.querySelectorAll('#road-ideal-day [data-plan='+p+'] .ideal-row[data-ideal]')].map(r=>[r.querySelector('.ideal-time').textContent,r.querySelector('.ideal-text').textContent])",p)
+saved=lambda:pg.evaluate("JSON.parse(localStorage.getItem('life-roadmap:v1')).executionSystem?.idealDay||null")
+ok('예전 글이 1안에 줄마다 보임',[r[1] for r in rows('a')]==OLD.split('\n') and rows('b')==[],rows('a')); ok('보기만 하면 저장하지 않음',saved() is None)
+pg.click(R+"[data-plan=a] .ideal-row:nth-of-type(3) .ideal-time"); pg.wait_for_timeout(150)
+pg.keyboard.type('05~06'); pg.keyboard.press('Enter'); pg.keyboard.press('End'); pg.keyboard.type(' 기상'); pg.keyboard.press('Enter'); pg.wait_for_timeout(250)
+ok('시간과 내용 수정',rows('a')[1]==['05~06','이른 시간에 일어나서 기상'],rows('a')); ok('다른 줄과 예전 글 보존',len(rows('a'))==3 and pg.evaluate("data.roadmap.idealDay")==OLD)
+pg.click(R+"[data-plan=b] .ideal-add"); pg.wait_for_timeout(150); pg.keyboard.type('07'); pg.keyboard.press('Enter'); pg.keyboard.type('아침 식사'); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
+ok('추가 뒤 다음 줄이 이어서 열림',pg.evaluate("document.activeElement.matches('.ideal-time')")); pg.keyboard.type('09'); pg.keyboard.press('Enter'); pg.keyboard.type('일하기')
+pg.click(R+"[data-plan=a] .ideal-row:nth-of-type(4) .ideal-text"); pg.wait_for_timeout(300)
+ok('다른 줄을 누르면 저장하고 그 줄이 열림',rows('b')==[['07','아침 식사'],['09','일하기']] and pg.evaluate("document.activeElement.value")=='산책을 하고',rows('b'))
+pg.evaluate("renderAll()"); pg.wait_for_timeout(200); ok('다시 그려도 입력 중인 줄 유지',pg.evaluate("document.activeElement.value")=='산책을 하고'); pg.keyboard.type('!'); pg.keyboard.press('Escape'); pg.wait_for_timeout(200); ok('Esc는 취소',rows('a')[2][1]=='산책을 하고')
+pg.click(R+"[data-plan=b] .ideal-add"); pg.wait_for_timeout(150); pg.keyboard.press('Escape'); pg.wait_for_timeout(200); ok('빈 줄은 남지 않음',len(rows('b'))==2 and pg.locator(R+'.is-editing').count()==0)
+def drag(src,dst,below=False):
+    a=pg.locator(src).bounding_box(); c=pg.locator(dst).bounding_box(); pg.mouse.move(a['x']+a['width']/2,a['y']+a['height']/2); pg.mouse.down(); y=c['y']+(c['height']-2 if below else 2); pg.mouse.move(c['x']+60,y+5,steps=4); pg.mouse.move(c['x']+60,y,steps=3); pg.screenshot(path=S+'ideal-drag.png'); pg.mouse.up(); pg.wait_for_timeout(250)
+drag(R+"[data-plan=b] .ideal-row:nth-of-type(3) .ideal-grip",R+"[data-plan=b] .ideal-row:nth-of-type(2)"); ok('드래그로 순서 변경',[r[0] for r in rows('b')]==['09','07'],rows('b'))
+drag(R+"[data-plan=b] .ideal-row:nth-of-type(2) .ideal-grip",R+"[data-plan=a] .ideal-row:nth-of-type(2)"); ok('1안으로 옮기기',rows('a')[0]==['09','일하기'] and len(rows('b'))==1,(rows('a'),rows('b')))
+pg.evaluate("undoLast()"); pg.wait_for_timeout(250); ok('되돌리기',len(rows('a'))==3 and len(rows('b'))==2)
+n=len(rows('a')); pg.hover(R+"[data-plan=a] .ideal-row:nth-of-type(2)"); pg.click(R+"[data-plan=a] .ideal-row:nth-of-type(2) .ideal-delete"); pg.wait_for_timeout(250); ok('삭제',len(rows('a'))==n-1); pg.click('#toast button'); pg.wait_for_timeout(250); ok('삭제 되돌리기',len(rows('a'))==n)
+st('?token=TESTKEY'); pg.evaluate("cloudPush(true)"); g=wait(lambda:(lambda s:s if s['files'] else None)(st())); t='\n'.join(g['files'].values()); ok('브리핑에 두 안이 시간과 함께 들어감','1안: 작성중 / 05~06 이른 시간에 일어나서 기상' in t and '2안: 09 일하기' in t)
+pg.reload(); pg.wait_for_timeout(2000); ok('다시 열어도 유지',rows('a')[1][0]=='05~06' and len(rows('b'))==2)
+ok('검색에서도 찾음',pg.evaluate("M.searchRecords(data,'일하기','road').some(r=>r.cellKey==='vision-text:idealDay')"))
+pg.evaluate("run(()=>{for(const x of [...idealItems(data,'a'),...idealItems(data,'b')])idealRemove(data,x.id)})"); pg.wait_for_timeout(200); ok('모두 지우면 예전 글이 되살아나지 않음',rows('a')==[] and rows('b')==[]); pg.evaluate("undoLast()"); pg.wait_for_timeout(200)
+pg.set_viewport_size({'width':390,'height':844}); pg.reload(); pg.wait_for_timeout(2200); pg.evaluate("setPhoneTab('road');phoneSeg.road='ideal';paintPhoneSeg();schedulePhoneFit()"); pg.wait_for_timeout(500); pg.screenshot(path=S+'ideal-phone.png')
+w=pg.evaluate("(()=>{const r=document.querySelector('#road-ideal-day').getBoundingClientRect();return [r.left,r.right,innerWidth]})()"); ok('휴대폰 폭 안에 들어감',w[0]>=0 and w[1]<=w[2],w)
+if pg.evaluate("phoneView()"):
+    pg.click(R+"[data-plan=b] .ideal-add"); pg.wait_for_timeout(300); pg.keyboard.type('22'); pg.keyboard.press('Enter'); pg.keyboard.type('잠자기'); pg.keyboard.press('Enter'); pg.wait_for_timeout(300); ok('휴대폰에서 추가',['22','잠자기'] in rows('b'))
+finish()
