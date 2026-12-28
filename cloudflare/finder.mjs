@@ -1,0 +1,102 @@
+// New Korean-teaching videos and channels, found every morning through the official YouTube Data API (V5.55).
+// Nothing here opens YouTube's web pages. The key is the YOUTUBE_KEY secret, never in source; without it nothing runs.
+// YouTube Developer Policies III.E.4: numbers of other channels stay at most 30 days, and the lists use its plain numbers, no score of our own.
+const API="https://www.googleapis.com/youtube/v3/",REPO="1thingjustdo-dotcom/ai-team",BRANCH="found/youtube",DAY=864e5,KEEP=30,TOP=5,SMALL=10000,SHORT=180;
+export const JP="일본인 → 한국어",EN="영어권 → 한국어";
+// Both audiences get the same number of words. Three searches per word: 36 of the 100 searches a day.
+export const WORDS=[["韓国語勉強",JP],["learn korean",EN],["韓国語フレーズ",JP],["korean phrases",EN],["韓国語会話",JP],["korean conversation",EN],["韓国語聞き流し",JP],["korean listening practice",EN],["韓国語単語",JP],["korean vocabulary",EN],["韓国語発音",JP],["korean pronunciation",EN]];
+export const PICKS={views:["조회수가 큰 것",KEEP,""],week:["올린 지 7일 안에 크게 본 것",7,""],small:["작은 채널에서 크게 본 것",KEEP," AND c.subs<"+SMALL]};
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+const fail=(status,error)=>Object.assign(Error(error),{status});
+const seoul=ms=>new Date(ms+324e5).toISOString().slice(0,10);
+let ready=null;
+const ensure=env=>ready||=env.DB.batch([
+ "CREATE TABLE IF NOT EXISTS yt_video (id TEXT PRIMARY KEY, kind TEXT NOT NULL, lang TEXT NOT NULL, channel TEXT NOT NULL, title TEXT NOT NULL, posted TEXT NOT NULL, views INTEGER, likes INTEGER, comments INTEGER, found TEXT NOT NULL, at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS yt_channel (id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL, lang TEXT NOT NULL, subs INTEGER, joined TEXT, why TEXT, hidden INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS yt_run (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)"].map(q=>env.DB.prepare(q))).catch(e=>{ready=null;throw e});
+async function ask(env,path,params){
+  const u=new URL(path,API);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
+  let res;try{res=await fetch(u,{redirect:"manual",signal:AbortSignal.timeout(10000),headers:{"X-Goog-Api-Key":env.YOUTUBE_KEY,Accept:"application/json"}})}catch{throw fail(502,"유튜브에 연결하지 못했습니다.")}
+  if(res.ok)return (await res.json()).items||[];
+  let why="";try{why=(await res.json()).error?.errors?.[0]?.reason||""}catch{}
+  if(/quota|rateLimit/i.test(why)||res.status===429)throw fail(429,"유튜브의 하루 한도를 다 썼습니다. 내일 새벽에 다시 찾습니다.");
+  if([400,401,403].includes(res.status))throw fail(502,"유튜브 열쇠가 올바르지 않거나 YouTube Data API v3가 켜져 있지 않습니다.");
+  throw fail(502,"유튜브에서 자료를 가져오지 못했습니다. ("+res.status+")")
+}
+const num=v=>v==null||!Number.isFinite(+v)?null:+v;
+const seconds=s=>{const m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(s||"");return m?(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0):0};
+/* Which audience a video teaches Korean to, or null when it does not teach Korean. A search for Korean phrases also returns English lessons and streams. */
+export function audience(v){
+  const s=v.snippet||{},text=(s.title||"")+" "+(s.channelTitle||""),lang=(s.defaultAudioLanguage||s.defaultLanguage||"").slice(0,2).toLowerCase();
+  if(/[ぁ-ゖァ-ヺ]|韓国語/.test(text))return /韓国語|ハングル|한국어/.test(text)?JP:null;
+  if(lang&&!["en","ko"].includes(lang)||/[\u0400-\u04ff\u0600-\u06ff\u0900-\u0dff\u0e00-\u0e7f\u1000-\u109f\u1ea0-\u1ef9]/.test(text))return null;
+  return /korean|hangul|한국어/i.test(text)&&/learn|speak|stud(y|ies)|lesson|phrase|vocab|listen|pronounc|pronunciation|beginner|grammar|words?\b|conversation|teach|topik|class|hangul|expression|sentence/i.test(text)?EN:null
+}
+const chunks=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+const state=async env=>{const r=await env.DB.prepare("SELECT body FROM yt_run WHERE id=1").first();return r?JSON.parse(r.body):{day:"",done:[]}};
+const keep=(env,s)=>env.DB.prepare("INSERT INTO yt_run(id,body) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body").bind(JSON.stringify(s)).run();
+/* One statement for all rows: the free plan allows 50 database statements per run. */
+const bulk=(env,table,cols,update,rows)=>rows.length?env.DB.prepare("INSERT INTO "+table+"("+cols+") SELECT "+cols.map((_,i)=>"json_extract(value,'$["+i+"]')")+" FROM json_each(?) WHERE 1 ON CONFLICT(id) DO UPDATE SET "+update.map(c=>c+"=excluded."+c)).bind(JSON.stringify(rows)).run():null;
+async function channels(env,ids,langs,at){
+  const rows=(await Promise.all(chunks(ids,50).map(p=>ask(env,"channels",{part:"snippet,statistics",id:p.join(","),maxResults:"50",fields:"items(id,snippet(title,customUrl),statistics(subscriberCount,hiddenSubscriberCount))"})))).flat();
+  await bulk(env,"yt_channel",["id","name","url","lang","subs","at"],["name","url","subs","at"],rows.map(c=>[c.id,String(c.snippet?.title||"").slice(0,200),"https://www.youtube.com/"+(/^@[^\s/?#]+$/.test(c.snippet?.customUrl||"")?c.snippet.customUrl:"channel/"+c.id),langs[c.id]||EN,c.statistics?.hiddenSubscriberCount?null:num(c.statistics?.subscriberCount),at]))
+}
+async function search(env,[word,lang],now){
+  const jp=lang===JP,at=new Date(now).toISOString(),today=seoul(now);
+  const found=await Promise.all(["short","medium","long"].map(videoDuration=>ask(env,"search",{part:"id",type:"video",q:word,order:"viewCount",maxResults:"50",videoDuration,publishedAfter:new Date(now-KEEP*DAY).toISOString().slice(0,19)+"Z",relevanceLanguage:jp?"ja":"en",regionCode:jp?"JP":"US",fields:"items/id/videoId"})));
+  const ids=[...new Set(found.flat().map(x=>x.id?.videoId))].filter(x=>/^[\w-]{11}$/.test(x||""));
+  const all=(await Promise.all(chunks(ids,50).map(p=>ask(env,"videos",{part:"snippet,contentDetails,statistics",id:p.join(","),maxResults:"50",fields:"items(id,snippet(publishedAt,channelId,title,channelTitle,defaultLanguage,defaultAudioLanguage),contentDetails/duration,statistics(viewCount,likeCount,commentCount))"})))).flat();
+  const good=all.flatMap(v=>{const to=audience(v),sec=seconds(v.contentDetails?.duration);return to&&sec&&v.snippet.channelId?[{...v,to,sec}]:[]}),langs={};for(const v of good)langs[v.snippet.channelId]=v.to;
+  await channels(env,Object.keys(langs),langs,at);
+  await bulk(env,"yt_video",["id","kind","lang","channel","title","posted","views","likes","comments","found","at"],["title","views","likes","comments","at"],good.map(v=>[v.id,v.sec<=SHORT?"쇼츠":"긴 영상",v.to,v.snippet.channelId,String(v.snippet.title||"").slice(0,200),seoul(Date.parse(v.snippet.publishedAt)),num(v.statistics?.viewCount),num(v.statistics?.likeCount),num(v.statistics?.commentCount),today,at]))
+}
+/* The best of each format and audience by one of the plain rules: shorts never compete with long videos. */
+const best=async(env,pick,now,limit)=>(await env.DB.prepare("SELECT * FROM (SELECT v.id,v.kind,v.lang,v.title,v.posted,v.views,v.likes,v.comments,v.found,v.channel,c.name,c.url,c.subs,ROW_NUMBER() OVER (PARTITION BY v.kind,v.lang ORDER BY v.views DESC,v.id) n FROM yt_video v JOIN yt_channel c ON c.id=v.channel WHERE c.hidden=0 AND v.views IS NOT NULL AND v.posted>=?"+PICKS[pick][2]+") WHERE n<=? ORDER BY n").bind(seoul(now-PICKS[pick][1]*DAY),limit).all()).results;
+async function github(env,method,path,data,allow=[]){
+  const res=await fetch("https://api.github.com/repos/"+REPO+path,{method,redirect:"manual",signal:AbortSignal.timeout(10000),body:JSON.stringify(data),headers:{Authorization:"Bearer "+env.BRIEFING_TOKEN,Accept:"application/vnd.github+json","Content-Type":"application/json","User-Agent":"life-roadmap","X-GitHub-Api-Version":"2022-11-28"}});
+  if(!res.ok&&!allow.includes(res.status))throw fail(502,"AI 팀에 결과를 보내지 못했습니다. ("+res.status+")");return res.ok?res.json():null
+}
+/* The AI team reads today's best from a branch that always holds one commit, so old numbers do not pile up there. */
+async function publish(env,lists,now){
+  if(!env.BRIEFING_TOKEN)return;
+  const tree=await github(env,"POST","/git/trees",{tree:[{path:"found.json",mode:"100644",type:"blob",content:JSON.stringify({day:seoul(now),note:"유튜브 공식 창구로 찾은 최근 30일 영상. 숫자는 30일 넘게 보관하지 않는다.",lists},null,1)+"\n"}]});
+  const commit=await github(env,"POST","/git/commits",{message:"유튜브 새로 찾은 것 "+seoul(now),tree:tree.sha,parents:[]});
+  if(!await github(env,"PATCH","/git/refs/heads/"+BRANCH,{sha:commit.sha,force:true},[404,422]))await github(env,"POST","/git/refs",{ref:"refs/heads/"+BRANCH,sha:commit.sha})
+}
+async function finish(env,s,now){
+  const today=seoul(now),lists=[],why={};
+  for(const pick of Object.keys(PICKS))for(const r of await best(env,pick,now,TOP)){
+    let l=lists.find(x=>x.kind===r.kind&&x.lang===r.lang&&x.pick===PICKS[pick][0]);if(!l)lists.push(l={kind:r.kind,lang:r.lang,pick:PICKS[pick][0],videos:[]});
+    l.videos.push({title:r.title,url:"https://www.youtube.com/"+(r.kind==="쇼츠"?"shorts/":"watch?v=")+r.id,channel:r.name,channelUrl:r.url,subscribers:r.subs,posted:r.posted,views:r.views,likes:r.likes,comments:r.comments,isNew:r.found===today});why[r.channel]??=r.kind+" · "+PICKS[pick][0]}
+  /* Joining needs all three: teaches Korean (audience), a post within 30 days (the search), and today's top 5 of a rule. */
+  await env.DB.prepare("UPDATE yt_channel SET joined=?1,why=(SELECT value FROM json_each(?2) WHERE key=yt_channel.id) WHERE joined IS NULL AND id IN (SELECT key FROM json_each(?2))").bind(today,JSON.stringify(why)).run();
+  const old=(await env.DB.prepare("SELECT id,lang FROM yt_channel WHERE joined IS NOT NULL AND hidden=0 AND at<? ORDER BY at LIMIT 100").bind(new Date(now-6*DAY).toISOString()).all()).results;
+  if(old.length)await channels(env,old.map(x=>x.id),Object.fromEntries(old.map(x=>[x.id,x.lang])),new Date(now).toISOString());
+  const limit=new Date(now-KEEP*DAY).toISOString();
+  await env.DB.batch([env.DB.prepare("DELETE FROM yt_video WHERE at<? OR posted<?").bind(limit,seoul(now-KEEP*DAY)),env.DB.prepare("DELETE FROM yt_channel WHERE at<? AND hidden=0").bind(limit),env.DB.prepare("UPDATE yt_channel SET subs=NULL WHERE at<?").bind(limit)]);
+  s.finished=true;s.at=new Date(now).toISOString();delete s.error;try{await publish(env,lists,now)}catch(e){s.error=e.message}
+}
+/* One word per call, then one call to finish. The morning timer calls this every 5 minutes, so each call stays small and a failed word is tried again by the next one. */
+export async function step(env,now=Date.now()){
+  if(!env.YOUTUBE_KEY)return null;await ensure(env);
+  let s=await state(env);if(s.day!==seoul(now))s={day:seoul(now),done:[],at:s.at};if(s.finished)return s;
+  try{const next=WORDS.find(w=>!s.done.includes(w[0]));if(next){await search(env,next,now);s.done.push(next[0]);delete s.error}else await finish(env,s,now)}
+  catch(e){s.error=e.status?e.message:"유튜브 자료를 처리하지 못했습니다."}
+  await keep(env,s);return s
+}
+const shape=s=>({day:s.day,done:s.done.length,total:WORDS.length,finished:!!s.finished,at:s.at||null,error:s.error||null});
+async function route(request,env,url){
+  if(url.pathname!=="/api/found")throw fail(404,"없는 주소입니다.");await ensure(env);const now=Date.now();
+  if(request.method==="GET"){
+    const videos=new Map();for(const pick of Object.keys(PICKS))for(const r of await best(env,pick,now,40)){const v=videos.get(r.id)||{...r,picks:[]};v.picks.push(pick);videos.set(r.id,v)}
+    const own=(await env.DB.prepare("SELECT id,name,url,lang,subs,joined,why,hidden FROM yt_channel WHERE joined IS NOT NULL OR hidden=1 ORDER BY joined DESC,subs DESC LIMIT 400").all()).results,s=await state(env);
+    return json({ready:!!env.YOUTUBE_KEY,today:seoul(now),run:shape(s.day===seoul(now)?s:{day:seoul(now),done:[],at:s.at}),videos:[...videos.values()],channels:own})
+  }
+  if(request.method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
+  if(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json"))throw fail(403,"허용되지 않은 요청입니다.");
+  const raw=await request.text();let b;try{if(raw.length>2000)throw 0;b=JSON.parse(raw)}catch{throw fail(400,"형식이 올바르지 않습니다.")}
+  if(b?.action==="hide"&&/^UC[\w-]{22}$/.test(b.id||"")){await env.DB.prepare("UPDATE yt_channel SET hidden=? WHERE id=?").bind(b.hidden?1:0,b.id).run();return json({ok:true})}
+  if(b?.action!=="step")throw fail(400,"형식이 올바르지 않습니다.");
+  if(!env.YOUTUBE_KEY)throw fail(503,"유튜브 열쇠가 아직 등록되지 않았습니다.");return json({run:shape(await step(env,now))})
+}
+export async function finder(request,env,url){try{return await route(request,env,url)}catch(e){return json({error:e.status?e.message:"유튜브 자료를 처리하지 못했습니다."},e.status||503)}}

@@ -17,3 +17,7 @@ CREATE TABLE IF NOT EXISTS idea_task (idea_id TEXT PRIMARY KEY, state TEXT NOT N
 -- Independence planner (V5.50). The Worker also creates these on first use.
 CREATE TABLE IF NOT EXISTS independence (v INTEGER PRIMARY KEY, data TEXT NOT NULL, stamp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS independence_key (id INTEGER PRIMARY KEY CHECK(id=1), k TEXT NOT NULL);
+-- Videos and channels found through the official YouTube service (V5.55). The Worker also creates these on first use.
+CREATE TABLE IF NOT EXISTS yt_video (id TEXT PRIMARY KEY, kind TEXT NOT NULL, lang TEXT NOT NULL, channel TEXT NOT NULL, title TEXT NOT NULL, posted TEXT NOT NULL, views INTEGER, likes INTEGER, comments INTEGER, found TEXT NOT NULL, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS yt_channel (id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL, lang TEXT NOT NULL, subs INTEGER, joined TEXT, why TEXT, hidden INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS yt_run (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL);

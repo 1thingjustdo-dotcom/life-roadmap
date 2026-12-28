@@ -2,7 +2,7 @@
 <style>
 :root{--bg:#edf1f3;--col:#e4ebef;--card:#fff;--ink:#22323c;--sub:#566874;--line:#d3dce1;--head:#3c525f;--on:#fff;--accent:#1c6b8f;--soft:#e2eef4;--good:#1f7a4d;--goodbg:#dcefe4;--warn:#8a5a0a;--warnbg:#f6e9cc;--bad:#b23b3b;--badbg:#f5dede;color-scheme:light}
 :root[data-theme=dark]{--bg:#141e29;--col:#22303c;--card:#1e2a36;--ink:#dfe7ed;--sub:#a3b1bd;--line:#364655;--head:#121a20;--on:#e6edf1;--accent:#7cc0e8;--soft:#24465a;--good:#83d3a8;--goodbg:#214435;--warn:#f0bd5a;--warnbg:#47391c;--bad:#f08c8c;--badbg:#4d2c2f;color-scheme:dark}
-*{box-sizing:border-box}[hidden]{display:none!important}
+*{box-sizing:border-box}#found-state{white-space:normal}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
 button{cursor:pointer;padding:5px 11px;min-height:34px}button:hover{border-color:var(--accent)}input,select{padding:5px 8px;min-height:34px;max-width:100%}
@@ -23,7 +23,8 @@ th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}td.n,th.n{
 .sec{display:flex;align-items:baseline;gap:8px;margin:24px 0 8px}.sec{flex-wrap:wrap}.sec h2{margin:0;white-space:nowrap}.sec .sub{margin:0}
 .seg{display:inline-flex;gap:4px;flex-wrap:wrap}.seg+.seg{margin-left:14px}#rows+div p{max-width:none;margin:8px 0 0}.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700}.seg button span{opacity:.75;font-size:12px;margin-left:4px}
 .line.mark td:first-child{box-shadow:inset 4px 0 0 var(--tone)}.line.m-top{--tone:var(--accent)}.line.m-new{--tone:var(--good)}.line.m-hot{--tone:var(--warn)}.line.mark .open{font-size:15px}
-.lines td+td,.lines th+th{border-left:1px solid var(--line)}.go{font-size:12.5px;white-space:nowrap;margin-left:4px}.quick button{font-size:12.5px;min-height:30px;padding:3px 10px}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:4px 0 12px}.lane{border:1px solid var(--line);border-radius:10px;padding:12px 16px}.lane h2{margin:0 0 4px}.lane ol{margin:0;padding-left:22px}.lane li{padding:10px 0;border-top:1px solid var(--line)}.lane li:first-child{border-top:0}.lane li .tag{margin-left:6px}.nums2{display:flex;flex-wrap:wrap;gap:2px 14px;margin:4px 0;font-size:13px}.own{margin:10px 0}.own summary{cursor:pointer;font-weight:700;padding:6px 0}#found-state{white-space:normal}[hidden]{display:none!important}
+ .lines td+td,.lines th+th{border-left:1px solid var(--line)}.go{font-size:12.5px;white-space:nowrap;margin-left:4px}.quick button{font-size:12.5px;min-height:30px;padding:3px 10px}
 .legend{display:flex;gap:4px 14px;flex-wrap:wrap;max-width:none;margin:6px 0 0}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nums b{display:block;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}.nums span{font-size:12px;color:var(--sub)}
 .idea p{margin:0;max-width:none}.lab{display:block;font-size:12px;color:var(--sub);font-weight:600}
@@ -53,7 +54,7 @@ ul{margin:4px 0;padding-left:20px;max-width:86ch}li{margin:3px 0}a{color:var(--a
 @media(max-width:760px){main{padding:12px 10px 70px}header{padding:8px 10px}header h1{display:none}#status{flex-basis:100%;margin:0}input,select,textarea,#drawer :is(input,select,textarea){font-size:16px}
  .ideas,.now{grid-template-columns:1fr}.vs{grid-template-columns:1fr;gap:8px}.lines table,.lines tbody,.lines tr,.lines td{display:block}.lines thead{display:none}.lines tr{padding:10px 12px;border-bottom:1px solid var(--line)}.lines .line.mark{box-shadow:inset 4px 0 0 var(--tone)}.lines .line.mark td:first-child{box-shadow:none}.lines tr:last-child{border:0}.lines td,.lines td+td{border:0;padding:1px 0;width:auto!important;text-align:left!important;white-space:normal}.lines td[data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub);font-size:12px}
  .lines td.n{display:inline-block;margin-right:14px}.lines td.n:empty{display:none}.lines td.n .sub{display:inline;margin-left:3px}.seg+.seg{margin-left:0}
- #drawer form,#drawer .read{grid-template-columns:1fr}}
+ #drawer form,#drawer .read{grid-template-columns:1fr}.lanes{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header><h1>AI 사업</h1><button data-tab="team">AI 팀</button><button data-tab="rivals">경쟁자</button><button data-tab="money">수익 계산</button><span id="status" role="status"></span></header>
 <main id="view"></main><aside id="drawer" hidden aria-label="자세히 보기와 수정"></aside><div id="toast" role="status" hidden></div>
@@ -65,7 +66,7 @@ const theme=new URLSearchParams(location.search).get('theme')||store.get('idea-t
 const GRADES=['1순위','후보','참고','제외'],STATES=['성장 중','운영 중','느려짐','멈춤','미확인'],FACES=['얼굴 없음','얼굴 공개','미확인','해당 없음'],VERDICTS=['채택','후보','보류','제외'];
 const TONE={'성장 중':'good','운영 중':'main','느려짐':'warn','멈춤':'bad','채택':'good','후보':'main','보류':'warn','제외':'bad','1순위':'good'};
 const query=new URLSearchParams(location.search),embed=query.has('embed')&&parent!==window;document.documentElement.classList.toggle('embed',embed);
-let D=null,T=null,tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',...store.get('market-view',{})},open=null,busy=false;
+let D=null,T=null,F=null,tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',fkind:'쇼츠',fpick:'views',...store.get('market-view',{})},open=null,busy=false;
 const tag=v=>v?h('span',{class:'tag '+(TONE[v]||'')},v):null;
 const big=n=>n==null?'':n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':n.toLocaleString('ko-KR');
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -128,7 +129,7 @@ function rivals(){
  const found=()=>{const q=view.q.trim().toLowerCase(),age={m1:30,m3:91,m6:183,y1:365},day=r=>r.posted?Date.parse(r.posted.length<8?r.posted+'-15':r.posted):null,key={views:r=>r.views??-1,likes:r=>r.likes??-1,times:r=>r.times??-1,date:r=>day(r)??-1}[view.psort]||(r=>r.views??-1);
   return ALL.filter(r=>(!view.sns||r.sns===view.sns)&&(!view.lang||r.x?.lang===view.lang)&&(!view.subs||inSize(r.x?.followers))&&(!view.vmin||r.views>=view.vmin)&&(!view.kind||r.kind===view.kind)&&(!view.age||day(r)!=null&&(view.age==='old'?Date.now()-day(r)>365*864e5:Date.now()-day(r)<=age[view.age]*864e5))&&(!q||[r.title,r.note,r.x?.name].join(' ').toLowerCase().includes(q))).sort((p,q)=>key(q)-key(p))};
  const NOTE={'1순위':'먼저 보고 배울 곳','후보':'더 확인할 곳','참고':'직접 경쟁자는 아니지만 배울 것이 있는 곳','제외':'더 보지 않는 곳'};
- const modes=h('div',{class:'seg',role:'group','aria-label':'보기'}),filters=h('div',{class:'bar'}),quick=h('div',{class:'bar quick'}),foot=h('div',{}),byPost=()=>view.mode==='posts';
+ const modes=h('div',{class:'seg',role:'group','aria-label':'보기'}),freshBox=h('div',{id:'fresh-box'}),filters=h('div',{class:'bar'}),quick=h('div',{class:'bar quick'}),foot=h('div',{}),byPost=()=>view.mode==='posts',byNew=()=>view.mode==='new';
  const pick=(label,k,options)=>{const n=h('select',{'aria-label':label,onchange:e=>{more=60;set(k,k==='vmin'?+e.target.value:e.target.value);controls()}},options.map(([v,t])=>h('option',{value:v},t)));n.value=String(view[k]);if(n.selectedIndex<0)n.selectedIndex=0;return n};
  const controls=()=>{
   const search=h('input',{type:'search',placeholder:byPost()?'제목, 계정, 참고할 점 검색':'이름, 상품, 배울 점 검색','aria-label':'검색',value:view.q,oninput:e=>{view.q=e.target.value;list()}}),
@@ -139,12 +140,13 @@ function rivals(){
    :[pick('조건','face',[['','모든 형식'],['얼굴 없음','얼굴 없음'],['얼굴 공개','얼굴 공개'],['sell','가격 확인됨']]),pick('정렬','sort',[['grade','등급순'],['pace','구독자 성장률순'],['speed','한 달 증가순'],['followers','구독자순'],['rate','구독자 대비 조회수순'],['hits','터진 배수순']]),
     h('label',{},h('input',{type:'checkbox',checked:view.live,onchange:e=>set('live',e.target.checked)}),'멈춘 곳 숨기기'),h('button',{onclick:()=>edit('competitors',null)},'＋ 추가'),h('button',{onclick:ask},'분석 요청 복사')]));
   const jump=(t,v)=>h('button',{onclick:()=>{Object.assign(view,{subs:'',vmin:0,age:'',kind:'',psort:'views'},v);more=60;store.set('market-view',{...view,q:''});controls();list()}},t);
-  quick.hidden=!byPost();quick.replaceChildren(h('span',{class:'sub'},'바로 고르기'),jump('작은 계정에서 크게 본 것',{subs:'~1',vmin:1e4}),jump('최근 3개월 인기',{age:'m3'}),jump('오래됐지만 많이 본 것',{age:'old',vmin:1e5}),jump('처음으로',{}))
+  quick.replaceChildren(h('span',{class:'sub'},'바로 고르기'),jump('작은 계정에서 크게 본 것',{subs:'~1',vmin:1e4}),jump('최근 3개월 인기',{age:'m3'}),jump('오래됐지만 많이 본 것',{age:'old',vmin:1e5}),jump('처음으로',{}))
  };
  const list=()=>{
+  const N=byNew();for(const n of [picks,filters,rows,foot])n.hidden=N;quick.hidden=!byPost();freshBox.hidden=!N;if($('checked'))$('checked').hidden=N;
   const press=(on,t,f,n)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t,n==null?null:h('span',{},n)),count=s=>byPost()?ALL.filter(r=>!s||r.sns===s).length:D.competitors.filter(x=>onSns(x,s)&&(!view.live||!['멈춤','느려짐'].includes(x.state))).length;
   const mode=m=>{if(view.mode===m)return;view.q='';set('mode',m);controls()};
-  modes.replaceChildren(press(!byPost(),'계정',()=>mode('accounts')),press(byPost(),'콘텐츠',()=>mode('posts')));
+  modes.replaceChildren(press(!byPost()&&!N,'계정',()=>mode('accounts')),press(byPost(),'콘텐츠',()=>mode('posts')),press(N,'새로 찾은 것',()=>mode('new')));if(N){finds(freshBox);return}
   picks.replaceChildren(...['',...SNS].filter(s=>!s||s===view.sns||count(s)).map(s=>press(view.sns===s,s||'전체',()=>set('sns',s),count(s))));
   foot.replaceChildren(...(byPost()?[h('p',{class:'sub'},'"평소 대비"는 2026년 12월 28일에 본 조회수를 그 계정의 최근 12개 중간값으로 나눈 값이며 유튜브가 제공한 숫자가 아닙니다. 조회수가 광고로 늘었는지는 밖에서 알 수 없습니다.')]:
    [h('p',{class:'sub legend'},Object.entries({top:'SNS별 구독자 상위',new:'시작 1년 이내에 5천 명 이상, 또는 한 달에 10% 이상 증가',hot:'평소보다 10배 이상 터진 콘텐츠가 있음 (SNS별 3곳까지)'}).map(([k,t])=>h('span',{},h('span',{class:'tag '+MARK[k][1]},MARK[k][0]),' '+t))),
@@ -155,7 +157,30 @@ function rivals(){
   rows.replaceChildren(...GRADES.flatMap(g=>{const b=a.filter(x=>x.grade===g);return b.length?[h('div',{class:'sec'},h('h2',{},g+' '+b.length+'곳'),h('p',{class:'sub'},NOTE[g])),table(b)]:[]}))};
  /* How fresh the numbers are, per SNS, because Instagram and TikTok are checked less often than YouTube. */
  const fresh=MAIN.map(s=>{const d=D.competitors.filter(x=>onSns(x,s)&&!quiet(x)&&(!x.lang||x.lang===LANGS[0])&&x.checkedAt?.length>7).map(x=>x.checkedAt).sort().at(-1);if(!d)return null;const n=Math.max(0,days(d));return h('span',{class:n>35?'tag bad':n>10&&s==='유튜브'?'tag warn':''},s+' '+Number(d.slice(5,7))+'월 '+Number(d.slice(8))+'일')}).filter(Boolean);
- $('view').replaceChildren(h('div',{class:'bar'},modes,picks,h('span',{class:'sub',id:'checked'},'마지막 확인: ',...fresh.flatMap((n,i)=>i?[' · ',n]:[n]))),filters,quick,rows,foot);controls();list()
+ $('view').replaceChildren(h('div',{class:'bar'},modes,picks,h('span',{class:'sub',id:'checked',hidden:byNew()},'마지막 확인: ',...fresh.flatMap((n,i)=>i?[' · ',n]:[n]))),filters,quick,rows,foot,freshBox);controls();list()
+}
+/* ---------- 새로 찾은 것 ---------- */
+const RULES={views:['조회수가 큰 것','최근 30일에 올라온 영상을 조회수순으로 봅니다.'],week:['올린 지 7일 안에 크게 본 것','지금 빠르게 뜨는 주제입니다.'],small:['작은 채널에서 크게 본 것','구독자가 1만 명보다 적은 채널입니다. 구독자 덕이 아니라 콘텐츠 덕에 본 영상일 가능성이 큽니다.']};
+async function finds(box){
+ const draw=()=>{if(view.mode==='new'&&box.isConnected)paint()},post=b=>api({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)},'/api/found');
+ const pull=async()=>{try{F=await api({},'/api/found')}catch(e){if(!F){box.replaceChildren(h('p',{},e.message),h('button',{onclick:pull},'다시 불러오기'));return}say(e.message)}draw()};
+ const hide=async(c,hidden)=>{try{await post({action:'hide',id:c.id,hidden});await pull();say(hidden?c.name+' 채널을 목록에서 뺐습니다. 아래 "뺀 채널"에서 되돌릴 수 있습니다.':'다시 넣었습니다.')}catch(e){say(e.message)}};
+ const link=(t,u,c)=>h('a',{href:u,class:c||null,target:'_blank',rel:'noopener noreferrer'},t);
+ function paint(){
+  const set=(k,v)=>{view[k]=v;store.set('market-view',{...view,q:''});paint()},press=(on,t,f)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t),run=F.run,when=run.at?new Date(run.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const state=!F.ready?'유튜브 열쇠를 넣으면 매일 새벽 5시부터 자동으로 찾습니다.':run.error?run.error+(when?' 아래는 '+when+'에 찾은 목록입니다.':''):run.finished?'유튜브 '+when+' 확인':run.done?'오늘 찾는 중 '+run.done+' / '+run.total:when?'유튜브 '+when+' 확인':'아직 찾은 적이 없습니다. 내일 새벽 5시에 시작합니다.';
+  const lane=lang=>{const a=F.videos.filter(v=>v.kind===view.fkind&&v.lang===lang&&v.picks.includes(view.fpick)).slice(0,view.fmore?40:5);
+   return h('section',{class:'lane'},h('h2',{},lang),a.length?h('ol',{},a.map(v=>h('li',{},h('div',{},link(v.title,'https://www.youtube.com/'+(v.kind==='쇼츠'?'shorts/':'watch?v=')+v.id),v.found===F.today?h('span',{class:'tag good'},'새로'):null),h('div',{class:'nums2'},[['조회수',big(v.views)],['구독자',v.subs==null?'비공개':big(v.subs)],['좋아요',big(v.likes)],['댓글',big(v.comments)],['게시일',v.posted]].map(([t,n])=>h('span',{},t+' ',h('b',{},n||'–')))),h('div',{class:'sub'},link(v.name,v.url),h('button',{class:'open go',onclick:()=>hide({id:v.channel,name:v.name},true)},'이 채널 빼기'))))):h('div',{class:'empty'},'조건에 맞는 영상이 없습니다.'))};
+  const on=F.channels.filter(c=>!c.hidden),off=F.channels.filter(c=>c.hidden);
+  const own=(a,back)=>h('div',{class:'wrap lines'},h('table',{},h('tbody',{},a.map(c=>h('tr',{},h('td',{},link(c.name,c.url),h('div',{class:'sub'},c.lang)),h('td',{class:'n'},c.subs==null?'구독자 비공개':'구독자 '+big(c.subs)),h('td',{},[c.joined?c.joined+' 등록':'',c.why].filter(Boolean).join(' · ')),h('td',{},h('button',{onclick:()=>hide(c,back)},back?'빼기':'다시 넣기')))))));
+  box.replaceChildren(h('div',{class:'bar'},h('div',{class:'seg',role:'group','aria-label':'영상 종류'},['쇼츠','긴 영상'].map(k=>press(view.fkind===k,k,()=>set('fkind',k)))),h('span',{class:run.error?'tag warn':'sub',id:'found-state'},state)),
+   h('div',{class:'bar quick'},h('div',{class:'seg',role:'group','aria-label':'고르는 기준'},Object.entries(RULES).map(([k,[t]])=>press(view.fpick===k,t,()=>set('fpick',k)))),h('span',{class:'sub'},RULES[view.fpick][1])),
+   ...(F.videos.length?[h('div',{class:'lanes'},[LANGS[1],LANGS[0]].map(lane)),h('div',{class:'bar'},h('button',{onclick:()=>set('fmore',!view.fmore)},view.fmore?'5개씩만 보기':'더 보기'))]:[h('div',{class:'empty'},'찾은 영상이 없습니다.')]),
+   ...(on.length?[h('details',{class:'own'},h('summary',{},'자동으로 등록된 채널 '+on.length+'곳'),h('p',{class:'sub'},'한국어를 가르치고, 최근 30일 안에 올렸고, 그날 한 기준에서 5위 안에 든 채널입니다.'),own(on,true))]:[]),
+   ...(off.length?[h('details',{class:'own'},h('summary',{},'뺀 채널 '+off.length+'곳'),own(off,false))]:[]),
+   h('p',{class:'sub'},'숫자는 유튜브가 공식으로 제공한 것입니다. 3분 이하 영상을 쇼츠로 분류합니다. 30일이 지난 숫자는 지웁니다.'))
+ }
+ if(F)paint();else box.replaceChildren(h('p',{class:'sub'},'불러오는 중…'));await pull()
 }
 async function ask(){
  const t='ai-team 저장소 claude/market 브랜치의 README.md와 market.json을 읽고 경쟁자를 분석해 줘.\n\n1. 성장 중인 곳들의 공통점 3가지와 그 근거\n2. 내 현재 상황에서 따라 할 수 있는 것과 없는 것\n3. 아이디어 판단 가운데 바꿔야 할 것과 이유\n4. 다음에 시험할 것 1가지\n\n확인된 숫자와 추정을 구분하고, 내가 전에 말한 예시에 맞추지 말고 근거로 판단해 줘. 파일은 고치지 말고 답만 해 줘.';
