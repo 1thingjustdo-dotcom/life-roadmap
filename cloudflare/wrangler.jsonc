@@ -17,7 +17,7 @@
     }
   ],
   "triggers": {
-    "crons": ["*/5 20-21 * * *"]
+    "crons": ["*/5 19-20 * * *"]
   },
   "keep_vars": true
 }

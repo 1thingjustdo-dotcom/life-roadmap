@@ -76,7 +76,7 @@ export default {async fetch(request,env){
     return json({error:"Not found"},404);
   }catch{return json({error:"Storage unavailable"},503)}
 },
-// Every 5 minutes between 05:00 and 06:55 in Korea; does nothing without the YouTube key or once the day is finished.
+// Every 5 minutes between 04:00 and 05:55 in Korea; does nothing without the YouTube key or once the day is finished.
 async scheduled(event,env){await step(env)}};
 
 // Initial Workers Builds deployment after Git repository connection.
