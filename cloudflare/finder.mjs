@@ -13,6 +13,7 @@ let ready=null;
 const ensure=env=>ready||=env.DB.batch([
  "CREATE TABLE IF NOT EXISTS yt_video (id TEXT PRIMARY KEY, kind TEXT NOT NULL, lang TEXT NOT NULL, channel TEXT NOT NULL, title TEXT NOT NULL, posted TEXT NOT NULL, views INTEGER, likes INTEGER, comments INTEGER, found TEXT NOT NULL, at TEXT NOT NULL)",
  "CREATE TABLE IF NOT EXISTS yt_channel (id TEXT PRIMARY KEY, name TEXT NOT NULL, url TEXT NOT NULL, lang TEXT NOT NULL, subs INTEGER, joined TEXT, why TEXT, hidden INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS yt_face (id TEXT PRIMARY KEY, pic TEXT NOT NULL, at TEXT NOT NULL)",
  "CREATE TABLE IF NOT EXISTS yt_run (id INTEGER PRIMARY KEY CHECK(id=1), body TEXT NOT NULL)"].map(q=>env.DB.prepare(q))).catch(e=>{ready=null;throw e});
 async function ask(env,path,params){
   const u=new URL(path,API);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
@@ -38,8 +39,21 @@ const keep=(env,s)=>env.DB.prepare("INSERT INTO yt_run(id,body) VALUES(1,?) ON C
 /* One statement for all rows: the free plan allows 50 database statements per run. */
 const bulk=(env,table,cols,update,rows)=>rows.length?env.DB.prepare("INSERT INTO "+table+"("+cols+") SELECT "+cols.map((_,i)=>"json_extract(value,'$["+i+"]')")+" FROM json_each(?) WHERE 1 ON CONFLICT(id) DO UPDATE SET "+update.map(c=>c+"=excluded."+c)).bind(JSON.stringify(rows)).run():null;
 async function channels(env,ids,langs,at){
-  const rows=(await Promise.all(chunks(ids,50).map(p=>ask(env,"channels",{part:"snippet,statistics",id:p.join(","),maxResults:"50",fields:"items(id,snippet(title,customUrl),statistics(subscriberCount,hiddenSubscriberCount))"})))).flat();
-  await bulk(env,"yt_channel",["id","name","url","lang","subs","at"],["name","url","subs","at"],rows.map(c=>[c.id,String(c.snippet?.title||"").slice(0,200),"https://www.youtube.com/"+(/^@[^\s/?#]+$/.test(c.snippet?.customUrl||"")?c.snippet.customUrl:"channel/"+c.id),langs[c.id]||EN,c.statistics?.hiddenSubscriberCount?null:num(c.statistics?.subscriberCount),at]))
+  const rows=(await Promise.all(chunks(ids,50).map(p=>ask(env,"channels",{part:"snippet,statistics",id:p.join(","),maxResults:"50",fields:"items(id,snippet(title,customUrl,thumbnails/default/url),statistics(subscriberCount,hiddenSubscriberCount))"})))).flat();
+  await bulk(env,"yt_channel",["id","name","url","lang","subs","at"],["name","url","subs","at"],rows.map(c=>[c.id,String(c.snippet?.title||"").slice(0,200),"https://www.youtube.com/"+(/^@[^\s/?#]+$/.test(c.snippet?.customUrl||"")?c.snippet.customUrl:"channel/"+c.id),langs[c.id]||EN,c.statistics?.hiddenSubscriberCount?null:num(c.statistics?.subscriberCount),at]));
+  await faces(env,rows.map(c=>[place(/^@[^\s/?#]+$/.test(c.snippet?.customUrl||"")?"youtube.com/"+c.snippet.customUrl:"youtube.com/channel/"+c.id),picOf(c)]),at)
+}
+/* Profile pictures, by channel address as the screen writes it. */
+const place=u=>(u||"").toLowerCase().replace(/\/+$/,"").replace(/^https?:\/\/(www\.)?/,""),picOf=c=>{const u=c?.snippet?.thumbnails?.default?.url||"";return /^https:\/\/yt3\.(ggpht|googleusercontent)\.com\//.test(u)?u:""};
+const faces=(env,rows,at)=>bulk(env,"yt_face",["id","pic","at"],["pic","at"],rows.map(([id,pic])=>[id,pic,at]));
+/* Channels on file that the search did not meet get their picture here, 15 a call, until all have one. */
+async function known(env,s,now){
+  const res=env.BRIEFING_TOKEN&&await fetch("https://api.github.com/repos/"+REPO+"/contents/market.json?ref="+encodeURIComponent("claude/market"),{redirect:"manual",signal:AbortSignal.timeout(10000),headers:{Authorization:"Bearer "+env.BRIEFING_TOKEN,Accept:"application/vnd.github.raw+json","User-Agent":"life-roadmap","X-GitHub-Api-Version":"2022-11-28"}});
+  if(!res?.ok){s.faces=true;return}
+  const fresh=new Set((await env.DB.prepare("SELECT id FROM yt_face WHERE at>?").bind(new Date(now-25*DAY).toISOString()).all()).results.map(r=>r.id)),at=new Date(now).toISOString();
+  const todo=((await res.json()).competitors||[]).map(x=>[place(x.url),String(x.url||"").match(/^https:\/\/(?:www\.)?youtube\.com\/(?:channel\/(UC[\w-]{22})|(@[^/?#\s]+))/)]).filter(([k,m])=>m&&!fresh.has(k)).slice(0,15);
+  if(!todo.length){s.faces=true;return}
+  await faces(env,await Promise.all(todo.map(async([k,m])=>[k,picOf((await ask(env,"channels",{part:"snippet",...(m[1]?{id:m[1]}:{forHandle:decodeURIComponent(m[2])}),fields:"items(id,snippet/thumbnails/default/url)"}))[0])])),at)
 }
 async function search(env,[word,lang],now){
   const jp=lang===JP,at=new Date(now).toISOString(),today=seoul(now);
@@ -73,14 +87,14 @@ async function finish(env,s,now){
   const old=(await env.DB.prepare("SELECT id,lang FROM yt_channel WHERE joined IS NOT NULL AND hidden=0 AND at<? ORDER BY at LIMIT 100").bind(new Date(now-6*DAY).toISOString()).all()).results;
   if(old.length)await channels(env,old.map(x=>x.id),Object.fromEntries(old.map(x=>[x.id,x.lang])),new Date(now).toISOString());
   const limit=new Date(now-KEEP*DAY).toISOString();
-  await env.DB.batch([env.DB.prepare("DELETE FROM yt_video WHERE at<? OR posted<?").bind(limit,seoul(now-KEEP*DAY)),env.DB.prepare("DELETE FROM yt_channel WHERE at<? AND hidden=0").bind(limit),env.DB.prepare("UPDATE yt_channel SET subs=NULL WHERE at<?").bind(limit)]);
+  await env.DB.batch([env.DB.prepare("DELETE FROM yt_video WHERE at<? OR posted<?").bind(limit,seoul(now-KEEP*DAY)),env.DB.prepare("DELETE FROM yt_channel WHERE at<? AND hidden=0").bind(limit),env.DB.prepare("UPDATE yt_channel SET subs=NULL WHERE at<?").bind(limit),env.DB.prepare("DELETE FROM yt_face WHERE at<?").bind(limit)]);
   s.finished=true;s.at=new Date(now).toISOString();delete s.error;try{await publish(env,lists,now)}catch(e){s.error=e.message}
 }
-/* One word per call, then one call to finish. The morning timer calls this every 5 minutes, so each call stays small and a failed word is tried again by the next one. */
+/* One word per call, then one call to finish, then profile pictures. The morning timer calls this every 5 minutes, so each call stays small and a failed word is tried again by the next one. */
 export async function step(env,now=Date.now()){
   if(!env.YOUTUBE_KEY)return null;await ensure(env);
-  let s=await state(env);if(s.day!==seoul(now))s={day:seoul(now),done:[],at:s.at};if(s.finished)return s;
-  try{const next=WORDS.find(w=>!s.done.includes(w[0]));if(next){await search(env,next,now);s.done.push(next[0]);delete s.error}else await finish(env,s,now)}
+  let s=await state(env);if(s.day!==seoul(now))s={day:seoul(now),done:[],at:s.at};if(s.finished&&s.faces)return s;
+  try{if(s.finished)await known(env,s,now);else{const next=WORDS.find(w=>!s.done.includes(w[0]));if(next){await search(env,next,now);s.done.push(next[0]);delete s.error}else await finish(env,s,now)}}
   catch(e){s.error=e.status?e.message:"유튜브 자료를 처리하지 못했습니다."}
   await keep(env,s);return s
 }
@@ -90,7 +104,7 @@ async function route(request,env,url){
   if(request.method==="GET"){
     const videos=new Map();for(const pick of Object.keys(PICKS))for(const r of await best(env,pick,now,40)){const v=videos.get(r.id)||{...r,picks:[]};v.picks.push(pick);videos.set(r.id,v)}
     const own=(await env.DB.prepare("SELECT id,name,url,lang,subs,joined,why,hidden FROM yt_channel WHERE joined IS NOT NULL OR hidden=1 ORDER BY joined DESC,subs DESC LIMIT 400").all()).results,s=await state(env);
-    return json({ready:!!env.YOUTUBE_KEY,today:seoul(now),run:shape(s.day===seoul(now)?s:{day:seoul(now),done:[],at:s.at}),videos:[...videos.values()],channels:own})
+    return json({ready:!!env.YOUTUBE_KEY,today:seoul(now),run:shape(s.day===seoul(now)?s:{day:seoul(now),done:[],at:s.at}),videos:[...videos.values()],channels:own,faces:Object.fromEntries((await env.DB.prepare("SELECT id,pic FROM yt_face WHERE pic<>''").all()).results.map(r=>[r.id,r.pic]))})
   }
   if(request.method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
   if(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json"))throw fail(403,"허용되지 않은 요청입니다.");

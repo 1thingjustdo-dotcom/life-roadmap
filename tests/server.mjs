@@ -15,9 +15,10 @@ const VS=Array.from({length:200},(_,i)=>{const c=i%40,jp=c%2===0,noise=c===38||c
 function tube(u,o){const q=u.searchParams,p=u.pathname.split('/').pop();yt.log.push([p,o.headers?.['X-Goog-Api-Key']==='YTTEST',u.search.includes('YTTEST'),q.get('q'),q.get('videoDuration')]);
   if(yt.mode==='quota')return Response.json({error:{errors:[{reason:'quotaExceeded'}]}},{status:403});if(yt.mode==='key')return Response.json({error:{errors:[{reason:'keyInvalid'}]}},{status:400});
   if(p==='search')return Response.json({items:VS.filter(v=>v.jp===(q.get('relevanceLanguage')==='ja')&&v.len===q.get('videoDuration')).sort((a,b)=>b.views-a.views).slice(0,50).map(v=>({id:{videoId:v.id}}))});
+  if(q.get('forHandle')||q.get('part')==='snippet'&&p==='channels')return Response.json({items:/r7$/.test(q.get('forHandle')||'')?[]:[{id:CH(99),snippet:{thumbnails:{default:{url:'https://yt3.ggpht.com/known-'+(q.get('forHandle')||q.get('id')).replace('@','')}}}}]});
   const ids=q.get('id').split(',');if(ids.length>50)return Response.json({},{status:400});
   if(p==='videos')return Response.json({items:VS.filter(v=>ids.includes(v.id)).map(v=>({id:v.id,snippet:{publishedAt:ago(v.d),channelId:CH(v.c),title:v.title,channelTitle:'가상 '+v.c},contentDetails:{duration:v.sec<60?'PT'+v.sec+'S':'PT'+Math.floor(v.sec/60)+'M'+v.sec%60+'S'},statistics:{viewCount:String(v.views),likeCount:String(Math.round(v.views/30)),commentCount:String(Math.round(v.views/900))}}))});
-  return Response.json({items:ids.map(id=>{const c=+id.slice(2);return {id,snippet:{title:'가상 유튜브 '+c,customUrl:c%5?'@fake'+c:undefined},statistics:c===7?{hiddenSubscriberCount:true}:{subscriberCount:String(c%3===0?500+c*150:20000+c*9000)}}})})}
+  return Response.json({items:ids.map(id=>{const c=+id.slice(2);return {id,snippet:{title:'가상 유튜브 '+c,customUrl:c%5?'@fake'+c:undefined,thumbnails:{default:{url:'https://yt3.ggpht.com/pic'+c}}},statistics:c===7?{hiddenSubscriberCount:true}:{subscriberCount:String(c%3===0?500+c*150:20000+c*9000)}}})})}
 // Stand-in for GitHub's Git data API
 const gh={mode:'ok',ref:null,trees:{},commits:{},log:[]};let n=0;
 globalThis.fetch=async(u,o={})=>{u=String(u);
@@ -29,7 +30,7 @@ globalThis.fetch=async(u,o={})=>{u=String(u);
   if(gh.mode==='401')return new Response('{}',{status:401});if(gh.mode==='down')throw Error('net');
   const head={headers:{'github-authentication-token-expiration':'2027-03-27 00:00:00 UTC'}};
   if(p.startsWith('/contents/market.json')){const J=x=>Buffer.from(x,'utf8').toString('base64');gh.m??={sha:'m1',text:fs.readFileSync(FIX+'market.json','utf8')};
-    if(o.method==='GET'){if(gh.nofile)return new Response('{}',{status:404});return Response.json({sha:gh.m.sha,content:J(gh.m.text).replace(/(.{60})/g,'$1\n')})}
+    if((o.method||'GET')==='GET'){if(gh.nofile)return new Response('{}',{status:404});if(/raw/.test(o.headers.Accept))return new Response(gh.m.text);return Response.json({sha:gh.m.sha,content:J(gh.m.text).replace(/(.{60})/g,'$1\n')})}
     if(gh.race>0){gh.race--;const d=JSON.parse(gh.m.text);d.competitors[3].learn='AI가 방금 고침';gh.m={sha:'m'+ ++n,text:JSON.stringify(d)}}
     if(b.branch!=='claude/market')return new Response('{}',{status:422});if(b.sha!==gh.m.sha)return new Response('{}',{status:409});gh.m={sha:'m'+ ++n,text:Buffer.from(b.content,'base64').toString('utf8')};return Response.json({content:{sha:gh.m.sha}})}
   if(p.startsWith('/contents/team.json')){if(gh.noteam)return new Response('{}',{status:404});return Response.json({sha:'t1',content:fs.readFileSync(FIX+'team.json').toString('base64')})}

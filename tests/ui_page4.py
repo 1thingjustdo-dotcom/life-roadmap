@@ -8,7 +8,7 @@ fold=f.locator('.finished'); ok('완료는 접힘, 개수만 보임',fold.get_at
 t=lambda x:f.locator('tr',has_text=x).last.inner_text(); ok('업무 상태 자동','결과 도착' in f.locator('tr',has_text='KR-101').first.inner_text() and '완료' in f.locator('tr',has_text='SYS-101').first.inner_text() and '맡길 차례' in f.locator('tr',has_text='KR-104').first.inner_text() and '대기' in f.locator('tr',has_text='KR-102').first.inner_text())
 ok('지금 단계',f.locator('.stage.doing').count()==1 and '단계 6' in f.locator('.now').inner_text()); ok('저장 시각 표시','마지막 수정' in pg.inner_text('#biz-status'))
 pg.evaluate("bizFrame().contentWindow.scrollTo(0,420)"); pg.wait_for_timeout(200); pg.screenshot(path=S+'b2.png')
-tab=lambda x:(pg.click('[data-biz=%s]'%x),pg.wait_for_timeout(900)); tab('rivals'); pg.screenshot(path=S+'b3.png')
+tab=lambda x:(pg.click('[data-biz=%s]'%x),pg.wait_for_timeout(900)); tab('rivals'); f.get_by_label('한 쪽에 볼 개수').select_option('50'); pg.wait_for_timeout(150); pg.screenshot(path=S+'b3.png')
 names=lambda: f.locator('#rows .open').all_inner_texts(); ok('멈춘 곳 기본 숨김',not any('멈춘 채널' in x for x in names()),names()); n1=len(names())
 f.get_by_text('멈춘 곳 숨기기').click(); ok('멈춘 곳 다시 보기',len(names())==n1+2); f.get_by_text('멈춘 곳 숨기기').click(); f.get_by_label('조건').select_option('얼굴 없음'); ok('얼굴 없음만',len(names())==3,names()); f.get_by_label('조건').select_option('')
 kinds=lambda: f.locator('#rows table').count(); ok('1순위도 한 줄 목록',f.locator('#rows .card').count()==0 and kinds()>=3 and f.locator('#rows tr.line',has_text='가상 채널 2').first.bounding_box()['height']<90)

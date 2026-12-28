@@ -13,6 +13,7 @@ ok('쇼츠와 긴 영상이 따로',['쇼츠','긴 영상'].every(k=>j.videos.so
 ok('조회수순',g.found.lists.every(l=>l.videos.every((v,i,a)=>!i||a[i-1].views>=v.views)));ok('작은 채널 기준은 구독자 1만 미만',g.found.lists.filter(l=>/작은/.test(l.pick)).every(l=>l.videos.every(v=>v.subscribers<10000)));
 ok('한국어를 가르치지 않는 영상은 뺌',!j.videos.some(v=>/英語|English/.test(v.title)));ok('순위에 든 채널만 등록',j.channels.length>0&&j.channels.every(c=>c.why&&g.found.lists.some(l=>l.videos.some(v=>v.channelUrl===c.url))),j.channels.length);
 ok('구독자 비공개는 빈칸',j.videos.filter(v=>v.channel.endsWith('0007')).every(v=>v.subs===null));
+ok('프로필 사진: 찾은 채널과 이미 있던 채널',Object.keys(j.faces).some(k=>k.startsWith('youtube.com/@fake'))&&j.faces['youtube.com/@fixture-r1']?.startsWith('https://yt3.')&&j.faces['youtube.com/@fixture-r7']===undefined&&Object.values(j.faces).every(u=>u.startsWith('https://yt3.')),JSON.stringify(j.faces).slice(0,300));
 const c=j.channels[0];[s]=await call('POST',{action:'hide',id:c.id,hidden:true});[,j]=await call('GET');ok('목록에서 빼면 영상도 사라짐',s===200&&j.channels.find(x=>x.id===c.id).hidden===1&&!j.videos.some(v=>v.channel===c.id));[s]=await call('POST',{action:'hide',id:c.id,hidden:false});[,j]=await call('GET');ok('되돌리기',j.videos.some(v=>v.channel===c.id));
 for(const b of [{action:'x'},{action:'hide',id:"' OR 1"},null]){[s]=await call('POST',b||undefined);ok('잘못된 요청 거부',s===400,s)}
 await st('?days=1&ytmode=quota&cron=2');[,j]=await call('GET');ok('한도가 다 차면 이유를 보이고 어제 목록은 유지',/한도/.test(j.run.error)&&j.run.done===0&&j.videos.length>0,JSON.stringify(j.run));
