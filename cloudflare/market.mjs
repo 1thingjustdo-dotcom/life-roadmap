@@ -5,10 +5,11 @@ import page from "./market.html";
 const REPO="1thingjustdo-dotcom/ai-team",BRANCH="claude/market",FILE="market.json",MAX=600000;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const fail=(status,error,extra)=>Object.assign(Error(error),{status,extra});
-const LISTS=["competitors","ideas"],ID=/^[A-Za-z0-9_-]{1,64}$/;
+const LISTS=["competitors","ideas","posts"],ID=/^[A-Za-z0-9_-]{1,64}$/;
 const FIELDS={
- competitors:{name:200,url:2000,platform:60,grade:20,state:20,face:40,format:2000,sells:2000,price:1000,proof:2000,learn:3000,caution:3000,started:10,lastPost:10,checkedAt:10,source:2000,followers:0,medianViews:0},
- ideas:{title:300,verdict:20,why:3000,against:3000,next:2000,by:60,date:10}
+ competitors:{name:200,url:2000,platform:60,lang:40,grade:20,state:20,face:40,format:2000,sells:2000,price:1000,proof:2000,learn:3000,caution:3000,started:10,lastPost:10,checkedAt:10,source:2000,followers:0,medianViews:0},
+ ideas:{title:300,verdict:20,why:3000,against:3000,next:2000,by:60,date:10},
+ posts:{title:300,url:2000,account:64,sns:20,kind:20,posted:10,note:2000,checkedAt:10,views:0,likes:0,comments:0,shares:0,times:0}
 };
 const day=v=>v===""||/^\d{4}-\d{2}(-\d{2})?$/.test(v);
 function clean(list,v){
@@ -17,7 +18,7 @@ function clean(list,v){
   for(const [k,max] of Object.entries(FIELDS[list])){const x=v[k];
     if(max===0){if(x==null||x===""){out[k]=null;continue}if(!Number.isFinite(x)||x<0||x>1e12)throw fail(400,"숫자 형식이 올바르지 않습니다.");out[k]=x;continue}
     if(x==null){out[k]="";continue}if(typeof x!=="string"||x.length>max)throw fail(400,"입력이 너무 길거나 형식이 다릅니다.");out[k]=x.trim()}
-  for(const k of ["started","lastPost","checkedAt","date"])if(k in out&&!day(out[k]))throw fail(400,"날짜는 2026-12 또는 2026-12-27 형식으로 적어 주세요.");
+  for(const k of ["started","lastPost","checkedAt","date","posted"])if(k in out&&!day(out[k]))throw fail(400,"날짜는 2026-12 또는 2026-12-27 형식으로 적어 주세요.");
   for(const k of ["url","source"])if(out[k]&&!/^https?:\/\//.test(out[k]))throw fail(400,"링크는 http로 시작해야 합니다.");
   if(!(out.name||out.title))throw fail(400,"이름을 입력해 주세요.");return out
 }
@@ -43,6 +44,7 @@ async function read(env){
   const r=await github(env,"GET","/contents/"+FILE+"?ref="+encodeURIComponent(BRANCH),null,[404]);
   if(r.status===404)throw fail(404,"ai-team 저장소에 시장 자료가 아직 없습니다.");
   let data;try{data=JSON.parse(text(r.data.content))}catch{throw fail(422,"시장 자료 파일의 형식이 깨졌습니다. AI에게 market.json을 고쳐 달라고 해 주세요.")}
+  if(data)data.posts??=[];
   if(!data||LISTS.some(k=>!Array.isArray(data[k]))||!Array.isArray(data.history)||!data.money)throw fail(422,"시장 자료 파일의 형식이 깨졌습니다. AI에게 market.json을 고쳐 달라고 해 주세요.");
   return {data,sha:r.data.sha}
 }
@@ -58,7 +60,7 @@ function apply(data,changes,today){
       data.history=data.history.filter(h=>!(h.id===c.id&&h.date===today));data.history.push({date:today,id:c.id,followers:next.followers,medianViews:next.medianViews});
     }
   }
-  if(data.competitors.length>300||data.ideas.length>300)throw fail(413,"항목이 너무 많습니다.");
+  if(data.competitors.length>300||data.ideas.length>300||data.posts.length>1000)throw fail(413,"항목이 너무 많습니다.");
 }
 // How the AI team is built and where it stands. The AIs keep team.json; job results are read from the files themselves:
 // on main the owner has accepted it, on a claude/ branch it is waiting for review or approval.

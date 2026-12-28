@@ -6,7 +6,7 @@
   {
    "id": "r1",
    "name": "가상 채널 1",
-   "url": "https://example.com/1",
+   "url": "https://www.youtube.com/@fixture-r1",
    "platform": "유튜브·노션",
    "grade": "1순위",
    "state": "운영 중",
@@ -22,12 +22,13 @@
    "learn": "배울 점 예시 1. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 1. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/1"
+   "source": "https://example.com/1",
+   "lang": "한국인 → 일본어"
   },
   {
    "id": "r2",
    "name": "가상 채널 2",
-   "url": "https://example.com/2",
+   "url": "https://www.youtube.com/@fixture-r2",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "성장 중",
@@ -43,12 +44,13 @@
    "learn": "배울 점 예시 2. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 2. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/2"
+   "source": "https://example.com/2",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r3",
    "name": "가상 채널 3",
-   "url": "https://example.com/3",
+   "url": "https://www.youtube.com/@fixture-r3",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "성장 중",
@@ -64,12 +66,13 @@
    "learn": "배울 점 예시 3. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 3. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/3"
+   "source": "https://example.com/3",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r4",
    "name": "가상 채널 4",
-   "url": "https://example.com/4",
+   "url": "https://www.youtube.com/@fixture-r4",
    "platform": "유튜브",
    "grade": "후보",
    "state": "성장 중",
@@ -85,12 +88,13 @@
    "learn": "배울 점 예시 4. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 4. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/4"
+   "source": "https://example.com/4",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r5",
    "name": "가상 채널 5",
-   "url": "https://example.com/5",
+   "url": "https://www.youtube.com/@fixture-r5",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "성장 중",
@@ -106,12 +110,13 @@
    "learn": "배울 점 예시 5. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 5. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/5"
+   "source": "https://example.com/5",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r6",
    "name": "가상 채널 6",
-   "url": "https://example.com/6",
+   "url": "https://www.youtube.com/@fixture-r6",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "운영 중",
@@ -127,12 +132,13 @@
    "learn": "배울 점 예시 6. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 6. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/6"
+   "source": "https://example.com/6",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r7",
    "name": "가상 채널 7",
-   "url": "https://example.com/7",
+   "url": "https://www.youtube.com/@fixture-r7",
    "platform": "유튜브",
    "grade": "후보",
    "state": "성장 중",
@@ -148,12 +154,13 @@
    "learn": "배울 점 예시 7. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 7. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/7"
+   "source": "https://example.com/7",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r8",
    "name": "가상 채널 8",
-   "url": "https://example.com/8",
+   "url": "https://www.youtube.com/@fixture-r8",
    "platform": "유튜브",
    "grade": "후보",
    "state": "운영 중",
@@ -169,7 +176,8 @@
    "learn": "배울 점 예시 8. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 8. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/8"
+   "source": "https://example.com/8",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r9",
@@ -190,12 +198,13 @@
    "learn": "배울 점 예시 9. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 9. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/9"
+   "source": "https://example.com/9",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r10",
    "name": "가상 채널 10",
-   "url": "https://example.com/10",
+   "url": "https://www.youtube.com/@fixture-r10",
    "platform": "유튜브",
    "grade": "후보",
    "state": "성장 중",
@@ -211,7 +220,8 @@
    "learn": "배울 점 예시 10. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 10. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/10"
+   "source": "https://example.com/10",
+   "lang": "일본인 → 한국어"
   },
   {
    "id": "r11",
@@ -232,7 +242,8 @@
    "learn": "배울 점 예시 11. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 11. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/11"
+   "source": "https://example.com/11",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r12",
@@ -253,7 +264,8 @@
    "learn": "배울 점 예시 12. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 12. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/12"
+   "source": "https://example.com/12",
+   "lang": "일본인 → 한국어"
   },
   {
    "id": "r13",
@@ -274,12 +286,13 @@
    "learn": "배울 점 예시 13. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 13. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/13"
+   "source": "https://example.com/13",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r14",
    "name": "가상 채널 14",
-   "url": "https://example.com/14",
+   "url": "https://www.youtube.com/@fixture-r14",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "운영 중",
@@ -295,12 +308,13 @@
    "learn": "배울 점 예시 14. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 14. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/14"
+   "source": "https://example.com/14",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r15",
    "name": "가상 채널 15",
-   "url": "https://example.com/15",
+   "url": "https://www.youtube.com/@fixture-r15",
    "platform": "유튜브",
    "grade": "1순위",
    "state": "운영 중",
@@ -316,7 +330,8 @@
    "learn": "배울 점 예시 15. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 15. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/15"
+   "source": "https://example.com/15",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r16",
@@ -337,7 +352,8 @@
    "learn": "배울 점 예시 16. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 16. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/16"
+   "source": "https://example.com/16",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r17",
@@ -358,12 +374,13 @@
    "learn": "배울 점 예시 17. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 17. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/17"
+   "source": "https://example.com/17",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r18",
    "name": "가상 채널 18",
-   "url": "https://example.com/18",
+   "url": "https://www.youtube.com/@fixture-r18",
    "platform": "유튜브",
    "grade": "참고",
    "state": "운영 중",
@@ -379,12 +396,13 @@
    "learn": "배울 점 예시 18. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 18. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/18"
+   "source": "https://example.com/18",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r19",
    "name": "멈춘 채널 19",
-   "url": "https://example.com/19",
+   "url": "https://www.youtube.com/@fixture-r19",
    "platform": "유튜브",
    "grade": "참고",
    "state": "느려짐",
@@ -400,12 +418,13 @@
    "learn": "배울 점 예시 19. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 19. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/19"
+   "source": "https://example.com/19",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r20",
    "name": "멈춘 채널 20",
-   "url": "https://example.com/20",
+   "url": "https://www.youtube.com/@fixture-r20",
    "platform": "유튜브",
    "grade": "제외",
    "state": "멈춤",
@@ -421,7 +440,8 @@
    "learn": "",
    "caution": "주의할 점 예시 20. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/20"
+   "source": "https://example.com/20",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r21",
@@ -442,7 +462,8 @@
    "learn": "배울 점 예시 21. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 21. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/21"
+   "source": "https://example.com/21",
+   "lang": "영어권 → 한국어"
   },
   {
    "id": "r22",
@@ -463,7 +484,8 @@
    "learn": "배울 점 예시 22. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "caution": "주의할 점 예시 22. 두 줄로 넘어가는 길이를 확인하기 위한 문장입니다.",
    "checkedAt": "2026-12-27",
-   "source": "https://example.com/22"
+   "source": "https://example.com/22",
+   "lang": "영어권 → 한국어"
   }
  ],
  "ideas": [
@@ -713,36 +735,54 @@
    "medianViews": 11800
   }
  ],
- "hits": [
+ "posts": [
   {
-   "id": "r3",
+   "id": "p1",
+   "account": "r3",
+   "sns": "유튜브",
    "title": "가상 콘텐츠: 편의점에서 쓰는 말",
    "url": "https://example.com/a",
    "kind": "긴 영상",
-   "posted": "2026년 9월쯤",
+   "note": "한 장소에서 쓰는 말만 모음",
    "views": 200000,
    "times": 62.5,
-   "note": "한 장소에서 쓰는 말만 모음"
+   "posted": "2026-09",
+   "checkedAt": "2026-12-27",
+   "likes": null,
+   "comments": null,
+   "shares": null
   },
   {
-   "id": "r13",
+   "id": "p2",
+   "account": "r13",
+   "sns": "인스타그램",
    "title": "가상 릴스: 숫자 읽기 3초",
    "url": "https://example.com/b",
    "kind": "릴스",
-   "posted": "2026-11-02",
+   "note": "3초 안에 답하게 함",
    "views": 90000,
    "times": 3.5,
-   "note": "3초 안에 답하게 함"
+   "posted": "2026-11-02",
+   "checkedAt": "2026-12-27",
+   "likes": null,
+   "comments": null,
+   "shares": null
   },
   {
-   "id": "r9",
+   "id": "p3",
+   "account": "r9",
+   "sns": "틱톡",
    "title": "가상 틱톡: 자주 틀리는 말",
    "url": "https://example.com/c",
    "kind": "틱톡",
-   "posted": "2026-12-01",
+   "note": "",
    "views": 81000,
    "times": 10,
-   "note": ""
+   "posted": "2026-12-01",
+   "checkedAt": "2026-12-27",
+   "likes": null,
+   "comments": null,
+   "shares": null
   }
  ]
 }
