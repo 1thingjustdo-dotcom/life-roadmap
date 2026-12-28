@@ -2,6 +2,7 @@
 import {ideas} from "./ideas.mjs";
 import {briefing} from "./briefing.mjs";
 import {market} from "./market.mjs";
+import {independence} from "./independence.mjs";
 const MAX=1800000;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
@@ -36,6 +37,7 @@ export default {async fetch(request,env){
   if(!await authorized(request,env))return json({error:"Access required"},403);
   const url=new URL(request.url),path=url.pathname;
   if(/^\/(api\/)?ideas(\/|$)/.test(path))return ideas(request,env,url);
+  if(/^\/(api\/)?independence(\/|$)/.test(path))return independence(request,env,url);
   if(path==="/api/briefing")return briefing(request,env,url);
   if(path==="/market"||path==="/api/market"||path==="/api/team")return market(request,env,url);
   if(!path.startsWith("/api/")){

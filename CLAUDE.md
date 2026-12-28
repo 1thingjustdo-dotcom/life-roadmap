@@ -14,6 +14,7 @@
 | `index.html` | 로드맵 화면 전체. 1 홈, 2 12개월, 3 집중, 4 AI 사업 |
 | `v11-model.js` | 기록을 읽고 고치는 계산. 화면 코드는 넣지 않는다 |
 | `cloudflare/market.html` | 4번 페이지의 AI 팀, 경쟁자, 수익 계산, 아이디어 판단 |
+| `cloudflare/independence.html` | `...` 메뉴의 독립 준비. 기록은 로드맵과 다른 표에 버전별로 저장한다 |
 | `cloudflare/*.mjs` | 서버. 저장, 브리핑 전송, 시장 자료, 콘텐츠 창고 |
 | `cloudflare/DEPLOY.md` | 서버 구성 설명 |
 | `tests/` | 시험. 가짜 자료와 가짜 GitHub만 쓴다 |

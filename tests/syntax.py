@@ -3,7 +3,7 @@ import re,subprocess,sys,pathlib,collections
 R=pathlib.Path(__file__).resolve().parent.parent;bad=0
 def say(m):
     global bad;bad=1;print('실패 ',m)
-for f in ['index.html','cloudflare/market.html','cloudflare/ideas.html']:
+for f in ['index.html','cloudflare/market.html','cloudflare/ideas.html','cloudflare/independence.html']:
     s=(R/f).read_text()
     for i,x in enumerate(re.findall(r'<script(?![^>]*src=)[^>]*>(.*?)</script>',s,re.S)):
         r=subprocess.run(['node','--check','-'],input=x,capture_output=True,text=True)

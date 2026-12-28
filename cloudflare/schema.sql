@@ -14,3 +14,6 @@ CREATE TABLE IF NOT EXISTS idea_config (id INTEGER PRIMARY KEY CHECK(id=1), body
 CREATE TABLE IF NOT EXISTS idea_image (id TEXT PRIMARY KEY, mime TEXT NOT NULL, data BLOB NOT NULL, created_at TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS idea_book (id TEXT PRIMARY KEY, doc TEXT NOT NULL, deleted_at TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1);
 CREATE TABLE IF NOT EXISTS idea_task (idea_id TEXT PRIMARY KEY, state TEXT NOT NULL);
+-- Independence planner (V5.50). The Worker also creates these on first use.
+CREATE TABLE IF NOT EXISTS independence (v INTEGER PRIMARY KEY, data TEXT NOT NULL, stamp INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS independence_key (id INTEGER PRIMARY KEY CHECK(id=1), k TEXT NOT NULL);
