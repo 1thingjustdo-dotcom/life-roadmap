@@ -50,4 +50,6 @@ Both data files live on the claude/market branch of the private ai-team reposito
 ## New finds on YouTube (V5.55)
 What it finds stands in the 계정 and 콘텐츠 lists of page 4 > 경쟁자, marked NEW for 3 days. A timer in wrangler.jsonc calls the Worker every 5 minutes between 04:00 and 05:55 in Korea. Each call searches one of 12 words (6 Japanese, 6 English) through the official YouTube Data API, 36 of the 100 free searches a day, and the last call lists the best of each format and audience. Shorts and long videos never share a list. YouTube web pages are never opened by the program. Numbers older than 30 days are deleted, and no score of our own is calculated from them, as the YouTube Developer Policies require. Today's top lists also go to the found/youtube branch of the ai-team repository as a single commit.
 
+Pictures (V5.57): video thumbnails load from i.ytimg.com and channel pictures from the addresses the API gives (yt_face, 30 days). Instagram, TikTok and Threads give no picture address, so their tile opens the official embed in the side panel.
+
 Key: a Google Cloud API key restricted to YouTube Data API v3, stored as the encrypted Worker secret YOUTUBE_KEY; never in source, chat or a file. Without the secret nothing runs. To stop, delete the secret.
