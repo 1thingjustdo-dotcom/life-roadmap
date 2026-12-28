@@ -175,7 +175,7 @@
    "id": "r9",
    "name": "가상 채널 9",
    "url": "https://example.com/9",
-   "platform": "유튜브",
+   "platform": "틱톡",
    "grade": "후보",
    "state": "성장 중",
    "started": "2026-02",
@@ -217,7 +217,7 @@
    "id": "r11",
    "name": "가상 채널 11",
    "url": "https://example.com/11",
-   "platform": "유튜브",
+   "platform": "틱톡",
    "grade": "후보",
    "state": "성장 중",
    "started": "2025-05",
@@ -238,7 +238,7 @@
    "id": "r12",
    "name": "가상 채널 12",
    "url": "https://example.com/12",
-   "platform": "유튜브",
+   "platform": "인스타그램",
    "grade": "후보",
    "state": "운영 중",
    "started": "2024-08",
@@ -259,7 +259,7 @@
    "id": "r13",
    "name": "가상 채널 13",
    "url": "https://example.com/13",
-   "platform": "유튜브",
+   "platform": "인스타그램",
    "grade": "후보",
    "state": "운영 중",
    "started": "2019-01",
@@ -322,7 +322,7 @@
    "id": "r16",
    "name": "가상 채널 16",
    "url": "https://example.com/16",
-   "platform": "유튜브",
+   "platform": "인스타그램",
    "grade": "후보",
    "state": "운영 중",
    "started": "2021-04",
@@ -699,6 +699,50 @@
    "id": "r1",
    "followers": 1000,
    "medianViews": 1000
+  },
+  {
+   "date": "2026-12-07",
+   "id": "r5",
+   "followers": 19600,
+   "medianViews": 9000
+  },
+  {
+   "date": "2026-12-27",
+   "id": "r5",
+   "followers": 23600,
+   "medianViews": 11800
+  }
+ ],
+ "hits": [
+  {
+   "id": "r3",
+   "title": "가상 콘텐츠: 편의점에서 쓰는 말",
+   "url": "https://example.com/a",
+   "kind": "긴 영상",
+   "posted": "2026년 9월쯤",
+   "views": 200000,
+   "times": 62.5,
+   "note": "한 장소에서 쓰는 말만 모음"
+  },
+  {
+   "id": "r13",
+   "title": "가상 릴스: 숫자 읽기 3초",
+   "url": "https://example.com/b",
+   "kind": "릴스",
+   "posted": "2026-11-02",
+   "views": 90000,
+   "times": 3.5,
+   "note": "3초 안에 답하게 함"
+  },
+  {
+   "id": "r9",
+   "title": "가상 틱톡: 자주 틀리는 말",
+   "url": "https://example.com/c",
+   "kind": "틱톡",
+   "posted": "2026-12-01",
+   "views": 81000,
+   "times": 10,
+   "note": ""
   }
  ]
 }
