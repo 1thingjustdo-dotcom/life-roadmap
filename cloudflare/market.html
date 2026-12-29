@@ -69,7 +69,7 @@ const theme=new URLSearchParams(location.search).get('theme')||store.get('idea-t
 const GRADES=['1순위','후보','참고','제외'],STATES=['성장 중','운영 중','느려짐','멈춤','미확인'],FACES=['얼굴 없음','얼굴 공개','미확인','해당 없음'],VERDICTS=['채택','후보','보류','제외'];
 const TONE={'성장 중':'good','운영 중':'main','느려짐':'warn','멈춤':'bad','채택':'good','후보':'main','보류':'warn','제외':'bad','1순위':'good'};
 const query=new URLSearchParams(location.search),embed=query.has('embed')&&parent!==window;document.documentElement.classList.toggle('embed',embed);
-let D=null,T=null,F=null,tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
+let D=null,T=null,F=null,lost=false,tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
 const tag=v=>v?h('span',{class:'tag '+(TONE[v]||'')},v):null;
 const big=n=>n==null?'':n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':n.toLocaleString('ko-KR');
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -81,7 +81,7 @@ async function api(options={},path='/api/market'){
  let d;try{d=await res.json()}catch{throw Error('서버 응답을 읽지 못했습니다.')}
  if(!res.ok)throw Object.assign(Error(d.error||'저장하지 못했습니다.'),{status:res.status,data:d.data});return d
 }
-async function load(){status();try{if(tab==='team')T=await api({},'/api/team');else{const [d,f]=await Promise.all([api(),api({},'/api/found').catch(()=>null)]);D=d.data;F=f||F}status();if(!(tab==='money'&&document.activeElement?.closest('#view')))draw()}catch(e){status('');if(tab==='team'?T:D){draw();say(e.message);return}$('view').replaceChildren(h('p',{},e.message),h('button',{onclick:load},'다시 불러오기'))}}
+async function load(){status();try{if(tab==='team')T=await api({},'/api/team');else{const [d,f]=await Promise.all([api(),api({},'/api/found').catch(()=>null)]);D=d.data;lost=!f;F=f||F}status();if(!(tab==='money'&&document.activeElement?.closest('#view')))draw()}catch(e){status('');if(tab==='team'?T:D){draw();say(e.message);return}$('view').replaceChildren(h('p',{},e.message),h('button',{onclick:load},'다시 불러오기'))}}
 /* Returns true when saved. On a conflict the newer copy is shown and the typed text stays in the form. */
 async function save(changes){
  if(busy)return false;busy=true;status('저장 중…');
@@ -150,8 +150,13 @@ function rivals(){
   top.replaceChildren(...[h('span',{class:'sub',id:'count'},a.length?'전체 '+a.length+'개 중 '+(from+1)+'–'+Math.min(from+per,a.length):'0개'),size,nav(false),h('span',{class:'gap'}),look].filter(Boolean));end.replaceChildren(...[nav(true)].filter(Boolean));return a.slice(from,from+per)
  };
  /* Sorting and filtering use the plain numbers, so an old post that did well shows up beside the new ones. */
- const found=()=>{const q=view.q.trim().toLowerCase(),age={w1:7,m1:30,m3:91,m6:183,y1:365},day=r=>r.posted?Date.parse(r.posted.length<8?r.posted+'-15':r.posted):null,key={views:r=>r.views??-1,likes:r=>r.likes??-1,times:r=>r.times??-1,date:r=>day(r)??-1}[view.psort]||(r=>r.views??-1);
-  return ALL.filter(r=>(!view.sns||r.sns===view.sns)&&(!view.lang||r.x?.lang===view.lang)&&(!view.subs||inSize(r.x?.followers))&&(!view.vmin||r.views>=view.vmin)&&r.form===view.form&&(!view.fresh||r.fresh)&&(!view.age||day(r)!=null&&(view.age==='old'?Date.now()-day(r)>365*864e5:Date.now()-day(r)<=age[view.age]*864e5))&&(!q||[r.title,r.note,r.x?.name].join(' ').toLowerCase().includes(q))).sort((p,q)=>key(q)-key(p))};
+ const day=r=>r.posted?Date.parse(r.posted.length<8?r.posted+'-15':r.posted):null,AGE={w1:7,m1:30,m3:91,m6:183,y1:365};
+ const fits=r=>{const q=view.q.trim().toLowerCase();return (!view.lang||r.x?.lang===view.lang)&&(!view.subs||inSize(r.x?.followers))&&(!view.vmin||r.views>=view.vmin)&&(!view.fresh||r.fresh)&&(!view.age||day(r)!=null&&(view.age==='old'?Date.now()-day(r)>365*864e5:Date.now()-day(r)<=AGE[view.age]*864e5))&&(!q||[r.title,r.note,r.x?.name].join(' ').toLowerCase().includes(q))};
+ const here=r=>(!view.sns||r.sns===view.sns)&&r.form===view.form;
+ const found=()=>{const key={views:r=>r.views??-1,likes:r=>r.likes??-1,times:r=>r.times??-1,date:r=>day(r)??-1}[view.psort]||(r=>r.views??-1);return ALL.filter(r=>here(r)&&fits(r)).sort((p,q)=>key(q)-key(p))};
+ /* The filters stay on from one visit to the next, so what they hide is said out loud. */
+ const veil=n=>{const all=ALL.filter(here).length;if(n>=all)return null;const on=[view.q.trim()&&'검색어',view.lang,view.subs&&'구독자 '+SIZES[view.subs]?.[2],view.vmin&&'조회수 '+big(view.vmin)+' 이상',view.age&&{w1:'최근 7일',m1:'최근 1개월',m3:'최근 3개월',m6:'최근 6개월',y1:'최근 1년',old:'1년 넘은 것'}[view.age],view.fresh&&'NEW만'].filter(Boolean);
+  return h('div',{class:'say bar',id:'veil'},h('span',{},on.join(', ')+' 조건 때문에 '+(all-n)+'개가 숨어 있습니다.'),h('button',{onclick:()=>{Object.assign(view,{q:'',lang:'',subs:'',vmin:0,age:'',fresh:false});page=1;store.set('market-view',view);controls();list()}},'조건 지우고 모두 보기'))};
  const NOTE={'1순위':'먼저 보고 배울 곳','후보':'더 확인할 곳','참고':'직접 경쟁자는 아니지만 배울 것이 있는 곳','제외':'더 보지 않는 곳'};
  const modes=h('div',{class:'seg',role:'group','aria-label':'보기'}),forms=h('div',{class:'seg',role:'group','aria-label':'콘텐츠 종류'}),filters=h('div',{class:'bar'}),quick=h('div',{class:'bar quick'}),foot=h('div',{}),byPost=()=>view.mode==='posts';
  const pick=(label,k,options)=>{const n=h('select',{'aria-label':label,onchange:e=>{page=1;set(k,k==='vmin'?+e.target.value:e.target.value);controls()}},options.map(([v,t])=>h('option',{value:v},t)));n.value=String(view[k]);if(n.selectedIndex<0)n.selectedIndex=0;return n};
@@ -168,16 +173,16 @@ function rivals(){
  const away=()=>{const a=(F?.channels||[]).filter(c=>c.hidden);return a.length?[h('details',{class:'own'},h('summary',{},'뺀 채널 '+a.length+'곳'),h('ul',{},a.map(c=>h('li',{},c.name+' ',h('button',{onclick:()=>hide(c,false)},'다시 넣기')))))]:[]};
  const list=()=>{
   quick.hidden=!byPost();
-  const press=(on,t,f,n)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t,n==null?null:h('span',{},n)),count=s=>byPost()?ALL.filter(r=>(!s||r.sns===s)&&r.form===view.form).length:ACC.filter(x=>onSns(x,s)&&(!view.live||!['멈춤','느려짐'].includes(x.state))).length;
+  const press=(on,t,f,n)=>h('button',{type:'button','aria-pressed':String(on),onclick:f},t,n==null?null:h('span',{},n)),count=s=>byPost()?ALL.filter(r=>(!s||r.sns===s)&&r.form===view.form&&fits(r)).length:ACC.filter(x=>onSns(x,s)&&(!view.live||!['멈춤','느려짐'].includes(x.state))).length;
   const mode=m=>{if(view.mode===m)return;view.q='';page=1;set('mode',m);controls()};
-  const inForm=k=>ALL.filter(r=>r.form===k&&(!view.sns||r.sns===view.sns)).length;
+  const inForm=k=>ALL.filter(r=>r.form===k&&(!view.sns||r.sns===view.sns)&&fits(r)).length;
   forms.hidden=!byPost();forms.replaceChildren(...Object.keys(FORMS).map(k=>press(view.form===k,k,()=>{page=1;set('form',k)},inForm(k))));
   modes.replaceChildren(press(!byPost(),'계정',()=>mode('accounts')),press(byPost(),'콘텐츠',()=>mode('posts')));
   picks.replaceChildren(...['',...SNS].filter(s=>!s||s===view.sns||count(s)||byPost()&&ALL.some(r=>r.sns===s)).map(s=>press(view.sns===s,s||'전체',()=>{view.sns=s;if(byPost()&&!inForm(view.form)){const k=Object.keys(FORMS).find(inForm);if(k)view.form=k}page=1;set('sns',s)},count(s))));
   foot.replaceChildren(...(byPost()?[h('p',{class:'sub legend'},h('span',{},h('span',{class:'tag new'},'NEW'),' 찾은 지 '+NEWDAYS+'일 이내'),h('span',{},h('span',{class:'tag warn'},'HOT'),' 최근 30일 안에 올라온 것 중 같은 SNS·종류·대상에서 3위 안, 또는 평소의 10배 이상')),h('p',{class:'sub'},'"평소 대비"는 2026년 12월 28일에 본 조회수를 그 계정의 최근 12개 중간값으로 나눈 값이며 유튜브가 제공한 숫자가 아닙니다. 자동으로 찾은 것에는 표시하지 않습니다. 조회수가 광고로 늘었는지는 밖에서 알 수 없습니다.')]:
    [h('p',{class:'sub legend'},Object.entries({found:'찾은 지 '+NEWDAYS+'일 이내',top:'SNS별 구독자 상위',new:'시작 1년 이내에 5천 명 이상, 또는 한 달에 10% 이상 증가',hot:'평소보다 10배 이상 터진 콘텐츠가 있음 (SNS별 3곳까지)'}).map(([k,t])=>h('span',{},h('span',{class:'tag '+MARK[k][1]},MARK[k][0]),' '+t))),
     h('p',{class:'sub'},'프로필 사진은 유튜브 채널만 자동으로 나옵니다. 한 달 증가의 "평균"은 구독자 수를 시작 후 지난 달수로 나눈 값이고, 확인 기록이 쌓이면 최근에 실제로 늘어난 수로 바뀝니다. 조회수 중간값은 2026년 12월 28일에 본 숫자로 계산했습니다.'),...away(),...muse()]));
-  if(byPost()){const a=found(),b=cut(a);rows.replaceChildren(a.length?(view.look==='album'?album:table2)(b):h('div',{class:'empty'},'조건에 맞는 콘텐츠가 없습니다.'));return}
+  if(byPost()){const a=found(),b=cut(a);rows.replaceChildren(...[veil(a.length),a.length?(view.look==='album'?album:table2)(b):h('div',{class:'empty'},'조건에 맞는 콘텐츠가 없습니다.')].filter(Boolean));return}
   const a=shown(),part=cut(a.map((x,i)=>[GRADES.indexOf(x.grade),i,x]).sort((p,q)=>view.sort==='grade'?p[0]-q[0]||p[1]-q[1]:p[1]-q[1]).map(v=>v[2]));if(!a.length){rows.replaceChildren(h('div',{class:'empty'},'조건에 맞는 계정이 없습니다.'));return}
   if(view.sort!=='grade'){rows.replaceChildren(table(part));return}
   rows.replaceChildren(...GRADES.flatMap(g=>{const b=part.filter(x=>x.grade===g);return b.length?[h('div',{class:'sec'},h('h2',{},g+' '+a.filter(x=>x.grade===g).length+'곳'),h('p',{class:'sub'},NOTE[g])),table(b)]:[]}))};
@@ -208,7 +213,7 @@ function preview(r,[src,shape]){
 }
 /* One short line about the morning search; a problem is shown, nothing is switched off by itself. */
 function auto(){
- if(!F)return null;const r=F.run,at=r.at?new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ if(lost)return h('span',{id:'auto',class:'tag warn'},'유튜브 자동으로 찾은 영상을 불러오지 못했습니다. 나머지는 그대로 보입니다.');if(!F)return null;const r=F.run,at=r.at?new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
  return h('span',{id:'auto',class:F.ready&&r.error?'tag warn':'sub'},'유튜브 자동 찾기: '+(!F.ready?'열쇠를 넣으면 시작':r.error?r.error+(at?' 마지막으로 찾은 때 '+at:''):at?at+' 확인'+(F.waiting?' · 검수 전 '+F.waiting+'개는 숨김':'')+(F.removed?' · 엉뚱한 영상 '+F.removed+'개 뺌':''):r.done?'오늘 찾는 중 '+r.done+'/'+r.total:'내일 새벽 4시에 시작'))
 }
 /* The address belongs to Muse only: it is written into the text to send and shown nowhere else. */

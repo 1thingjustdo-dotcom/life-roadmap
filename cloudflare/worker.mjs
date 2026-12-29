@@ -3,7 +3,7 @@ import {ideas} from "./ideas.mjs";
 import {briefing} from "./briefing.mjs";
 import {market} from "./market.mjs";
 import {independence} from "./independence.mjs";
-import {finder,step} from "./finder.mjs";
+import {finder,step,post} from "./finder.mjs";
 const MAX=1800000;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
@@ -76,7 +76,7 @@ export default {async fetch(request,env){
     return json({error:"Not found"},404);
   }catch{return json({error:"Storage unavailable"},503)}
 },
-// Every 5 minutes between 04:00 and 05:55 in Korea; does nothing without the YouTube key or once the day is finished.
-async scheduled(event,env){await step(env)}};
+// Every 5 minutes between 04:00 and 05:55 in Korea, and again from 09:00 when the free daily allowance starts anew, in case the morning failed; does nothing without the YouTube key or once the day is finished.
+async scheduled(event,env){try{await post(env)}catch{}await step(env)}};
 
 // Initial Workers Builds deployment after Git repository connection.
