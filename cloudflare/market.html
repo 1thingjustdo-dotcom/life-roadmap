@@ -28,7 +28,7 @@ th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}td.n,th.n{
 .legend{display:flex;gap:4px 14px;flex-wrap:wrap;max-width:none;margin:6px 0 0}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nums b{display:block;font-size:17px;line-height:1.3;font-variant-numeric:tabular-nums}.nums span{font-size:12px;color:var(--sub)}
 .idea p{margin:0;max-width:none}.lab{display:block;font-size:12px;color:var(--sub);font-weight:600}
-.line td{cursor:pointer}.line:hover td{background:var(--soft)}.c-name{width:24%}.c-title{min-width:260px}.lines td{vertical-align:middle}.lines .cell{align-items:center}.c-sns,.c-form,.c-posted{white-space:nowrap}.c-sns{text-align:center!important}
+.line td{cursor:pointer}.line:hover td{background:var(--soft)}.c-name{width:24%}.star{border:0;background:none;padding:0;min-height:30px;width:30px;font-size:20px;line-height:1;color:var(--sub)}.star.on{color:#e0a100}.star:hover{color:#e0a100}.c-fav{width:46px;padding-left:8px!important;padding-right:8px!important;text-align:center!important}.card{position:relative}.card .star{position:absolute;top:6px;right:6px;background:var(--card);border-radius:50%;width:32px;height:32px;min-height:0}.c-title{min-width:260px}.lines td{vertical-align:middle}.lines .cell{align-items:center}.c-sns,.c-form,.c-posted{white-space:nowrap}.c-sns{text-align:center!important}
 .icon{width:22px;height:22px;display:inline-block;vertical-align:middle;object-fit:contain;border-radius:5px}.icon+.icon{margin-left:4px}.seg .icon{width:20px;height:20px;margin:0!important}.seg button.pic-b{display:inline-flex;align-items:center;gap:5px}.sub .icon{width:16px;height:16px;border-radius:3px;margin-right:3px}.tile .icon{width:26px;height:26px}
 th[draggable=true]{cursor:grab;user-select:none}th[draggable=true]:hover{color:var(--accent)}th.held{opacity:.45}th.to-left{box-shadow:inset 3px 0 0 var(--accent)}th.to-right{box-shadow:inset -3px 0 0 var(--accent)}.line .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cell{display:flex;gap:10px;align-items:flex-start}.cell>div{min-width:0}.thumb{flex:none;display:block;width:64px;height:64px;padding:0;border:0;min-height:0;border-radius:6px;overflow:hidden;background:var(--col)}.pic{display:block;width:100%;height:100%;object-fit:cover}.tile{display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:11.5px;align-content:center;line-height:1.35}.tile small{display:block;font-size:10.5px;font-weight:400;opacity:.85}.face.tile{font-size:15px}.face{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}
@@ -58,7 +58,7 @@ ul{margin:4px 0;padding-left:20px;max-width:86ch}li{margin:3px 0}a{color:var(--a
 @media(max-width:1100px){.two{grid-template-columns:1fr}.pipe{grid-template-columns:1fr;gap:20px}.pipe li:not(:last-child)::after{content:"↓";right:auto;left:18px;top:auto;bottom:-22px;transform:none}.pipe .sub{margin-bottom:4px}}
 @media(max-width:760px){.album{grid-template-columns:1fr 1fr;gap:16px 10px}main{padding:12px 10px 70px}header{padding:8px 10px}header h1{display:none}#status{flex-basis:100%;margin:0}input,select,textarea,#drawer :is(input,select,textarea){font-size:16px}
  .ideas,.now{grid-template-columns:1fr}.vs{grid-template-columns:1fr;gap:8px}.lines table,.lines tbody,.lines tr,.lines td{display:block}.lines thead{display:none}.lines tr{padding:10px 12px;border-bottom:1px solid var(--line)}.lines .line.mark{box-shadow:inset 4px 0 0 var(--tone)}.lines .line.mark td:first-child{box-shadow:none}.lines tr:last-child{border:0}.lines td,.lines td+td{border:0;padding:1px 0;width:auto!important;text-align:left!important;white-space:normal}.lines td[data-l]:not(:empty)::before{content:attr(data-l) " ";color:var(--sub);font-size:12px}
- .lines .c-sns,.lines .c-form,.lines .c-posted{display:inline-block;margin-right:10px;font-size:13px}.c-title{min-width:0}
+ .lines .c-fav,.lines .c-sns,.lines .c-form,.lines .c-posted{display:inline-block;margin-right:10px;font-size:13px}.c-title{min-width:0}
  .lines td.n{display:inline-block;margin-right:14px}.lines td.n:empty{display:none}.lines td.n .sub{display:inline;margin-left:3px}.seg+.seg{margin-left:0}
  #drawer form,#drawer .read{grid-template-columns:1fr}}
 </style></head><body>
@@ -72,7 +72,7 @@ const theme=new URLSearchParams(location.search).get('theme')||store.get('idea-t
 const GRADES=['1순위','후보','참고','제외'],STATES=['성장 중','운영 중','느려짐','멈춤','미확인'],FACES=['얼굴 없음','얼굴 공개','미확인','해당 없음'],VERDICTS=['채택','후보','보류','제외'];
 const TONE={'성장 중':'good','운영 중':'main','느려짐':'warn','멈춤':'bad','채택':'good','후보':'main','보류':'warn','제외':'bad','1순위':'good'};
 const query=new URLSearchParams(location.search),embed=query.has('embed')&&parent!==window;document.documentElement.classList.toggle('embed',embed);
-let D=null,T=null,F=null,lost='',tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
+let D=null,T=null,F=null,lost='',tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,fav:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
 const tag=v=>v?h('span',{class:'tag '+(TONE[v]||'')},v):null;
 const big=n=>n==null?'':n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':n.toLocaleString('ko-KR');
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -115,13 +115,24 @@ const inSize=n=>{const s=SIZES[view.subs];return !s||n!=null&&n>=s[0]&&(s[1]==nu
 let newest='';const lately=()=>newest=[...D.posts,...D.competitors,...(F?.videos||[])].map(x=>x.found||'').concat((F?.channels||[]).map(c=>c.joined||'')).sort().at(-1)||'';
 const isNew=x=>!!x.found&&x.found===newest&&Date.now()-Date.parse(x.found)<1.7*864e5,watch=u=>(u||'').match(/(?:[?&]v=|\/shorts\/|youtu\.be\/)([\w-]{11})/)?.[1],place=u=>(u||'').toLowerCase().replace(/\/+$/,'').replace(/^https?:\/\/(www\.)?/,'');
 const autoOf=c=>({id:c.id,auto:true,name:c.name,url:c.url,platform:'유튜브',lang:c.lang,grade:'후보',state:'',followers:c.subs,found:c.joined,why:c.why});
-function accounts(){const own=new Set(D.competitors.map(x=>place(x.url)));return D.competitors.concat((F?.channels||[]).filter(c=>!c.hidden&&c.joined&&!own.has(place(c.url))).map(autoOf))}
+function accounts(){const own=new Set(D.competitors.map(x=>place(x.url))),live=Object.fromEntries((F?.channels||[]).map(c=>[place(c.url),c]));return D.competitors.map(x=>x.followers==null&&live[place(x.url)]?.subs!=null?{...x,followers:live[place(x.url)].subs}:x).concat((F?.channels||[]).filter(c=>!c.hidden&&c.joined&&!own.has(place(c.url))).map(autoOf))}
 function posts(){
  const byId=Object.fromEntries(D.competitors.map(x=>[x.id,x])),byUrl=Object.fromEntries(D.competitors.map(x=>[place(x.url),x])),have=new Set(D.posts.map(p=>watch(p.url)).filter(Boolean));
- const a=D.posts.map(p=>{const x=byId[p.account];return {...p,x,p,sns:p.sns||(x?SNS.find(s=>onSns(x,s)):'기타')}}).concat((F?.videos||[]).filter(v=>!have.has(v.id)).map(v=>({id:v.id,title:v.title,url:'https://www.youtube.com/'+(v.kind==='쇼츠'?'shorts/':'watch?v=')+v.id,sns:'유튜브',kind:v.kind,posted:v.posted,views:v.views,likes:v.likes,comments:v.comments,found:v.found,auto:v.channel,x:byUrl[place(v.url)]||{id:v.channel,name:v.name,url:v.url,followers:v.subs,lang:v.lang}})));
+ const live=Object.fromEntries((F?.videos||[]).map(v=>[v.id,v]));const a=D.posts.map(p=>{const v=live[watch(p.url)],x=byId[p.account]||(v?byUrl[place(v.url)]||{name:v.name,url:v.url,followers:v.subs,lang:v.lang}:undefined);return {...p,views:p.views??v?.views,likes:p.likes??v?.likes,comments:p.comments??v?.comments,x,p,sns:p.sns||(x?SNS.find(s=>onSns(x,s)):'기타')}}).concat((F?.videos||[]).filter(v=>!have.has(v.id)).map(v=>({id:v.id,title:v.title,url:'https://www.youtube.com/'+(v.kind==='쇼츠'?'shorts/':'watch?v=')+v.id,sns:'유튜브',kind:v.kind,posted:v.posted,views:v.views,likes:v.likes,comments:v.comments,found:v.found,auto:v.channel,x:byUrl[place(v.url)]||{id:v.channel,name:v.name,url:v.url,followers:v.subs,lang:v.lang}})));
  /* HOT: ten times the account's usual, or the top 3 of its own SNS, format and audience among the last 30 days. Plain views, or likes on TikTok, which often hides views. */
  const size=r=>r.sns==='틱톡'?r.likes:r.views,groups={};for(const r of a){r.form=formOf(r.kind);r.fresh=isNew(r);r.hot=r.times>=10;const d=days(r.posted);if(d!=null&&d<=30&&size(r))(groups[[r.sns,r.form,r.x?.lang]]??=[]).push(r)}
  for(const g of Object.values(groups))g.sort((p,q)=>size(q)-size(p)).slice(0,3).forEach(r=>r.hot=true);return a
+}
+/* Favourites. What the YouTube search found leaves its list after 30 days, so a star copies it to the shared list, which stays; Muse then watches it and writes why it works. */
+const RAW='정리 전 · 채널: ';
+function star(x,list){
+ const it=()=>D[list].find(y=>y.id===(x.p?.id||x.id))||(x.auto&&D[list].find(y=>y.id==='yt-'+x.id)),on=!!(it()?.fav);
+ const n=h('button',{type:'button',class:'star'+(on?' on':''),'aria-pressed':String(on),'aria-label':(x.name||x.title)+' 즐겨찾기',title:on?'즐겨찾기 빼기':'즐겨찾기',onclick:e=>{
+  e.stopPropagation();const put=!n.classList.contains('on');n.classList.toggle('on',put);n.textContent=put?'★':'☆';
+  star.q=(star.q||Promise.resolve()).then(async()=>{
+   const old=it()||null,made=!old&&(list==='posts'?{title:x.title,url:x.url,sns:x.sns,kind:x.kind,posted:x.posted,note:RAW+(x.x?.name||''),found:x.found}:{name:x.name,url:x.url,platform:x.platform,lang:x.lang,grade:'후보',state:'미확인',face:'미확인',found:x.found}),untouched=old&&!put&&(old.id||'').startsWith('yt-')&&(list==='posts'?(old.note||'').startsWith(RAW):!old.learn&&!old.format);
+   if(!!old?.fav===put)return;const value=untouched?null:{...(old||made),fav:put?today():''},ok=await save([{list,id:old?.id||'yt-'+x.id,base:old,value}]);
+   if(ok){rivals.page=rivals.at;rivals()}else{n.classList.toggle('on',!put);n.textContent=put?'☆':'★'}})}},on?'★':'☆');return n
 }
 /* One mark per account, so that the few rows worth opening first stand out; NEW stands beside it. */
 function marks(all){
@@ -135,10 +146,10 @@ function marks(all){
 function shown(){
  const q=view.q.trim().toLowerCase(),rate=x=>x.followers&&x.medianViews?x.medianViews/x.followers:-1,pace=x=>{const g=growth(x);return g&&x.followers?g.n/x.followers+(g.real?1e6:0):-1e9},speed=x=>growth(x)?.n??-1,top=x=>hitsOf(x)[0]?.times??-1;
  const sort={grade:(a,b)=>GRADES.indexOf(a.grade)-GRADES.indexOf(b.grade)||speed(b)-speed(a),speed:(a,b)=>speed(b)-speed(a),pace:(a,b)=>pace(b)-pace(a),rate:(a,b)=>rate(b)-rate(a),followers:(a,b)=>(b.followers??-1)-(a.followers??-1),hits:(a,b)=>top(b)-top(a)}[view.sort];
- return accounts().filter(x=>onSns(x,view.sns)&&(!view.fresh||isNew(x))&&(!view.lang||x.lang===view.lang)&&inSize(x.followers)&&(!view.live||!['멈춤','느려짐'].includes(x.state))&&(!view.face||(view.face==='sell'?!!x.price&&!/미확인/.test(x.price):x.face===view.face))&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort(sort)
+ return accounts().filter(x=>onSns(x,view.sns)&&(!view.fresh||isNew(x))&&(!view.fav||x.fav)&&(!view.lang||x.lang===view.lang)&&inSize(x.followers)&&(!view.live||!['멈춤','느려짐'].includes(x.state))&&(!view.face||(view.face==='sell'?!!x.price&&!/미확인/.test(x.price):x.face===view.face))&&(!q||JSON.stringify(x).toLowerCase().includes(q))).sort(sort)
 }
 function rivals(){
- const rows=h('div',{id:'rows'}),picks=h('div',{class:'seg',role:'group','aria-label':'SNS'}),_=lately(),ALL=posts(),ACC=accounts(),M=marks(ACC);let page=1;const top=h('div',{class:'bar pages'}),end=h('div',{class:'bar pages'});
+ const rows=h('div',{id:'rows'}),picks=h('div',{class:'seg',role:'group','aria-label':'SNS'}),_=lately(),ALL=posts(),ACC=accounts(),M=marks(ACC);let page=rivals.page||1;rivals.page=0;const top=h('div',{class:'bar pages'}),end=h('div',{class:'bar pages'});
  const set=(k,v)=>{view[k]=v;store.set('market-view',{...view,q:''});list()};
  const click=x=>({onclick:e=>{if(!e.target.closest('a'))show(x)}}),seen=x=>{const d=days(x.lastPost);return d==null?'':d<1?'오늘 게시':d+'일 전 게시'};
  const who=x=>[x.lang,['미확인','해당 없음',''].includes(x.face||'')?'':x.face,seen(x)].filter(Boolean).join(' · '),money=x=>x.price&&x.price!=='미확인'?x.price:x.sells?x.sells+(x.price==='미확인'?' (가격 미확인)':''):'';
@@ -146,7 +157,7 @@ function rivals(){
  const times=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:1})+'배',web=v=>/^https?:/.test(v||'');
  const best=x=>{const r=hitsOf(x)[0];return r?[web(r.url)?h('a',{href:r.url,target:'_blank',rel:'noopener noreferrer',title:r.title},times(r.times)):times(r.times)]:[]};
  /* Columns can be dragged by their heading. The order is kept in this browser, for each of the two lists. */
- const COLS={accounts:[['name','이름'],['sns','SNS'],['learn','배울 점'],['sells','파는 것'],['followers','구독자',1],['median','조회수 중간값',1],['gain','한 달 증가',1],['best','가장 터진 것',1]],posts:[['sns','SNS'],['form','종류'],['title','콘텐츠'],['posted','올린 날'],['account','계정'],['note','참고할 점'],['views','조회수',1],['likes','좋아요',1],['comments','댓글',1],['times','평소 대비',1]]};
+ const COLS={accounts:[['fav','★'],['name','이름'],['sns','SNS'],['learn','배울 점'],['sells','파는 것'],['followers','구독자',1],['median','조회수 중간값',1],['gain','한 달 증가',1],['best','가장 터진 것',1]],posts:[['fav','★'],['sns','SNS'],['form','종류'],['title','콘텐츠'],['posted','올린 날'],['account','계정'],['note','참고할 점'],['views','조회수',1],['likes','좋아요',1],['comments','댓글',1],['times','평소 대비',1]]};
  const orders=()=>store.get('market-cols',{}),order=k=>{const all=COLS[k].map(c=>c[0]),kept=(Array.isArray(orders()[k])?orders()[k]:[]).filter(c=>all.includes(c));return [...new Set([...kept,...all])]},moved=k=>order(k).join()!==COLS[k].map(c=>c[0]).join();
  const put=(k,a)=>{store.set('market-cols',{...orders(),[k]:a});list()};let held=null;
  const grid=(k,a,attrs,cells)=>{
@@ -158,18 +169,18 @@ function rivals(){
   return h('div',{class:'wrap lines'},h('table',{},h('thead',{},h('tr',{},cols.map(head))),h('tbody',{},a.map(r=>{const c=cells(r);return h('tr',attrs(r),cols.map(([id,name,num])=>h('td',{class:(num?'n ':'')+'c-'+id,'data-l':num?name:null},c[id])))}))))
  };
  const table=a=>grid('accounts',a,x=>({class:'line'+(M[x.id]?' mark m-'+M[x.id].at(-1):''),...click(x)}),x=>({
-  name:h('div',{class:'cell'},face(x),h('div',{},h('button',{class:'open'},x.name),web(x.url)?h('a',{class:'go',href:x.url,target:'_blank',rel:'noopener noreferrer','aria-label':x.name+' 바로 가기'},'바로 가기 ↗'):null,' ',...(M[x.id]||[]).flatMap(k=>[h('span',{class:'tag '+MARK[k][1]},MARK[k][0]),' ']),' ',['느려짐','멈춤','미확인'].includes(x.state)?tag(x.state):null,h('div',{class:'sub'},who(x)))),
+  fav:star(x,'competitors'),name:h('div',{class:'cell'},face(x),h('div',{},h('button',{class:'open'},x.name),web(x.url)?h('a',{class:'go',href:x.url,target:'_blank',rel:'noopener noreferrer','aria-label':x.name+' 바로 가기'},'바로 가기 ↗'):null,' ',...(M[x.id]||[]).flatMap(k=>[h('span',{class:'tag '+MARK[k][1]},MARK[k][0]),' ']),' ',['느려짐','멈춤','미확인'].includes(x.state)?tag(x.state):null,h('div',{class:'sub'},who(x)))),
   sns:icons(x),learn:h('div',{class:'clip'},x.learn||x.format||(x.auto?'자동으로 등록됨 ('+x.why+')':'')),sells:h('div',{class:'clip'},money(x)),followers:big(x.followers),median:big(x.medianViews),gain:gain(x),best:best(x)}));
  const table2=a=>grid('posts',a,()=>({class:'hit'}),r=>({
-  sns:icon(r.sns),form:SAY[r.form],posted:r.posted||'',
+  fav:star(r,'posts'),sns:icon(r.sns),form:SAY[r.form],posted:r.posted||'',
   title:h('div',{class:'cell'},thumb(r),h('div',{},...tagsOf(r),web(r.url)?h('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title):r.title,r.p?h('div',{class:'sub'},h('button',{class:'open go',onclick:()=>edit('posts',r.p)},'수정')):null)),
   account:[r.auto&&web(r.x.url)?h('a',{href:r.x.url,target:'_blank',rel:'noopener noreferrer'},r.x.name):r.x?.name||'',r.x?.followers?h('div',{class:'sub'},'구독자 '+big(r.x.followers)):null],
   note:r.note||'',views:big(r.views),likes:big(r.likes),comments:big(r.comments),times:r.times?times(r.times):''}));
  const tagsOf=r=>[r.fresh&&['new','NEW'],r.hot&&['warn','HOT']].filter(Boolean).flatMap(([c,t])=>[h('span',{class:'tag '+c},t),' ']);
- const album=a=>h('div',{class:'album'},a.map(r=>h('div',{class:'card hit'},thumb(r,true),h('div',{class:'name'},...tagsOf(r),web(r.url)?h('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title):r.title),h('div',{class:'sub'},r.x?.name||''),h('div',{class:'sub'},icon(r.sns),[SAY[r.form],r.posted].filter(Boolean).join(' · ')),h('div',{class:'cnt'},[['조회',r.views],['좋아요',r.likes]].filter(([,n])=>n!=null).map(([t,n])=>h('span',{},t+' ',h('b',{},big(n))))))));
+ const album=a=>h('div',{class:'album'},a.map(r=>h('div',{class:'card hit'},thumb(r,true),star(r,'posts'),h('div',{class:'name'},...tagsOf(r),web(r.url)?h('a',{href:r.url,target:'_blank',rel:'noopener noreferrer'},r.title):r.title),h('div',{class:'sub'},r.x?.name||''),h('div',{class:'sub'},icon(r.sns),[SAY[r.form],r.posted].filter(Boolean).join(' · ')),h('div',{class:'cnt'},[['조회',r.views],['좋아요',r.likes]].filter(([,n])=>n!=null).map(([t,n])=>h('span',{},t+' ',h('b',{},big(n))))))));
  /* One page of the list. The numbers stand above the list, and again below it so that a long page needs no scrolling back. */
  const cut=a=>{
-  const per=[10,20,30,50].includes(+view.per)?+view.per:20,last=Math.max(1,Math.ceil(a.length/per));page=Math.min(Math.max(1,page),last);const from=(page-1)*per,span=innerWidth<500?5:10,first=Math.min(Math.max(1,page-Math.floor(span/2)),Math.max(1,last-span+1)),go=(n,up)=>()=>{page=n;list();if(up)top.scrollIntoView({block:'start'})};
+  const per=[10,20,30,50].includes(+view.per)?+view.per:20,last=Math.max(1,Math.ceil(a.length/per));page=Math.min(Math.max(1,page),last);rivals.at=page;const from=(page-1)*per,span=innerWidth<500?5:10,first=Math.min(Math.max(1,page-Math.floor(span/2)),Math.max(1,last-span+1)),go=(n,up)=>()=>{page=n;list();if(up)top.scrollIntoView({block:'start'})};
   const nav=up=>last<2?null:h('div',{class:'seg',role:'group','aria-label':up?'아래 쪽 번호':'쪽 번호'},h('button',{onclick:go(page-1,up),disabled:page===1,'aria-label':'이전 쪽'},'‹'),Array.from({length:Math.min(span,last)},(_,i)=>first+i).map(n=>h('button',{'aria-pressed':String(n===page),'aria-label':n+'쪽',onclick:go(n,up)},n)),h('button',{onclick:go(page+1,up),disabled:page===last,'aria-label':'다음 쪽'},'›'));
   const size=h('select',{'aria-label':'한 쪽에 볼 개수',onchange:e=>{page=1;set('per',+e.target.value)}},[10,20,30,50].map(n=>h('option',{value:n},n+'개씩')));size.value=String(per);
   const look=byPost()?h('div',{class:'seg',role:'group','aria-label':'보는 모양'},[['list','목록'],['album','사진 크게']].map(([k,t])=>h('button',{'aria-pressed':String((view.look==='album'?'album':'list')===k),onclick:()=>set('look',k)},t))):null;
@@ -177,23 +188,23 @@ function rivals(){
  };
  /* Sorting and filtering use the plain numbers, so an old post that did well shows up beside the new ones. */
  const day=r=>r.posted?Date.parse(r.posted.length<8?r.posted+'-15':r.posted):null,AGE={w1:7,m1:30,m3:91,m6:183,y1:365};
- const fits=r=>{const q=view.q.trim().toLowerCase();return (!view.lang||r.x?.lang===view.lang)&&(!view.subs||inSize(r.x?.followers))&&(!view.vmin||r.views>=view.vmin)&&(!view.fresh||r.fresh)&&(!view.age||day(r)!=null&&(view.age==='old'?Date.now()-day(r)>365*864e5:Date.now()-day(r)<=AGE[view.age]*864e5))&&(!q||[r.title,r.note,r.x?.name].join(' ').toLowerCase().includes(q))};
+ const fits=r=>{const q=view.q.trim().toLowerCase();return (!view.lang||r.x?.lang===view.lang)&&(!view.subs||inSize(r.x?.followers))&&(!view.vmin||r.views>=view.vmin)&&(!view.fresh||r.fresh)&&(!view.fav||r.fav)&&(!view.age||day(r)!=null&&(view.age==='old'?Date.now()-day(r)>365*864e5:Date.now()-day(r)<=AGE[view.age]*864e5))&&(!q||[r.title,r.note,r.x?.name].join(' ').toLowerCase().includes(q))};
  const here=r=>(!view.sns||r.sns===view.sns)&&(!view.form||r.form===view.form);
  const found=()=>{const key={views:r=>r.views??-1,likes:r=>r.likes??-1,times:r=>r.times??-1,date:r=>day(r)??-1}[view.psort]||(r=>r.views??-1);return ALL.filter(r=>here(r)&&fits(r)).sort((p,q)=>key(q)-key(p))};
  /* The filters stay on from one visit to the next, so what they hide is said out loud. */
- const veil=n=>{const all=ALL.filter(here).length;if(n>=all)return null;const on=[view.q.trim()&&'검색어',view.lang,view.subs&&'구독자 '+SIZES[view.subs]?.[2],view.vmin&&'조회수 '+big(view.vmin)+' 이상',view.age&&{w1:'최근 7일',m1:'최근 1개월',m3:'최근 3개월',m6:'최근 6개월',y1:'최근 1년',old:'1년 넘은 것'}[view.age],view.fresh&&'NEW만'].filter(Boolean);
-  return h('div',{class:'say bar',id:'veil'},h('span',{},on.join(', ')+' 조건 때문에 '+(all-n)+'개가 숨어 있습니다.'),h('button',{onclick:()=>{Object.assign(view,{q:'',lang:'',subs:'',vmin:0,age:'',fresh:false});page=1;store.set('market-view',view);controls();list()}},'조건 지우고 모두 보기'))};
+ const veil=n=>{const all=ALL.filter(here).length;if(n>=all)return null;const on=[view.q.trim()&&'검색어',view.lang,view.subs&&'구독자 '+SIZES[view.subs]?.[2],view.vmin&&'조회수 '+big(view.vmin)+' 이상',view.age&&{w1:'최근 7일',m1:'최근 1개월',m3:'최근 3개월',m6:'최근 6개월',y1:'최근 1년',old:'1년 넘은 것'}[view.age],view.fresh&&'NEW만',view.fav&&'즐겨찾기만'].filter(Boolean);
+  return h('div',{class:'say bar',id:'veil'},h('span',{},on.join(', ')+' 조건 때문에 '+(all-n)+'개가 숨어 있습니다.'),h('button',{onclick:()=>{Object.assign(view,{q:'',lang:'',subs:'',vmin:0,age:'',fresh:false,fav:false});page=1;store.set('market-view',view);controls();list()}},'조건 지우고 모두 보기'))};
  const NOTE={'1순위':'먼저 보고 배울 곳','후보':'더 확인할 곳','참고':'직접 경쟁자는 아니지만 배울 것이 있는 곳','제외':'더 보지 않는 곳'};
  const modes=h('div',{class:'seg',role:'group','aria-label':'보기'}),forms=h('div',{class:'seg',role:'group','aria-label':'콘텐츠 종류'}),filters=h('div',{class:'bar'}),quick=h('div',{class:'bar quick'}),foot=h('div',{}),byPost=()=>view.mode==='posts';
  const pick=(label,k,options)=>{const n=h('select',{'aria-label':label,onchange:e=>{page=1;set(k,k==='vmin'?+e.target.value:e.target.value);controls()}},options.map(([v,t])=>h('option',{value:v},t)));n.value=String(view[k]);if(n.selectedIndex<0)n.selectedIndex=0;return n};
  const controls=()=>{
-  const only=h('label',{},h('input',{type:'checkbox',checked:view.fresh,onchange:e=>{page=1;set('fresh',e.target.checked)}}),'NEW만 보기'),search=h('input',{type:'search',placeholder:byPost()?'제목, 계정, 참고할 점 검색':'이름, 상품, 배울 점 검색','aria-label':'검색',value:view.q,oninput:e=>{view.q=e.target.value;page=1;list()}}),
+  const only=h('label',{},h('input',{type:'checkbox',checked:view.fresh,onchange:e=>{page=1;set('fresh',e.target.checked)}}),'NEW만 보기'),liked=h('label',{},h('input',{type:'checkbox',checked:view.fav,onchange:e=>{page=1;set('fav',e.target.checked)}}),'★ 즐겨찾기만'),search=h('input',{type:'search',placeholder:byPost()?'제목, 계정, 참고할 점 검색':'이름, 상품, 배울 점 검색','aria-label':'검색',value:view.q,oninput:e=>{view.q=e.target.value;page=1;list()}}),
    lang=pick('언어','lang',[['','모든 언어'],...LANGS.filter(t=>ACC.some(x=>x.lang===t)).map(t=>[t,t])]),size=pick('구독자','subs',[['','구독자 전체'],...Object.entries(SIZES).map(([k,v])=>[k,'구독자 '+v[2]])]);
   filters.replaceChildren(search,lang,size,...(byPost()?[pick('조회수','vmin',[['0','조회수 전체'],['10000','조회수 1만 이상'],['50000','조회수 5만 이상'],['100000','조회수 10만 이상'],['500000','조회수 50만 이상'],['1000000','조회수 100만 이상']]),
-    pick('게시일','age',[['','게시일 전체'],['w1','최근 7일'],['m1','최근 1개월'],['m3','최근 3개월'],['m6','최근 6개월'],['y1','최근 1년'],['old','1년 넘은 것']]),pick('정렬','psort',[['views','조회수순'],['date','최신순'],['likes','좋아요순'],['times','평소 대비순']]),only,h('button',{onclick:()=>edit('posts',null)},'＋ 콘텐츠 추가')]
+    pick('게시일','age',[['','게시일 전체'],['w1','최근 7일'],['m1','최근 1개월'],['m3','최근 3개월'],['m6','최근 6개월'],['y1','최근 1년'],['old','1년 넘은 것']]),pick('정렬','psort',[['views','조회수순'],['date','최신순'],['likes','좋아요순'],['times','평소 대비순']]),only,liked,h('button',{onclick:()=>edit('posts',null)},'＋ 콘텐츠 추가')]
    :[pick('조건','face',[['','모든 형식'],['얼굴 없음','얼굴 없음'],['얼굴 공개','얼굴 공개'],['sell','가격 확인됨']]),pick('정렬','sort',[['grade','등급순'],['pace','구독자 성장률순'],['speed','한 달 증가순'],['followers','구독자순'],['rate','구독자 대비 조회수순'],['hits','터진 배수순']]),
-    only,h('label',{},h('input',{type:'checkbox',checked:view.live,onchange:e=>{page=1;set('live',e.target.checked)}}),'멈춘 곳 숨기기'),h('button',{onclick:()=>edit('competitors',null)},'＋ 추가'),h('button',{onclick:ask},'분석 요청 복사')]));
-  const jump=(t,v)=>h('button',{onclick:()=>{Object.assign(view,{subs:'',vmin:0,age:'',fresh:false,psort:'views'},v);page=1;store.set('market-view',{...view,q:''});controls();list()}},t);
+    only,liked,h('label',{},h('input',{type:'checkbox',checked:view.live,onchange:e=>{page=1;set('live',e.target.checked)}}),'멈춘 곳 숨기기'),h('button',{onclick:()=>edit('competitors',null)},'＋ 추가'),h('button',{onclick:ask},'분석 요청 복사')]));
+  const jump=(t,v)=>h('button',{onclick:()=>{Object.assign(view,{subs:'',vmin:0,age:'',fresh:false,fav:false,psort:'views'},v);page=1;store.set('market-view',{...view,q:''});controls();list()}},t);
   quick.replaceChildren(h('span',{class:'sub'},'바로 고르기'),jump('작은 계정에서 크게 본 것',{subs:'~1',vmin:1e4}),jump('최근 7일 인기',{age:'w1'}),jump('최근 3개월 인기',{age:'m3'}),jump('오래됐지만 많이 본 것',{age:'old',vmin:1e5}),jump('처음으로',{}))
  };
  const away=()=>{const a=(F?.channels||[]).filter(c=>c.hidden);return a.length?[h('details',{class:'own'},h('summary',{},'뺀 채널 '+a.length+'곳'),h('ul',{},a.map(c=>h('li',{},c.name+' ',h('button',{onclick:()=>hide(c,false)},'다시 넣기')))))]:[]};
@@ -298,7 +309,7 @@ function edit(list,item){
  const read=()=>Object.fromEntries(FORM[list].map(([k,,type])=>{const t=inputs[k].value.trim();return [k,type==='n'?(t===''?null:Number(t.replace(/,/g,''))):t]}));
  open={dirty:()=>JSON.stringify(read())!==first};
  async function done(){const value=read();if(!(value.name||value.title)){say('이름을 입력해 주세요.');return}if(Object.values(value).some(x=>Number.isNaN(x))){say('숫자 칸에는 숫자만 입력해 주세요.');return}
-  const latest=D[list].find(x=>x.id===id)??null;if(list==='posts')value.times=latest?.times??null;value.found=base?latest?.found||'':today();if(list==='posts')view.form=formOf(value.kind);if(await save([{list,id,base:latest,value}])){shut(true);draw();say('저장했습니다. AI 팀도 같은 내용을 봅니다.')}}
+  const latest=D[list].find(x=>x.id===id)??null;if(list==='posts')value.times=latest?.times??null;value.found=base?latest?.found||'':today();value.fav=latest?.fav||'';if(list==='posts')view.form=formOf(value.kind);if(await save([{list,id,base:latest,value}])){shut(true);draw();say('저장했습니다. AI 팀도 같은 내용을 봅니다.')}}
  const del=base?h('button',{type:'button',onclick:async()=>{if(!confirm('"'+(base.name||base.title)+'"을 삭제할까요?'))return;if(await save([{list,id,base:D[list].find(x=>x.id===id)??null,value:null}])){shut(true);draw();say('삭제했습니다.')}}},'삭제'):null;
  const first=JSON.stringify(read()),box=$('drawer');
  box.replaceChildren(h('div',{class:'top'},h('b',{},base?(base.name||base.title):'새로 추가'),base?.url&&/^https?:/.test(base.url)?h('a',{href:base.url,target:'_blank',rel:'noopener noreferrer'},'열기'):null,del,h('button',{class:'primary',onclick:done},'저장'),h('button',{onclick:()=>shut(),'aria-label':'닫기'},'×')),form);
