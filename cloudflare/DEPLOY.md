@@ -56,6 +56,8 @@ Mailbox (V5.59): `inbox/` is a separate Worker, `roadmap-inbox`, because the roa
 
 Daily allowance (V5.61): the free plan allows 5 million rows read a day for all D1 databases of the account together. When it is used up, saving the roadmap stops until 09:00 in Korea (00:00 UTC); records stay in the browser and are sent afterwards. On 2026-12-29 the V5.58 check read 58 million. Lists are now worked out in the Worker from one read, a page opening reads a few thousand rows, and the mailbox does not depend on D1. A second timer at 09:00 picks up a morning that failed.
 
+Limit (V5.63): finder.mjs counts the rows its own queries read (D1 returns the number) and rests for the day at 1 million, a fifth of the allowance, so the roadmap can always save. Before adding or changing anything that reads D1: no join against a JSON list, one read per page opening, and the day after the release look at Cloudflare > Storage & databases > D1 (rows read should stay under 10% of the 5 million).
+
 Pictures (V5.57): video thumbnails load from i.ytimg.com and channel pictures from the addresses the API gives (yt_face, 30 days). Instagram, TikTok and Threads give no picture address, so their tile opens the official embed in the side panel.
 
 Key: a Google Cloud API key restricted to YouTube Data API v3, stored as the encrypted Worker secret YOUTUBE_KEY; never in source, chat or a file. Without the secret nothing runs. To stop, delete the secret.

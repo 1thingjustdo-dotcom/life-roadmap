@@ -27,6 +27,15 @@ async function ask(env,path,params){
 }
 const num=v=>v==null||!Number.isFinite(+v)?null:+v;
 const seconds=s=>{const m=/^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(s||"");return m?(+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0):0};
+/* The database's free daily allowance (5 million rows read, new at 00:00 UTC) is shared with the roadmap's own saving. This feature may use a fifth
+   of it; past that it rests until the next day, whatever the cause, so that saving never stops because of it again (2026-12-29). */
+export const ALLOW=1000000,FULL="유튜브 자동 찾기가 오늘 쓸 수 있는 양을 다 써서 쉬고 있습니다. 로드맵 저장을 지키려고 멈춘 것이고 오전 9시에 다시 시작합니다.";
+async function within(env,now,work){
+  let rows=0;const count=r=>{rows+=r?.meta?.rows_read||0;return r},wrap=s=>({raw:s,bind:(...v)=>wrap(s.bind(...v)),all:async()=>count(await s.all()),run:async()=>count(await s.run()),first:async()=>count(await s.all()).results[0]??null});
+  const day=new Date(now).toISOString().slice(0,10),DB={prepare:q=>wrap(env.DB.prepare(q)),batch:async l=>{const a=await env.DB.batch(l.map(s=>s.raw));a.forEach(count);return a}},inner={...env,DB};
+  await ensure(inner);const used=JSON.parse(await note(inner,"used")||"{}"),before=used.day===day?used.rows:0;if(before>=ALLOW)throw fail(503,FULL);
+  try{return await work(inner)}finally{await write(inner,"used",JSON.stringify({day,rows:before+rows}))}
+}
 /* Which audience a video teaches Korean to, or null when it does not teach Korean. A search for Korean phrases also returns English lessons and streams. */
 export function audience(v){
   const s=v.snippet||{},text=(s.title||"")+" "+(s.channelTitle||""),lang=(s.defaultAudioLanguage||s.defaultLanguage||"").slice(0,2).toLowerCase();
@@ -131,8 +140,9 @@ async function finish(env,s,now){
   s.finished=true;s.at=new Date(now).toISOString();delete s.error
 }
 /* One word per call, then one call to finish, then profile pictures, then the check: Claude's review of the day arrives while the timer is still running. The morning timer calls this every 5 minutes, so each call stays small and a failed word is tried again by the next one. */
-export async function step(env,now=Date.now()){
-  if(!env.YOUTUBE_KEY)return null;await ensure(env);
+export async function step(env,now=Date.now()){return env.YOUTUBE_KEY?within(env,now,e=>run(e,now)):null}
+async function run(env,now){
+  await ensure(env);
   let s=await state(env);if(s.day!==seoul(now))s={day:seoul(now),done:[],at:s.at};
   try{if(s.finished&&s.faces){await settle(env,await review(env),now);if(!s.error)return s;delete s.error}else if(s.finished){await known(env,s,now);await settle(env,await review(env),now)}else{const next=WORDS.find(w=>!s.done.includes(w[0]));if(next){await search(env,next,now);s.done.push(next[0]);delete s.error}else await finish(env,s,now)}}
   catch(e){s.error=e.status?e.message:"유튜브 자료를 처리하지 못했습니다."}
@@ -140,7 +150,8 @@ export async function step(env,now=Date.now()){
 }
 const shape=s=>({day:s.day,done:s.done.length,total:WORDS.length,finished:!!s.finished,at:s.at||null,error:s.error||null});
 async function route(request,env,url){
-  if(url.pathname!=="/api/found")throw fail(404,"없는 주소입니다.");const now=Date.now();if(request.method==="GET")try{await post(env,now)}catch{}await ensure(env);
+  if(url.pathname!=="/api/found")throw fail(404,"없는 주소입니다.");const now=Date.now();if(request.method==="GET")try{await post(env,now)}catch{}return within(env,now,e=>answer(request,e,url,now))}
+async function answer(request,env,url,now){
   if(request.method==="GET"){
     const videos=new Map(),rv=await review(env),all=await pool(env,rv,now);let wait=0;if(env.YOUTUBE_KEY)try{wait=await settle(env,rv,now,all)}catch{}
     for(const pick of Object.keys(PICKS))for(const r of best(all,1,pick,now,40)){const v=videos.get(r.id)||{...r,ok:undefined,picks:[]};v.picks.push(pick);videos.set(r.id,v)}
@@ -153,6 +164,6 @@ async function route(request,env,url){
   const raw=await request.text();let b;try{if(raw.length>2000)throw 0;b=JSON.parse(raw)}catch{throw fail(400,"형식이 올바르지 않습니다.")}
   if(b?.action==="hide"&&/^UC[\w-]{22}$/.test(b.id||"")){await env.DB.prepare("UPDATE yt_channel SET hidden=? WHERE id=?").bind(b.hidden?1:0,b.id).run();await write(env,"sent2","{}");return json({ok:true})}
   if(b?.action!=="step")throw fail(400,"형식이 올바르지 않습니다.");
-  if(!env.YOUTUBE_KEY)throw fail(503,"유튜브 열쇠가 아직 등록되지 않았습니다.");return json({run:shape(await step(env,now))})
+  if(!env.YOUTUBE_KEY)throw fail(503,"유튜브 열쇠가 아직 등록되지 않았습니다.");return json({run:shape(await run(env,now))})
 }
 export async function finder(request,env,url){try{return await route(request,env,url)}catch(e){return json({error:e.status?e.message:"유튜브 자료를 처리하지 못했습니다."},e.status||503)}}

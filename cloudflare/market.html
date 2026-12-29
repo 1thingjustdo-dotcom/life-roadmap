@@ -72,7 +72,7 @@ const theme=new URLSearchParams(location.search).get('theme')||store.get('idea-t
 const GRADES=['1순위','후보','참고','제외'],STATES=['성장 중','운영 중','느려짐','멈춤','미확인'],FACES=['얼굴 없음','얼굴 공개','미확인','해당 없음'],VERDICTS=['채택','후보','보류','제외'];
 const TONE={'성장 중':'good','운영 중':'main','느려짐':'warn','멈춤':'bad','채택':'good','후보':'main','보류':'warn','제외':'bad','1순위':'good'};
 const query=new URLSearchParams(location.search),embed=query.has('embed')&&parent!==window;document.documentElement.classList.toggle('embed',embed);
-let D=null,T=null,F=null,lost=false,tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
+let D=null,T=null,F=null,lost='',tab=query.get('tab')||(t=>t==='ideas'?'team':t)(store.get('market-tab','team')),view={live:true,face:'',sort:'grade',q:'',sns:'',mode:'accounts',lang:'',subs:'',vmin:0,age:'',kind:'',psort:'views',form:'짧은 영상',fresh:false,per:20,look:'list',...store.get('market-view',{})},open=null,busy=false;
 const tag=v=>v?h('span',{class:'tag '+(TONE[v]||'')},v):null;
 const big=n=>n==null?'':n>=10000?(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만':n.toLocaleString('ko-KR');
 const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
@@ -84,7 +84,7 @@ async function api(options={},path='/api/market'){
  let d;try{d=await res.json()}catch{throw Error('서버 응답을 읽지 못했습니다.')}
  if(!res.ok)throw Object.assign(Error(d.error||'저장하지 못했습니다.'),{status:res.status,data:d.data});return d
 }
-async function load(){status();try{if(tab==='team')T=await api({},'/api/team');else{const [d,f]=await Promise.all([api(),api({},'/api/found').catch(()=>null)]);D=d.data;lost=!f;F=f||F}status();if(!(tab==='money'&&document.activeElement?.closest('#view')))draw()}catch(e){status('');if(tab==='team'?T:D){draw();say(e.message);return}$('view').replaceChildren(h('p',{},e.message),h('button',{onclick:load},'다시 불러오기'))}}
+async function load(){status();try{if(tab==='team')T=await api({},'/api/team');else{const [d,f]=await Promise.all([api(),api({},'/api/found').catch(e=>({bad:e.message}))]);D=d.data;lost=f.bad||'';if(!lost)F=f}status();if(!(tab==='money'&&document.activeElement?.closest('#view')))draw()}catch(e){status('');if(tab==='team'?T:D){draw();say(e.message);return}$('view').replaceChildren(h('p',{},e.message),h('button',{onclick:load},'다시 불러오기'))}}
 /* Returns true when saved. On a conflict the newer copy is shown and the typed text stays in the form. */
 async function save(changes){
  if(busy)return false;busy=true;status('저장 중…');
@@ -239,7 +239,7 @@ function preview(r,[src,shape]){
 }
 /* One short line about the morning search; a problem is shown, nothing is switched off by itself. */
 function auto(){
- if(lost)return h('span',{id:'auto',class:'tag warn'},'유튜브 자동으로 찾은 영상을 불러오지 못했습니다. 나머지는 그대로 보입니다.');if(!F)return null;const r=F.run,at=r.at?new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+ if(lost)return h('span',{id:'auto',class:'tag warn'},/쉬고/.test(lost)?lost:'유튜브 자동으로 찾은 영상을 불러오지 못했습니다. 나머지는 그대로 보입니다.');if(!F)return null;const r=F.run,at=r.at?new Date(r.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
  return h('span',{id:'auto',class:F.ready&&r.error?'tag warn':'sub'},'유튜브 자동 찾기: '+(!F.ready?'열쇠를 넣으면 시작':r.error?r.error+(at?' 마지막으로 찾은 때 '+at:''):at?at+' 확인'+(F.waiting?' · 검수 전 '+F.waiting+'개는 숨김':'')+(F.removed?' · 엉뚱한 영상 '+F.removed+'개 뺌':''):r.done?'오늘 찾는 중 '+r.done+'/'+r.total:'내일 새벽 4시에 시작'))
 }
 /* The address belongs to Muse only: it is written into the text to send and shown nowhere else. */
