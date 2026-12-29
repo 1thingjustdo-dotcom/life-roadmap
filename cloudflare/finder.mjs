@@ -153,16 +153,22 @@ async function route(request,env,url){
   if(url.pathname!=="/api/found")throw fail(404,"없는 주소입니다.");const now=Date.now();if(request.method==="GET")try{await post(env,now)}catch{}return within(env,now,e=>answer(request,e,url,now))}
 async function answer(request,env,url,now){
   if(request.method==="GET"){
-    const videos=new Map(),rv=await review(env),all=await pool(env,rv,now);let wait=0;if(env.YOUTUBE_KEY)try{wait=await settle(env,rv,now,all)}catch{}
-    for(const pick of Object.keys(PICKS))for(const r of best(all,1,pick,now,40)){const v=videos.get(r.id)||{...r,ok:undefined,picks:[]};v.picks.push(pick);videos.set(r.id,v)}
+    /* The finished answer is kept as one row until the search, the check or the day changes, so opening the page costs the same however much has been collected. */
+    const rv=await review(env),s=await state(env),mark=[seoul(now),rv.at,s.day,s.done.length,s.at,!!s.faces,s.error||""].join("|"),kept=JSON.parse(await note(env,"page")||"{}");let body=kept.mark===mark?kept.body:null;
+    if(!body){
+      const videos=new Map(),all=await pool(env,rv,now);let wait=0,sent=true;if(env.YOUTUBE_KEY)try{wait=await settle(env,rv,now,all)}catch{sent=false}
+      for(const pick of Object.keys(PICKS))for(const r of best(all,1,pick,now,40)){const v=videos.get(r.id)||{...r,ok:undefined,picks:[]};v.picks.push(pick);videos.set(r.id,v)}
+      const own=(await env.DB.prepare("SELECT id,name,url,lang,subs,joined,why,hidden FROM yt_channel WHERE joined IS NOT NULL OR hidden=1 ORDER BY joined DESC,subs DESC LIMIT 400").all()).results;
+      body={today:seoul(now),run:shape(s.day===seoul(now)?s:{day:seoul(now),done:[],at:s.at}),waiting:wait,removed:Object.values(rv.videos).filter(x=>!x).length,videos:[...videos.values()],channels:own,faces:Object.fromEntries((await env.DB.prepare("SELECT id,pic FROM yt_face WHERE pic<>''").all()).results.map(r=>[r.id,r.pic]))};
+      const text=JSON.stringify({mark,body});if(sent&&text.length<900000)await write(env,"page",text)
+    }
     let inbox=null;if(env.INBOX)try{const [path,items]=await Promise.all([env.INBOX.address(),env.INBOX.list(30)]);inbox={url:"https://"+url.host.replace(/^life-roadmap\./,"roadmap-inbox.")+path,last:items[0]?.at||null}}catch{}
-    const own=(await env.DB.prepare("SELECT id,name,url,lang,subs,joined,why,hidden FROM yt_channel WHERE joined IS NOT NULL OR hidden=1 ORDER BY joined DESC,subs DESC LIMIT 400").all()).results,s=await state(env);
-    return json({ready:!!env.YOUTUBE_KEY,today:seoul(now),run:shape(s.day===seoul(now)?s:{day:seoul(now),done:[],at:s.at}),inbox,waiting:wait,removed:Object.values(rv.videos).filter(x=>!x).length,videos:[...videos.values()],channels:own,faces:Object.fromEntries((await env.DB.prepare("SELECT id,pic FROM yt_face WHERE pic<>''").all()).results.map(r=>[r.id,r.pic]))})
+    return json({ready:!!env.YOUTUBE_KEY,inbox,...body})
   }
   if(request.method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
   if(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json"))throw fail(403,"허용되지 않은 요청입니다.");
   const raw=await request.text();let b;try{if(raw.length>2000)throw 0;b=JSON.parse(raw)}catch{throw fail(400,"형식이 올바르지 않습니다.")}
-  if(b?.action==="hide"&&/^UC[\w-]{22}$/.test(b.id||"")){await env.DB.prepare("UPDATE yt_channel SET hidden=? WHERE id=?").bind(b.hidden?1:0,b.id).run();await write(env,"sent2","{}");return json({ok:true})}
+  if(b?.action==="hide"&&/^UC[\w-]{22}$/.test(b.id||"")){await env.DB.prepare("UPDATE yt_channel SET hidden=? WHERE id=?").bind(b.hidden?1:0,b.id).run();await write(env,"sent2","{}");await write(env,"page","{}");return json({ok:true})}
   if(b?.action!=="step")throw fail(400,"형식이 올바르지 않습니다.");
   if(!env.YOUTUBE_KEY)throw fail(503,"유튜브 열쇠가 아직 등록되지 않았습니다.");return json({run:shape(await run(env,now))})
 }
