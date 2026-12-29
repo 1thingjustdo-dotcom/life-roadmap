@@ -5,7 +5,11 @@ const st=async(q='')=>(await fetch(U+'/__set'+q)).json();let s,j,g;
 g=await st('?cron=3');ok('열쇠가 없으면 새벽에도 아무 일도 안 함',g.yt.length===0&&!g.found);[s,j]=await call('GET');ok('열쇠 없음 표시',s===200&&j.ready===false&&j.videos.length===0);[s,j]=await call('POST',{action:'step'});ok('열쇠 없으면 직접 찾기도 안 함',s===503&&/열쇠/.test(j.error));
 await st('?yt=YTTEST&token=TESTKEY');[s]=await call('POST',{action:'step'},{origin:'https://evil.com'});ok('다른 사이트 요청 거부',s===403);
 g=await st('?cron=1');[s,j]=await call('GET');ok('한 번에 검색어 하나',j.run.done===1&&!j.run.finished&&g.yt.filter(x=>x[0]==='search').length===3,JSON.stringify(j.run));
-g=await st('?cron=23');[s,j]=await call('GET');const n=g.yt.filter(x=>x[0]==='search').length;
+g=await st('?cron=23');[s,j]=await call('GET');g=await st();ok('검수 전에는 하나도 보이거나 등록되지 않음',j.videos.length===0&&j.channels.length===0&&j.waiting>50,[j.videos.length,j.waiting]+'');ok('검수할 목록을 AI 팀에 보냄',g.queue.videos.length===j.waiting&&g.queue.videos.every(v=>v.id&&v.title&&v.channelId&&v.url)&&!JSON.stringify(g.queue).includes('views'));
+const bad1=g.queue.videos[0];g=await st('?review='+bad1.id+'&cron=1');[s,j]=await call('GET');ok('엉뚱하다고 판단한 영상은 빠짐',j.videos.length>50&&!j.videos.some(v=>v.id===bad1.id)&&j.removed===1,[j.videos.length,j.removed]+'');
+{const a=(await st()).sent;await call('GET');await call('GET');ok('달라진 것이 없으면 다시 보내지 않음',(await st()).sent===a)}
+{let k=0;while(j.waiting&&k++<6){await st('?review='+bad1.id+'&cron=1');[,j]=await call('GET')}ok('빈자리에 올라온 것까지 검수하면 끝남',j.waiting===0,j.waiting)}
+g=await st();const n=g.yt.filter(x=>x[0]==='search').length;
 ok('새벽 두 시간 안에 끝나고 더 부르지 않음',j.run.finished&&j.run.done===j.run.total&&n===j.run.total*3,JSON.stringify(j.run)+n);ok('하루 검색 100번 한도의 절반 아래',n<50,n);
 const w=[...new Set(g.yt.filter(x=>x[3]).map(x=>x[3]))];ok('일본어와 영어 검색어 수가 같음',w.filter(x=>/[a-z]/i.test(x)).length*2===w.length,w);
 ok('열쇠는 머리말로만 보내고 주소에 없음',g.yt.every(x=>x[1]&&!x[2]));ok('무료 요금제 저장소 한도 안 (한 번에 50개)',g.stmts<=50,g.stmts);
@@ -19,6 +23,8 @@ for(const b of [{action:'x'},{action:'hide',id:"' OR 1"},null]){[s]=await call('
 await st('?days=1&ytmode=quota&cron=2');[,j]=await call('GET');ok('한도가 다 차면 이유를 보이고 어제 목록은 유지',/한도/.test(j.run.error)&&j.run.done===0&&j.videos.length>0,JSON.stringify(j.run));
 await st('?ytmode=key&cron=1');[,j]=await call('GET');ok('열쇠가 틀리면 이유 표시',/열쇠/.test(j.run.error));await st('?ytmode=ok&cron=24');[,j]=await call('GET');ok('풀리면 이어서 끝까지',j.run.finished&&!j.run.error,JSON.stringify(j.run));
 await st('?days=31&ytmode=quota');await st('?ytmode=ok&cron=24');g=await st();[,j]=await call('GET');ok('30일 지난 숫자는 남지 않음',j.videos.length>0&&j.run.finished);
+await st('?review=down');[,j]=await call('GET');ok('검수 자료를 못 읽으면 지난 검수로 보여 줌',j.videos.length>0);
+{await st('?review=none');await st('?review=all');[,j]=await call('GET');let k=0;while(j.waiting&&k++<6){await st('?review=all');[,j]=await call('GET')}const c=j.channels[0];await st('?review='+c?.id);[,j]=await call('GET');ok('엉뚱한 채널은 등록에서 저절로 빠짐',c&&!j.channels.some(x=>x.id===c.id),c?.id)}
 const {audience,JP,EN,WORDS}=await import('../cloudflare/finder.mjs'),a=(title,l,channelTitle='')=>audience({snippet:{title,channelTitle,defaultAudioLanguage:l}});
 ok('대상 구분',a('韓国語フレーズ100')===JP&&a('Learn Korean phrases','en')===EN&&a('英語フレーズ')===null&&a('Korean street food tour','en')===null&&a('Belajar korean words','id')===null&&a('Học tiếng Hàn korean words')===null&&a('旅行会話','ja','韓国語チャンネル')===JP);
 ok('검색어는 두 대상이 6개씩',WORDS.filter(x=>x[1]===JP).length===6&&WORDS.filter(x=>x[1]===EN).length===6);
