@@ -16,6 +16,7 @@
       "database_id": "bb22ef9d-8d13-4d0c-b030-b88d723eaeba"
     }
   ],
+  "services": [{"binding": "INBOX", "service": "roadmap-inbox", "entrypoint": "Inside"}],
   "triggers": {
     "crons": ["*/5 19-20 * * *"]
   },
