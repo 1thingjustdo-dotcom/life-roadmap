@@ -1,0 +1,7 @@
+{
+  "name": "roadmap-inbox",
+  "private": true,
+  "description": "넣기만 되는 우편함. 로드맵의 기록에는 접근할 수 없다.",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
