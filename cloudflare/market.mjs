@@ -22,12 +22,12 @@ function clean(list,v){
   for(const k of ["url","source"])if(out[k]&&!/^https?:\/\//.test(out[k]))throw fail(400,"링크는 http로 시작해야 합니다.");
   if(!(out.name||out.title))throw fail(400,"이름을 입력해 주세요.");return out
 }
-const NUMBERS=["goal","posts","impressions","views","visits","orders","revenue","cost"];
+const NUMBERS=["goal","fixed","posts","impressions","views","visits","orders","revenue","cost"];
 function cleanMoney(m){
   if(!m||typeof m!=="object"||!Array.isArray(m.products)||m.products.length>20)throw fail(400,"수익 계산 형식이 올바르지 않습니다.");
   const num=v=>{if(v==null||v==="")return null;if(!Number.isFinite(v)||v<0||v>1e12)throw fail(400,"숫자 형식이 올바르지 않습니다.");return v},out={month:/^\d{4}-\d{2}$/.test(m.month||"")?m.month:""};
   for(const k of NUMBERS)out[k]=num(m[k]);
-  out.products=m.products.map(p=>{if(!ID.test(p?.id||"")||typeof p.name!=="string"||p.name.length>120)throw fail(400,"상품 형식이 올바르지 않습니다.");return {id:p.id,name:p.name.trim(),price:num(p.price),margin:num(p.margin),conversion:num(p.conversion),hours:num(p.hours)}});return out
+  out.products=m.products.map(p=>{if(!ID.test(p?.id||"")||typeof p.name!=="string"||p.name.length>120)throw fail(400,"상품 형식이 올바르지 않습니다.");return {id:p.id,name:p.name.trim(),price:num(p.price),count:num(p.count),margin:num(p.margin),conversion:num(p.conversion),hours:num(p.hours)}});return out
 }
 // Same content with keys in another order counts as the same item, so an AI rewriting the file is not a conflict by itself.
 const same=(a,b)=>JSON.stringify(sort(a))===JSON.stringify(sort(b));
