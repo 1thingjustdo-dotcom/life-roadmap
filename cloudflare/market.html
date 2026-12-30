@@ -31,8 +31,11 @@ th{font-size:12px;color:var(--sub);font-weight:600;white-space:nowrap}td.n,th.n{
 .line td{cursor:pointer}.line:hover td{background:var(--soft)}.c-name{width:24%}.star{border:0;background:none;padding:0;min-height:30px;width:30px;font-size:20px;line-height:1;color:var(--sub)}.star.on{color:#e0a100}.star:hover{color:#e0a100}.c-fav{width:46px;padding-left:8px!important;padding-right:8px!important;text-align:center!important}.card{position:relative}.card .star{position:absolute;top:6px;right:6px;background:var(--card);border-radius:50%;width:32px;height:32px;min-height:0}.c-title{min-width:260px}.lines td{vertical-align:middle}.lines .cell{align-items:center}.c-sns,.c-form,.c-posted{white-space:nowrap}.c-sns{text-align:center!important}
 .icon{width:22px;height:22px;display:inline-block;vertical-align:middle;object-fit:contain;border-radius:5px}.icon+.icon{margin-left:4px}.seg .icon{width:20px;height:20px;margin:0!important}.seg button.pic-b{display:inline-flex;align-items:center;gap:5px}.sub .icon{width:16px;height:16px;border-radius:3px;margin-right:3px}.tile .icon{width:26px;height:26px}
 .goal input{width:120px;text-align:right}.plan td,.plan th{padding:6px 10px;vertical-align:middle}.plan input.name{width:100%;min-width:170px}.plan input.short{width:62px}.plan .gain{font-weight:700;color:var(--accent);font-size:15px}.plan tfoot td{border-top:2px solid var(--line);border-bottom:0;font-weight:700;white-space:nowrap}.plan tr:last-child td{border-bottom:0}.c-grip{width:30px;padding-right:0!important}.grip{border:0;background:none;padding:2px 5px;min-height:28px;color:var(--sub);cursor:grab;touch-action:none}.plan tr.held{background:var(--soft)}.rules{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px}.rules summary{cursor:pointer}.rules table{margin-top:8px}.rules .sub{margin:8px 0 0}
-@media(max-width:640px){.plan,.plan tbody,.plan tfoot{display:block}.plan thead,.plan .spent,.plan tfoot td:empty{display:none}.plan tr{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr)) 40px;gap:6px 6px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line)}.plan td{padding:0;border:0!important}
- .plan td:nth-child(2){grid-column:2/5;grid-row:1}.plan .gain{grid-column:5/7;grid-row:1;white-space:nowrap}.plan tbody td[data-t]{grid-row:2}.plan td[data-t="가격"]{grid-column:1/3}.plan td[data-t]::before{content:attr(data-t);display:block;font-size:11.5px;color:var(--sub);text-align:left}.plan input.name{min-width:0}.plan td[data-t] input{width:100%}.plan tbody td:last-child{grid-row:2;grid-column:6;align-self:end}.plan tfoot tr{display:flex;justify-content:space-between;border-top:2px solid var(--line);border-bottom:0}.plan tfoot td:nth-child(2){margin-right:auto;white-space:normal}}
+.plan th{position:relative}.plan .ttl{cursor:pointer;padding:3px 0}.plan .ttl:hover{color:var(--accent)}.plan th.add{text-align:right}.plan th.add button{font-size:12px;min-height:26px;padding:1px 8px;white-space:nowrap}.plan .off{position:absolute;top:50%;right:-9px;transform:translateY(-50%);min-height:20px;width:20px;padding:0;line-height:1;border-radius:50%;opacity:0;z-index:1;background:var(--card)}.plan th:hover .off,.plan .off:focus-visible{opacity:1}.plan input.memo{width:140px;text-align:left}.plan .c-del{text-align:right}.cols-open{display:none}
+.cols{width:min(520px,94vw);max-height:86vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:12px 16px}.cols::backdrop{background:rgba(0,0,0,.35)}.cols .shut{margin-left:auto}.cols .row{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px 52px;gap:6px;align-items:center;margin:5px 0}.cols .row button{padding:0}.cols .row .sub{text-align:center}.cols form input{flex:1 1 130px}
+@media(hover:none){.plan .off{opacity:1}}
+@media(max-width:640px){.cols-open{display:inline-block}.plan,.plan tbody,.plan tfoot{display:block}.plan thead,.plan tfoot td:empty{display:none}.plan tr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--line)}.plan td{padding:0;border:0!important}.plan .c-grip{order:0;width:26px}
+ .plan .k-name{order:1;flex:1 1 calc(100% - 150px);min-width:0}.plan .k-profit{order:2;min-width:100px;text-align:right}.plan tbody td[data-t]{order:3;flex:1 1 82px;min-width:82px}.plan .c-del{order:4;align-self:flex-end}.plan td[data-t]::before{content:attr(data-t);display:block;font-size:11.5px;color:var(--sub);text-align:left}.plan input.name{min-width:0}.plan td[data-t] input{width:100%}.plan tfoot tr{border-top:2px solid var(--line);border-bottom:0}.plan tfoot td{order:2}.plan tfoot .k-name{order:1;flex:1 1 auto;white-space:normal}.plan tfoot .k-profit{order:3;min-width:0}}
 th[draggable=true]{cursor:grab;user-select:none}th[draggable=true]:hover{color:var(--accent)}th.held{opacity:.45}th.to-left{box-shadow:inset 3px 0 0 var(--accent)}th.to-right{box-shadow:inset -3px 0 0 var(--accent)}.line .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cell{display:flex;gap:10px;align-items:flex-start}.cell>div{min-width:0}.thumb{flex:none;display:block;width:64px;height:64px;padding:0;border:0;min-height:0;border-radius:6px;overflow:hidden;background:var(--col)}.pic{display:block;width:100%;height:100%;object-fit:cover}.tile{display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:11.5px;align-content:center;line-height:1.35}.tile small{display:block;font-size:10.5px;font-weight:400;opacity:.85}.face.tile{font-size:15px}.face{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 14px}.card .thumb.large{width:100%;height:auto;aspect-ratio:1;margin-bottom:7px}.card .tile{font-size:20px}.card .tile small{font-size:12.5px;margin-top:4px}.card .name{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cnt{display:flex;gap:12px;font-size:12.5px}
@@ -338,18 +341,24 @@ function money(){
   else talk.textContent=gap?STEPS.find(s=>s[0]===gap)[1]+' 숫자를 입력하면 어디가 막혔는지 보입니다. 앱에 표시되지 않으면 비워 두면 됩니다.':'0인 단계가 없습니다. 비율이 가장 낮은 단계부터 하나씩 바꿔 봅니다.'
  }
  /* One product, one line: what is typed on the left, what it brings on the right. Everything below is their sum. */
- const each=p=>(p.price||0)*(p.margin||0)/100,up=v=>Math.ceil(v-1e-9),nf=(v,d=0)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d});
+ const BASE={name:'상품',price:'가격 (원)',count:'판매 수',margin:'이익률 (%)',hours:'1건 시간',profit:'예상 이익',time:'걸리는 시간',revenue:'매출',unit:'1건 이익',hourly:'시간당 이익',views:'필요 조회',share:'목표 중 비율'},FIRST=['name','price','count','margin','hours','profit','time'],TYPED=['price','count','margin','hours'],KEEP=['name','price','count'],KINDS=[['cost','1건마다 드는 돈 (이익에서 뺌)'],['number','숫자 (기록만)'],['text','글 (메모)']];
+ const cols=()=>m.columns||FIRST.map(id=>({id,name:BASE[id]})),has=id=>cols().some(c=>c.id===id),setCols=a=>{m.columns=a;products();later()},bare=t=>t.replace(/\s*\([^)]*\)$/,'');
+ /* A column that was taken out no longer counts: no margin column means nothing is taken off, no hours column means no hours. */
+ const each=p=>(p.price||0)*(has('margin')?(p.margin||0)/100:1)-cols().reduce((s,c)=>s+(c.kind==='cost'?p.extra?.[c.id]||0:0),0),spend=p=>has('hours')?p.hours||0:0,up=v=>Math.ceil(v-1e-9),nf=(v,d=0)=>v.toLocaleString('ko-KR',{maximumFractionDigits:d});
  if(m.products.length&&m.products.every(p=>p.count==null)){const p=m.products[0];if(each(p)>0)p.count=up(((m.goal||0)+(m.fixed||0))/each(p))}
- const body=h('tbody'),foot=h('tfoot'),result=h('div',{class:'say'}),reach=h('span',{class:'sub'});
+ const head=h('thead'),rule=h('span'),body=h('tbody'),foot=h('tfoot'),result=h('div',{class:'say'}),reach=h('span',{class:'sub'});
  const goal=h('div',{class:'bar goal'},h('label',{},'한 달 목표 이익',numeric(m,'goal',calc),'원'),h('label',{},'매달 나가는 돈',numeric(m,'fixed',calc,{placeholder:'구독료 등'}),'원'));
  const first=m.products.find(p=>p.conversion>0),per={n:first?Math.round(100/first.conversion):1000};
  const views=h('div',{class:'bar goal'},h('label',{},'조회',numeric(per,'n',()=>{const c=per.n>0?100/per.n:null;for(const p of m.products)p.conversion=c;calc()},{'aria-label':'1건 팔리는 데 필요한 조회'}),'회에 1건 팔린다고 보면'),reach);
  let outs=[];
  function calc(){
   sum={count:0,revenue:0,profit:-(m.fixed||0),hours:0};
-  for(const [p,cells] of outs){const n=p.count||0;sum.count+=n;sum.revenue+=(p.price||0)*n;sum.profit+=each(p)*n;sum.hours+=(p.hours||0)*n;cells[0].textContent=won(each(p)*n);cells[1].textContent=nf((p.hours||0)*n,1)+'시간'}
+  for(const p of m.products){const n=p.count||0;sum.count+=n;sum.revenue+=(p.price||0)*n;sum.profit+=each(p)*n;sum.hours+=spend(p)*n}
   sum.views=per.n>0?sum.count*per.n:0;
-  foot.replaceChildren(h('tr',{},h('td',{}),h('td',{},m.fixed?'합계 (매달 나가는 돈 '+won(m.fixed)+' 뺌)':'합계'),h('td',{}),h('td',{class:'n'},nf(sum.count)+'건'),h('td',{}),h('td',{}),h('td',{class:'n gain'},won(sum.profit)),h('td',{class:'n'},nf(sum.hours,1)+'시간'),h('td',{})));
+  const say=(id,r)=>id==='profit'?won(r.profit):id==='time'?nf(r.hours,1)+'시간':id==='revenue'?won(r.revenue):id==='unit'?r.count==null?'':won(r.unit):id==='hourly'?r.hours?won(r.profit/r.hours):'':id==='views'?per.n>0?nf(r.count*per.n)+'회':'':id==='share'?m.goal?nf(r.profit/m.goal*100)+'%':'':'';
+  for(const [p,cells] of outs){const n=p.count||0,r={count:n,profit:each(p)*n,unit:each(p),revenue:(p.price||0)*n,hours:spend(p)*n};for(const [id,cell] of cells)cell.textContent=say(id,r)}
+  foot.replaceChildren(h('tr',{},h('td',{}),cols().map(c=>h('td',{class:c.id==='name'?'k-name':c.id==='profit'?'n gain k-profit':'n'},c.id==='name'?m.fixed?'합계 (매달 나가는 돈 '+won(m.fixed)+' 뺌)':'합계':c.id==='count'?nf(sum.count)+'건':c.kind||TYPED.includes(c.id)||c.id==='unit'?'':say(c.id,sum))),h('td',{})));
+  const costs=cols().filter(c=>c.kind==='cost').map(c=>' − '+c.name).join('');rule.textContent=' 예상 이익 = '+(costs?'(':'')+'가격'+(has('margin')?' × 이익률':'')+costs+(costs?')':'')+' × 판매 수 − 매달 나가는 돈';
   const gap=(m.goal||0)-sum.profit,best=[...m.products].sort((a,b)=>each(b)-each(a))[0];
   result.textContent=!m.products.length?'팔 상품을 한 줄 추가하세요.':gap>0?'목표까지 '+won(gap)+' 부족합니다.'+(each(best)>0?' "'+best.name+'"을 '+nf(up(gap/each(best)))+'건 더 팔면 됩니다.':''):'목표를 채웁니다.'+(gap<0?' '+won(-gap)+'이 더 남습니다.':'')+(sum.hours?' 한 주에 약 '+nf(sum.hours/(365/12/7),1)+'시간 일합니다.':'');
   reach.textContent=sum.views?'한 달에 조회 '+nf(sum.views)+'회가 필요합니다.':'';stage()
@@ -363,17 +372,46 @@ function money(){
    document.addEventListener('pointermove',go);document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)}},'⠿')
  }
  function products(){
-  outs=[];body.replaceChildren(...m.products.map(p=>{const cells=[h('td',{class:'n gain'}),h('td',{class:'n spent'})],row=h('tr',{});outs.push([p,cells]);
-   row.append(h('td',{class:'c-grip'},grip(p,row)),h('td',{},h('input',{class:'name','aria-label':'상품 이름',maxlength:120,value:p.name,oninput:e=>{p.name=e.target.value;calc();later()}})),
-    ...[['price','가격'],['count','판매 수'],['margin','이익률'],['hours','1건 시간']].map(([k,t])=>h('td',{class:'n','data-t':t},numeric(p,k,calc,{'aria-label':p.name+' '+t,class:k==='price'?'':'short'}))),...cells,
-    h('td',{},h('button',{'aria-label':p.name+' 삭제',onclick:()=>{if(p.name&&!confirm('"'+p.name+'"을 삭제할까요?'))return;m.products.splice(m.products.indexOf(p),1);products();later()}},'×')));return row}));calc()
+  outs=[];const list=cols();
+  head.replaceChildren(h('tr',{},h('th',{}),list.map(title),h('th',{class:'add'},h('button',{title:'항목 추가','aria-label':'항목 추가',onclick:()=>columns('add')},'＋ 항목'))));
+  body.replaceChildren(...m.products.map(p=>{const cells=[],row=h('tr',{}),x=p.extra||{},keep=()=>{p.extra=x;calc()};outs.push([p,cells]);
+   row.append(h('td',{class:'c-grip'},grip(p,row)),...list.map(c=>{const t=bare(c.name),label=p.name+' '+t;
+     if(c.id==='name')return h('td',{class:'k-name'},h('input',{class:'name','aria-label':'상품 이름',maxlength:120,value:p.name,oninput:e=>{p.name=e.target.value;calc();later()}}));
+     if(TYPED.includes(c.id))return h('td',{class:'n','data-t':t},numeric(p,c.id,calc,{'aria-label':label,class:c.id==='price'?'':'short'}));
+     if(c.kind)return h('td',{class:c.kind==='text'?'':'n','data-t':t},c.kind==='text'?h('input',{class:'memo','aria-label':label,maxlength:200,value:x[c.id]||'',oninput:e=>{x[c.id]=e.target.value;keep();later()}}):numeric(x,c.id,keep,{'aria-label':label}));
+     const cell=h('td',{class:'n'+(c.id==='profit'?' gain k-profit':''),'data-t':c.id==='profit'?null:t});cells.push([c.id,cell]);return cell}),
+    h('td',{class:'c-del'},h('button',{'aria-label':p.name+' 삭제',onclick:()=>{if(p.name&&!confirm('"'+p.name+'"을 삭제할까요?'))return;m.products.splice(m.products.indexOf(p),1);products();later()}},'×')));return row}));calc()
+ }
+ /* The header row: drag a title to move its column, press it to rename, × takes the column out. */
+ let held=null;
+ const drop=(id)=>{const c=cols().find(c=>c.id===id);if(c.kind&&m.products.some(p=>p.extra?.[id])&&!confirm('"'+c.name+'" 항목과 적어 둔 내용을 삭제할까요?'))return false;if(c.kind)for(const p of m.products)if(p.extra)delete p.extra[id];setCols(cols().filter(c=>c.id!==id));return true};
+ function title(c){
+  const after=e=>{const q=e.currentTarget.getBoundingClientRect();return e.clientX>q.left+q.width/2},wipe=()=>head.querySelectorAll('th').forEach(x=>x.classList.remove('to-left','to-right'));
+  return h('th',{class:c.id==='name'||c.kind==='text'?'':'n',draggable:'true','data-c':c.id,
+   ondragstart:e=>{held=c.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.name);e.currentTarget.classList.add('held')},ondragend:e=>{held=null;e.currentTarget.classList.remove('held');wipe()},
+   ondragover:e=>{if(!held)return;e.preventDefault();wipe();if(held!==c.id)e.currentTarget.classList.add(after(e)?'to-right':'to-left')},
+   ondrop:e=>{if(!held)return;e.preventDefault();const from=held;held=null;wipe();if(from===c.id)return;const a=cols().filter(x=>x.id!==from);a.splice(a.findIndex(x=>x.id===c.id)+(after(e)?1:0),0,cols().find(x=>x.id===from));setCols(a)}},
+   h('span',{class:'ttl',role:'button',tabindex:'0',title:'눌러서 이름 바꾸기, 끌어서 옮기기',onclick:()=>columns(c.id),onkeydown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();columns(c.id)}}},c.name),
+   KEEP.includes(c.id)?null:h('button',{class:'off','aria-label':c.name+' 항목 삭제',title:'항목 삭제',onclick:()=>drop(c.id)},'×'))
+ }
+ function columns(at){
+  const box=h('dialog',{class:'cols','aria-label':'표 항목 고치기'}),rows=h('div'),more=h('div',{class:'bar'}),name=h('input',{'aria-label':'새 항목 이름',placeholder:'예: 재료비',maxlength:40}),kind=h('select',{'aria-label':'새 항목 종류'},KINDS.map(([v,t])=>h('option',{value:v},t))),err=h('p',{class:'sub','aria-live':'polite'});
+  const add=c=>{setCols([...cols(),c]);draw()},shift=(i,d)=>{const a=[...cols()],j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];setCols(a);draw();rows.children[j].querySelectorAll('button')[d<0?0:1].focus()};
+  function draw(){
+   rows.replaceChildren(...cols().map((c,i)=>h('div',{class:'row','data-r':c.id},h('input',{'aria-label':c.name+' 이름',maxlength:40,value:c.name,oninput:e=>{const t=e.target.value.trim();if(!t)return;setCols(cols().map(x=>x.id===c.id?{...x,name:t}:x))},onblur:e=>{if(!e.target.value.trim())e.target.value=cols().find(x=>x.id===c.id)?.name||''}}),
+    h('button',{'aria-label':c.name+' 앞으로',title:'앞으로',onclick:()=>shift(i,-1)},'↑'),h('button',{'aria-label':c.name+' 뒤로',title:'뒤로',onclick:()=>shift(i,1)},'↓'),
+    KEEP.includes(c.id)?h('span',{class:'sub'},'꼭 필요'):h('button',{'aria-label':c.name+' 항목 삭제',onclick:()=>{if(drop(c.id))draw()}},'×'))));
+   const left=Object.keys(BASE).filter(id=>!has(id));more.replaceChildren(...left.map(id=>h('button',{onclick:()=>add({id,name:BASE[id]})},'＋ '+BASE[id])))
+  }
+  box.append(h('div',{class:'bar'},h('b',{},'표 항목 고치기'),h('button',{class:'shut',onclick:()=>box.close()},'닫기')),rows,h('p',{},h('b',{},'항목 추가')),more,h('form',{class:'bar',onsubmit:e=>{e.preventDefault();const t=name.value.trim();if(!t){err.textContent='항목 이름을 먼저 적어 주세요.';name.focus();return}if(cols().length>=24){err.textContent='항목은 24개까지 넣을 수 있습니다.';return}err.textContent='';name.value='';add({id:'c'+Date.now().toString(36),name:t,kind:kind.value})}},name,kind,h('button',{},'추가')),err);
+  box.addEventListener('close',()=>box.remove());box.addEventListener('click',e=>{if(e.target===box)box.close()});draw();document.body.append(box);box.showModal();const to=at==='add'?name:rows.querySelector('[data-r="'+at+'"] input');to?.focus();if(at!=='add')to?.select()
  }
  const link=(n,t)=>h('a',{href:'https://viewtrap.stibee.com/p/'+n,target:'_blank',rel:'noopener noreferrer'},t);
  const MORE=[['기본','매출 = 가격 × 판매 수 · 이익률(마진) = 이익 ÷ 매출 · 손익분기 판매 수 = 매달 나가는 돈 ÷ 1건 이익'],['온라인','판매 수 = 조회 × 상품 페이지로 간 비율 × 구매 비율'],['광고','고객 1명 데려오는 값 = 광고비 ÷ 새 고객 수 · 광고 수익률(ROAS) = 광고로 난 매출 ÷ 광고비'],['다시 사는 고객','고객 1명이 남기는 돈(LTV) = 1건 이익 × 평균 구매 횟수'],['오프라인','하루 매출 = 손님 수 × 구매 비율 × 1명 평균 금액 · 원가율 = 재료비 ÷ 가격']];
  $('view').replaceChildren(h('h2',{},'목표에서 거꾸로 계산하기'),goal,
-  h('div',{class:'wrap'},h('table',{class:'plan'},h('thead',{},h('tr',{},h('th',{}),h('th',{},'상품'),['가격 (원)','판매 수','이익률 (%)','1건 시간','예상 이익','걸리는 시간'].map(t=>h('th',{class:'n'},t)),h('th',{}))),body,foot)),
-  h('div',{class:'bar'},h('button',{onclick:()=>{m.products.push({id:'p'+Date.now().toString(36),name:'새 상품',price:10000,count:0,margin:95,conversion:per.n>0?100/per.n:null,hours:0});products();later();body.lastChild.querySelector('.name').select()}},'＋ 상품 추가')),result,views,
-  h('details',{class:'rules'},h('summary',{},h('b',{},'공식'),' 예상 이익 = 가격 × 이익률 × 판매 수 − 매달 나가는 돈'),h('table',{},h('tbody',{},MORE.map(([k,t])=>h('tr',{},h('th',{},k),h('td',{},t))))),h('p',{class:'sub'},'참고: 뷰트랩레터 ',link(61,'61호'),', ',link(62,'62호'),', ',link(75,'75호'),'. 세금은 계산에 넣지 않았습니다.')),
+  h('div',{class:'wrap'},h('table',{class:'plan'},head,body,foot)),
+  h('div',{class:'bar'},h('button',{onclick:()=>{m.products.push({id:'p'+Date.now().toString(36),name:'새 상품',price:10000,count:0,margin:95,conversion:per.n>0?100/per.n:null,hours:0});products();later();body.lastChild.querySelector('.name').select()}},'＋ 상품 추가'),h('button',{class:'cols-open',onclick:()=>columns('name')},'항목 고치기')),result,views,
+  h('details',{class:'rules'},h('summary',{},h('b',{},'공식'),rule),h('table',{},h('tbody',{},MORE.map(([k,t])=>h('tr',{},h('th',{},k),h('td',{},t))))),h('p',{class:'sub'},'참고: 뷰트랩레터 ',link(61,'61호'),', ',link(62,'62호'),', ',link(75,'75호'),'. 세금은 계산에 넣지 않았습니다.')),
   h('h2',{},'이번 달 어디서 막혔나'),h('p',{},'실제 숫자를 왼쪽부터 적습니다. 앞 단계가 0이면 뒤를 고쳐도 매출은 0입니다.'),flow,talk);
  products()
 }

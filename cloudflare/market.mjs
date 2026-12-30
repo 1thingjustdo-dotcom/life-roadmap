@@ -27,7 +27,14 @@ function cleanMoney(m){
   if(!m||typeof m!=="object"||!Array.isArray(m.products)||m.products.length>20)throw fail(400,"수익 계산 형식이 올바르지 않습니다.");
   const num=v=>{if(v==null||v==="")return null;if(!Number.isFinite(v)||v<0||v>1e12)throw fail(400,"숫자 형식이 올바르지 않습니다.");return v},out={month:/^\d{4}-\d{2}$/.test(m.month||"")?m.month:""};
   for(const k of NUMBERS)out[k]=num(m[k]);
-  out.products=m.products.map(p=>{if(!ID.test(p?.id||"")||typeof p.name!=="string"||p.name.length>120)throw fail(400,"상품 형식이 올바르지 않습니다.");return {id:p.id,name:p.name.trim(),price:num(p.price),count:num(p.count),margin:num(p.margin),conversion:num(p.conversion),hours:num(p.hours)}});return out
+  // The columns of the product table: which ones, in what order, under what name. Own ones carry a kind and their values sit in product.extra.
+  const own=new Map();
+  if(m.columns!=null){
+    if(!Array.isArray(m.columns)||m.columns.length>24||new Set(m.columns.map(c=>c?.id)).size!==m.columns.length)throw fail(400,"표 항목 형식이 올바르지 않습니다.");
+    out.columns=m.columns.map(c=>{if(!ID.test(c?.id||"")||typeof c.name!=="string"||!c.name.trim()||c.name.length>40||c.kind!=null&&!["cost","number","text"].includes(c.kind))throw fail(400,"표 항목 형식이 올바르지 않습니다.");if(c.kind)own.set(c.id,c.kind);return {id:c.id,name:c.name.trim(),...(c.kind?{kind:c.kind}:{})}})
+  }
+  const extra=x=>{const e={};for(const [id,kind] of own){const v=x?.[id];if(v==null||v==="")continue;if(kind==="text"){if(typeof v!=="string"||v.length>200)throw fail(400,"입력이 너무 길거나 형식이 다릅니다.");e[id]=v}else e[id]=num(v)}return Object.keys(e).length?{extra:e}:{}};
+  out.products=m.products.map(p=>{if(!ID.test(p?.id||"")||typeof p.name!=="string"||p.name.length>120)throw fail(400,"상품 형식이 올바르지 않습니다.");return {id:p.id,name:p.name.trim(),price:num(p.price),count:num(p.count),margin:num(p.margin),conversion:num(p.conversion),hours:num(p.hours),...extra(p.extra)}});return out
 }
 // Same content with keys in another order counts as the same item, so an AI rewriting the file is not a conflict by itself.
 const same=(a,b)=>JSON.stringify(sort(a))===JSON.stringify(sort(b));
