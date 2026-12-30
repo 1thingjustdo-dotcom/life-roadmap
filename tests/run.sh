@@ -9,7 +9,7 @@ python3 -c 'import playwright' 2>/dev/null || pip install -q playwright --break-
 if [ "$1" = shot ]; then shift; o=$1; shift; case $o in /*) ;; *) o=$from/$o;; esac; up && python3 shot.py "$o" "$@"; r=$?; down; exit $r; fi
 fail=0
 python3 syntax.py || fail=1
-for t in ${*:-api_briefing api_market api_independence api_found ui_sync ui_rollover ui_domino ui_ideal ui_bucket ui_align ui_edit_size ui_when ui_independence ui_prompts ui_page4 ui_found}; do
+for t in ${*:-api_briefing api_market api_independence api_found ui_sync ui_rollover ui_conflict ui_domino ui_ideal ui_bucket ui_align ui_edit_size ui_when ui_independence ui_prompts ui_page4 ui_found}; do
   up || exit 1
   if [ -f "$t.mjs" ]; then out=$(node "$t.mjs" 2>&1); else out=$(timeout 240 python3 "$t.py" 2>&1); fi; r=$?; down
   if [ $r = 0 ]; then echo "통과  $t ($(grep -c ^PASS <<<"$out")개)"; else fail=1; echo "실패  $t"; grep -v ^PASS <<<"$out" | tail -25; fi
