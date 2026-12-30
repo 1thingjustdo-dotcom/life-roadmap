@@ -8,7 +8,7 @@ pg.evaluate("""()=>{for(const [id,title,more] of [['w1','가 연습',{}],['w2','
 R=lambda i:pg.locator('[data-weekly-id=%s]'%i)
 ok('한 번 하는 일은 숫자 대신 요일 버튼',R('w1').locator('.checklist-number').count()==0 and R('w1').locator('.week-day-pick').inner_text()=='요일')
 ok('여러 번 목표와 자동 항목은 숫자 유지',R('w3').locator('.checklist-number').count()==1 and R('w4').locator('.checklist-number').count()==1 and R('w4').locator('.week-days').count()==0)
-R('w1').locator('.week-day-pick').click(); pg.wait_for_timeout(200); M='.weekday-menu '
+R('w1').locator('.weekly-action-field').hover(); R('w1').locator('.week-day-pick').click(); pg.wait_for_timeout(200); M='.weekday-menu '
 other=(dow+1)%7
 for n in (dow,other): pg.click(M+'[data-day="%d"]'%n); pg.wait_for_timeout(300)
 ok('고른 요일이 줄에 보임',sorted(R('w1').locator('.week-day').all_inner_texts())==sorted([names[dow],names[other]]),R('w1').locator('.week-day').all_inner_texts()); pg.screenshot(path=S+'week.png')
@@ -28,8 +28,17 @@ pg.evaluate("$('dialog').open&&$('dialog').close()")
 pg.evaluate("()=>{run(()=>{weeklySetWeekdays(data,'w1',M.today(),[0,1,2,3,4,5,6]);checklistSetDetail(data,M.today(),'w1','하 길게 적은 상세 업무 내용이 여러 줄이 될 만큼 이어짐','weekly');writeChecklistLinePreference('weekly',1)})}"); pg.wait_for_timeout(400); pg.mouse.move(400,72)
 BOX="(()=>{const r=document.querySelector('[data-weekly-id=w1]'),q=r.getBoundingClientRect(),f=s=>{const e=r.querySelector(s),b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),+getComputedStyle(e).opacity]},d=[...r.querySelectorAll('.week-day')].map(e=>e.getBoundingClientRect());return {line:d.length===7&&d.every(x=>x.top===d[0].top&&x.top>=q.top&&x.bottom<=q.bottom)&&Math.abs(f('.checklist-memo')[1]-d[0].top)<6,h:Math.round(q.height),detail:r.querySelector('.checklist-detail').clientHeight,memo:f('.checklist-memo'),day:f('.week-day'),tools:['.cal-plan-button','.checklist-delete','.week-day-pick'].map(f)}})()"
 b0=pg.evaluate(BOX); ok('요일 7개도 한 줄',b0['line'] and b0['detail']<=20,b0); ok('평소에는 메모만',b0['memo'][2]==1 and all(x[2]==0 for x in b0['tools']))
-R('w1').locator('.weekly-action-field').hover(); pg.wait_for_timeout(200); b1=pg.evaluate(BOX); ok('마우스를 올리면 시간·삭제·요일이 나오고 자리는 그대로',all(x[2]==1 for x in b1['tools']) and b1['memo']==b0['memo'] and b1['day']==b0['day'] and b1['h']==b0['h'],b1)
-R('w1').locator('.week-day-pick').click(); pg.wait_for_timeout(200); ok('나온 단추가 눌림',pg.locator('.weekday-menu').count()==1); pg.mouse.click(400,72); pg.wait_for_timeout(200)
+R('w1').locator('.weekly-action-field').hover(); pg.wait_for_timeout(200); b1=pg.evaluate(BOX); tl=[x[0] for x in b1['tools']]
+ok('마우스를 올리면 단추가 메모 바로 옆에',all(x[2]==1 for x in b1['tools']) and 0<b1['memo'][0]-tl[1]<=24 and 0<tl[1]-tl[0]<=24,b1); ok('메모와 줄 높이는 그대로, 요일은 비켜남',b1['memo']==b0['memo'] and b1['h']==b0['h'] and 50<=b0['day'][0]-b1['day'][0]<=70,b1)
+pg.mouse.move(400,72); pg.wait_for_timeout(100); R('w1').locator('.week-day').last.hover(); pg.wait_for_timeout(150); b2=pg.evaluate(BOX); ok('요일로 바로 가면 그 자리에 있음',b2['day']==b0['day'] and all(x[2]==0 for x in b2['tools']),b2)
+R('w1').locator('.weekly-action-field').hover(); R('w1').locator('.week-day-pick').click(); pg.wait_for_timeout(200); ok('나온 단추가 눌림',pg.locator('.weekday-menu').count()==1); pg.mouse.click(400,72); pg.wait_for_timeout(200)
+# the same in the daily, monthly and today lists
+pg.evaluate("()=>run(()=>{checklistWriteRule(data,'z1',{title:'파 확인',source:'manual',unit:'check',target:1,days:[0,1,2,3,4,5,6],order:1,archived:false});monthlyWriteRule(data,'z2',{title:'하 확인',category:'',source:'manual',unit:'count',target:1,archived:false});addUncategorizedToday(data,M.today(),'거 확인');checklistFold.monthly=false})"); pg.wait_for_timeout(400)
+SEEN="t=>{const r=[...document.querySelectorAll('#upper .checklist-row')].find(x=>[...x.querySelectorAll('textarea,div,button,span')].some(e=>(e.value||e.textContent).trim()===t)),m=r.querySelector('.checklist-memo').getBoundingClientRect(),v=[...r.querySelectorAll('.checklist-row-actions>button')].filter(e=>getComputedStyle(e).opacity!=='0'&&e.offsetWidth);return {n:v.length,near:Math.round(m.left-r.querySelector('.checklist-delete').getBoundingClientRect().right),memo:Math.round(m.left)}}"
+for name,t in [('일간','파 확인'),('월간','하 확인'),('오늘 할 일','거 확인')]:
+    pg.mouse.move(400,72); pg.wait_for_timeout(120); a=pg.evaluate(SEEN,t); row=pg.locator('#upper .checklist-row',has=pg.locator('.checklist-memo[aria-label^="%s"]'%t)) if t!='거 확인' else pg.locator('#today .today-task-row',has_text=t); row.locator('.checklist-title,.tasktext,.weekly-action-field').first.hover(); pg.wait_for_timeout(150); c=pg.evaluate(SEEN,t)
+    ok(name+': 평소 메모만, 올리면 메모 옆에',a['n']==1 and c['n']>=3 and abs(c['near'])<=2 and a['memo']==c['memo'],(a,c))
+pg.evaluate("()=>{for(const [k,f] of [['z1',checklistArchiveItem]])run(()=>f(k,M.today(),'daily'));run(()=>{checklistArchiveItem('z2',M.today(),'monthly');data.executions=data.executions.filter(e=>M.task(data,e.taskId)?.title!=='거 확인')})}"); pg.mouse.move(400,72); pg.wait_for_timeout(300)
 # what was done
 pg.evaluate("""n=>{const c=data.categories[0].id,t=M.today();run(()=>{weeklySetWeekdays(data,'w1',t,[n]);weeklySetDay(data,'w1',t,n,true);
  for(const x of ['마 신청서','바 전화'])addUncategorizedToday(data,t,x);M.setExecutionOutcome(data,data.executions.find(e=>M.task(data,e.taskId).title==='마 신청서').id,'success');
