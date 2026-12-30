@@ -77,13 +77,25 @@ async function team(env){
   }catch{}
   return {...data,results}
 }
+// What the AI team finished, by day in Korea, for the calendar's record of what was done: the first line of each commit the AIs made.
+async function done(env){
+  const since=new Date(Date.now()-60*864e5).toISOString(),days={},seen=new Set();
+  const lists=await Promise.all([BRANCH,"main"].map(ref=>github(env,"GET","/commits?per_page=100&since="+since+"&sha="+encodeURIComponent(ref),null,[404,409])));
+  for(const c of lists.flatMap(r=>r.data||[])){
+    const lines=String(c.commit?.message||"").split("\n").map(x=>x.trim()).filter(Boolean),merged=/^Merge (pull request|branch)/.test(lines[0]||""),title=(merged?lines[1]:lines[0]||"")||"",at=c.commit?.committer?.date||"";
+    // The owner's own edits from the roadmap are not the team's work.
+    if(!title||/^Merge /.test(title)||/ · 로드맵$/.test(title)||!Number.isFinite(Date.parse(at))||seen.has(title+at))continue;seen.add(title+at);
+    (days[new Date(Date.parse(at)+324e5).toISOString().slice(0,10)]??=[]).push({at,title:title.slice(0,200)});
+  }
+  for(const l of Object.values(days))l.sort((a,b)=>a.at.localeCompare(b.at));return {days}
+}
 async function route(request,env,url){
   const method=request.method;
   if(url.pathname==="/market"){if(!["GET","HEAD"].includes(method))throw fail(405,"허용되지 않은 요청입니다.");return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"SAMEORIGIN"}})}
   if(url.pathname!=="/api/market"&&url.pathname!=="/api/team")throw fail(404,"없는 주소입니다.");
   if(method!=="GET"&&(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json")))throw fail(403,"허용되지 않은 요청입니다.");
   if(!env.BRIEFING_TOKEN)throw fail(503,"GitHub 열쇠가 등록되어 있지 않습니다.");
-  if(url.pathname==="/api/team"){if(method!=="GET")throw fail(405,"허용되지 않은 요청입니다.");return json(await team(env))}
+  if(url.pathname==="/api/team"){if(method!=="GET")throw fail(405,"허용되지 않은 요청입니다.");return json(url.searchParams.get("done")==="1"?await done(env):await team(env))}
   if(method==="GET")return json(await read(env));
   if(method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
   const raw=await request.arrayBuffer();if(raw.byteLength>MAX)throw fail(413,"내용이 너무 큽니다.");

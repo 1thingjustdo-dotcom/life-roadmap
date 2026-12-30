@@ -36,6 +36,7 @@ globalThis.fetch=async(u,o={})=>{u=String(u);
     if(gh.race>0){gh.race--;const d=JSON.parse(gh.m.text);d.competitors[3].learn='AI가 방금 고침';gh.m={sha:'m'+ ++n,text:JSON.stringify(d)}}
     if(b.branch!=='claude/market')return new Response('{}',{status:422});if(b.sha!==gh.m.sha)return new Response('{}',{status:409});gh.m={sha:'m'+ ++n,text:Buffer.from(b.content,'base64').toString('utf8')};return Response.json({content:{sha:gh.m.sha}})}
   if(p.startsWith('/contents/review.json')){if(gh.review==='down')throw Error('net');return gh.review?new Response(gh.review):new Response('{}',{status:404})}
+  if(p.startsWith('/commits?'))return Response.json(p.endsWith('sha=main')?[{commit:{message:'Merge pull request #1 from x/y\n\n시험 원고 확정',committer:{date:new Date().toISOString()}}}]:[{commit:{message:'시험 자료 3개 정리\n\n자세한 설명',committer:{date:new Date().toISOString()}}},{commit:{message:'시장 자료 수정 · 로드맵',committer:{date:new Date().toISOString()}}}]);
   if(p.startsWith('/contents/team.json')){if(gh.noteam)return new Response('{}',{status:404});return Response.json({sha:'t1',content:fs.readFileSync(FIX+'team.json').toString('base64')})}
   if(p.startsWith('/git/matching-refs/heads/claude/'))return Response.json(['claude/market','claude/x1'].map(b=>({ref:'refs/heads/'+b})));
   if(o.method==='GET'&&p.startsWith('/git/trees/'))return Response.json({tree:(p.includes('/main')?(gh.main||[]):(gh.side||[])).map(path=>({path}))});
