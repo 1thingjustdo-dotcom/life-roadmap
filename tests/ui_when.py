@@ -1,6 +1,6 @@
 """One memo window for TODAY, the calendar and the to-do bank, with the time inside it, and the icons that move an item."""
 from lib import *
-D='#detail-drawer '; W=D+'.detail-when '
+D='#detail-drawer '; W=D+'.detail-time '
 TD=lambda t:pg.locator('#today .today-task-row',has_text=t); BK=lambda t:pg.locator('#bank .bankrow',has_text=t)
 ev=lambda t:pg.evaluate("t=>{const v=data.calendarEvents.find(v=>calTitle(v)===t);return v?[v.date,v.start,v.end,!!v.allDay,v.routineId||'']:null}",t)
 lab=lambda n:pg.locator(W+'[aria-label="%s"]'%n); shut=lambda:(pg.evaluate("closeDetail()"),pg.wait_for_timeout(150)); press=lambda t:(pg.locator(W+'button',has_text=t).first.click(),pg.wait_for_timeout(300))

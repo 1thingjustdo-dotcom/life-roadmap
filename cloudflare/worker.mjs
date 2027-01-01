@@ -4,6 +4,7 @@ import {briefing} from "./briefing.mjs";
 import {market} from "./market.mjs";
 import {independence} from "./independence.mjs";
 import {finder,step,post} from "./finder.mjs";
+import {push,tick} from "./push.mjs";
 const MAX=1800000;
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 const decode=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
@@ -42,6 +43,7 @@ export default {async fetch(request,env){
   if(path==="/api/briefing")return briefing(request,env,url);
   if(path==="/market"||path==="/api/market"||path==="/api/team")return market(request,env,url);
   if(path==="/api/found")return finder(request,env,url);
+  if(/^\/api\/push(\/|$)/.test(path)||["/sw.js","/manifest.webmanifest","/icon-192.png"].includes(path))return push(request,env,url);
   if(!path.startsWith("/api/")){
     if(!["GET","HEAD"].includes(request.method))return json({error:"Method not allowed"},405);
     const response=await env.ASSETS.fetch(request);const headers=new Headers(response.headers);headers.set("Cache-Control","private, no-store");return new Response(response.body,{status:response.status,headers});
@@ -77,6 +79,7 @@ export default {async fetch(request,env){
   }catch{return json({error:"Storage unavailable"},503)}
 },
 // Every 5 minutes between 04:00 and 05:55 in Korea, and again from 09:00 when the free daily allowance starts anew, in case the morning failed; does nothing without the YouTube key or once the day is finished.
-async scheduled(event,env){try{await post(env)}catch{}await step(env)}};
+// The every-minute run only sends due reminders; the finder keeps its own times.
+async scheduled(event,env){if(event?.cron==="* * * * *")return void await tick(env);try{await post(env)}catch{}await step(env)}};
 
 // Initial Workers Builds deployment after Git repository connection.

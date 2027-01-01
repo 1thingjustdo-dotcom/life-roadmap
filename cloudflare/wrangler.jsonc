@@ -18,7 +18,7 @@
   ],
   "services": [{"binding": "INBOX", "service": "roadmap-inbox", "entrypoint": "Inside"}],
   "triggers": {
-    "crons": ["*/5 19-20 * * *", "*/5 0-1 * * *"]
+    "crons": ["*/5 19-20 * * *", "*/5 0-1 * * *", "* * * * *"]
   },
   "keep_vars": true
 }
