@@ -12,7 +12,7 @@ for w in (1900,1428,1280,1100,1000):
         if w==1428 or w==1000: pg.screenshot(path=S+f'cw-{w}-{v}.png')
         if v=='week': print('PASS 너비',r)
 pg.set_viewport_size({'width':1280,'height':1000}); pg.evaluate("()=>{run(()=>{M.calSet(data,{execId:null,date:M.today(),start:0,end:1440,allDay:true,title:'월 고정 비용 확인',actionType:'admin'});M.calSet(data,{execId:null,date:M.today(),start:1380,end:1430,allDay:false,title:'하루 마무리',actionType:'admin'})});calView('week')}"); pg.wait_for_timeout(600)
-hit="n=>{const words=n.querySelector('.cal-event-main strong,.cal-event-name').getBoundingClientRect(),tools=[...n.querySelectorAll('.cal-check,.cal-tool-row>button')].map(x=>x.getBoundingClientRect());return [tools.length,tools.every(t=>t.top>=words.bottom-1||t.bottom<=words.top+1),tools.every((t,i)=>tools.every((u,j)=>i===j||t.right<=u.left+1||u.right<=t.left+1))]}"
+hit="n=>{const words=n.querySelector('.cal-event-main strong,.cal-event-name').getBoundingClientRect(),tools=[...n.querySelectorAll('.cal-check,.cal-tool-row>button')].map(x=>x.getBoundingClientRect());return [tools.length,tools.every(t=>t.top>=words.bottom-1||t.bottom<=words.top+1||t.right<=words.left+1||t.left>=words.right-1),tools.every((t,i)=>tools.every((u,j)=>i===j||t.right<=u.left+1||u.right<=t.left+1))]}"
 def tools(name,loc,shot):
     loc.hover(position={'x':8,'y':6}); pg.wait_for_timeout(200); r=loc.evaluate(hit); ok(name+': 단추가 글자를 가리지 않음',r[0]>=2 and r[1] and r[2],r); pg.screenshot(path=S+shot)
     c=loc.locator('.cal-check'); bx=c.bounding_box(); by=loc.bounding_box(); pg.mouse.move(bx['x']+9,by['y']+6,steps=4); pg.mouse.move(bx['x']+9,bx['y']+9,steps=6); pg.wait_for_timeout(100)
