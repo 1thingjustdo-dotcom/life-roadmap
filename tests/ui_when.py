@@ -3,7 +3,12 @@ from lib import *
 D='#detail-drawer '; W=D+'.detail-time '
 TD=lambda t:pg.locator('#today .today-task-row',has_text=t); BK=lambda t:pg.locator('#bank .bankrow',has_text=t)
 ev=lambda t:pg.evaluate("t=>{const v=data.calendarEvents.find(v=>calTitle(v)===t);return v?[v.date,v.start,v.end,!!v.allDay,v.routineId||'']:null}",t)
-lab=lambda n:pg.locator(W+'[aria-label="%s"]'%n); shut=lambda:(pg.evaluate("closeDetail()"),pg.wait_for_timeout(150)); press=lambda t:(pg.locator(W+'button',has_text=t).first.click(),pg.wait_for_timeout(300))
+lab=lambda n:pg.locator(W+'[aria-label="%s"]'%n); shut=lambda:(pg.evaluate("closeDetail()"),pg.wait_for_timeout(150)); 
+def press(t):
+    q=pg.locator(W+'button',has_text=t).first
+    if not q.is_visible(): pg.locator(W+'.when-more').click()
+    q.click(); pg.wait_for_timeout(300)
+
 undo=lambda:(pg.click('#toast button'),pg.wait_for_timeout(300))
 pg.goto(O+'/'); pg.wait_for_timeout(1500)
 pg.evaluate("""()=>{data.settings.focusMode=true;data.settings.calHidden=false;data.settings.calView='day';for(const t of ['오늘 일','시간 있는 일','영상 만들기','지난 일'])addUncategorizedToday(data,selected,t);
