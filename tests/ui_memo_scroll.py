@@ -13,4 +13,10 @@ for line in (45,70,20):
 put(45); was=pg.evaluate(where); pg.evaluate("renderAll()"); pg.wait_for_timeout(400); now=pg.evaluate(where); ok('쓰는 중에 화면을 다시 그려도 커서와 위치 그대로',now[1] and now[2]==was[2] and abs(now[0][0][1]-was[0][0][1])<=2,(was,now))
 pg.keyboard.insert_text('이어서'); pg.wait_for_timeout(200); ok('그 자리에 이어 씀',pg.evaluate("()=>{const f=document.querySelector('#detail-drawer textarea.detail-main');return f.value.slice(0,f.selectionStart).endsWith('이어서')&&f.selectionStart<f.value.length-100}"))
 pg.keyboard.press('Control+End'); [pg.keyboard.press('Enter') for _ in range(3)]; pg.wait_for_timeout(300); ok('맨 끝에 쓰면 따라 내려감',pg.evaluate("()=>{const q=document.querySelector('#detail-drawer .detail-body');return q.scrollTop>600}"))
+# one memo alone can be folded as well, and stays so when it is opened again
+pg.evaluate("document.querySelector('#detail-drawer .detail-body').scrollTop=0"); f=pg.locator('#detail-drawer .memo-section-fold'); ok('메모가 1개여도 접기 단추',f.count()==1); pg.screenshot(path=S+'mf-open.png'); f.click(); pg.wait_for_timeout(200)
+ok('접으면 첫 줄만',pg.locator('#detail-drawer textarea.detail-main').count()==0 and '줄 1' in pg.locator('#detail-drawer .memo-section-preview').inner_text()); pg.screenshot(path=S+'mf-closed.png')
+pg.locator('#detail-drawer .memo-section-title').fill('이름 붙임'); pg.wait_for_timeout(200); pg.evaluate("()=>{const id=data.calendarEvents.at(-1).id;closeDetail();openCalendarItem(id)}"); pg.wait_for_timeout(400); ok('이름을 붙이고 다시 열어도 접힌 그대로',pg.locator('#detail-drawer .memo-section.is-closed').count()==1)
+f.click(); pg.wait_for_timeout(200); ok('펼치면 내용 그대로',pg.evaluate("document.querySelector('#detail-drawer textarea.detail-main').value.split('\\n').length")>90)
+pg.evaluate("closeDetail()"); pg.evaluate("calDialog({start:900,end:930})"); pg.wait_for_timeout(300); ok('새 일정의 메모는 늘 펼쳐짐',pg.locator('#dialog .memo-section-fold').count()==0 and pg.locator('#dialog .memo-section textarea').count()>0)
 finish()

@@ -21,6 +21,6 @@ q2=cx.new_page(); q2.goto(O+'/independence'); q2.wait_for_timeout(1200); ok('두
 q.click('#devices'); till(q,"document.querySelectorAll('#versions option').length>1"); q.select_option('#versions','1')
 with q.expect_download(): q.click('#restore')
 q.wait_for_timeout(1500); ok('이전 기록 복원',str(q.evaluate("state.fund"))!='1234',q.evaluate("state.fund")); q.screenshot(path=S+'independence.png')
-q.click('#toRoadmap'); pg.wait_for_timeout(500); ok('로드맵으로 돌아가기',q.is_closed())
+q.evaluate("()=>setTimeout(()=>document.getElementById('toRoadmap').click(),60)"); pg.wait_for_timeout(500); ok('로드맵으로 돌아가기',q.is_closed())
 cx.route('**/api/independence/**',lambda r:r.fulfill(status=403,body='{}')); q=cx.new_page(); q.goto(O+'/independence'); q.wait_for_timeout(1200); ok('로그인이 끊기면 안내','불러오지 못했습니다' in q.inner_text('#msg')); q.close()
 finish()
