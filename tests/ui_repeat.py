@@ -15,7 +15,7 @@ pg.evaluate("""()=>run(()=>{data.settings.focusMode=true;data.settings.calHidden
  checklistWriteRule(data,'c1',{...r,title:'정리',days:all,order:1});checklistWriteRule(data,'c2',{...r,title:'운동',days:all,order:2});weeklyWriteRule(data,'w1',{...r,title:'주간 정리',unit:'count',order:1});
  for(const i of ['c1','c2','weekly:w1'])scheduleChecklistCalendar(data,i,M.today(),540,600,i==='c1')})"""); pg.wait_for_timeout(400)
 edit(0); ok('반복 고르는 칸',lab('반복').count()==1); pg.screenshot(path=S+'rp-none.png'); lab('반복').select_option('daily'); ok('종료일 칸',lab('반복 종료일').is_visible()); pg.screenshot(path=S+'rp-pick.png'); press('반복 시작')
-ok('반복 표시','매일' in pg.locator(W+'.when-repeat').inner_text()); ok('일정은 계속 체크리스트에 연결',at(0)==[540,600,True],at(0)); pg.screenshot(path=S+'rp-on.png')
+ok('반복 표시',lab('반복').input_value()=='daily'); ok('일정은 계속 체크리스트에 연결',at(0)==[540,600,True],at(0)); pg.screenshot(path=S+'rp-on.png')
 see(1); ok('내일도 저절로',at(1)==[540,600,True],at(1)); ok('반복 표시가 캘린더에',pg.locator('#calendar [data-cal-event-id]',has_text='정리').locator('.cal-repeat').count()==1); pg.screenshot(path=S+'rp-next.png')
 ok('반복하지 않은 항목은 그대로',at(1,'c2')==0); see(3); see(-1); ok('지난 날에는 만들지 않음',at(-1)==0)
 # the month view writes many days at once, each only once
@@ -38,7 +38,8 @@ for p in (pg,p2): p.evaluate("()=>{selected=M.shift(M.today(),15);renderAll()}")
 pg.wait_for_timeout(14000); p2.wait_for_timeout(9000); n="()=>data.calendarEvents.filter(v=>v.checklistId==='c1'&&v.date===M.shift(M.today(),15)).length"
 ok('두 기기가 같은 날을 열어도 하나, 충돌 없음',pg.evaluate(n)==1 and p2.evaluate(n)==1 and not pg.evaluate("cloudBlocked") and not p2.evaluate("cloudBlocked"),(pg.evaluate("[cloudStatus,cloudBlocked]"),p2.evaluate("[cloudStatus,cloudBlocked]"))); c2.close()
 # done days stay when the repeat ends, the days ahead leave, and it can be taken back
-edit(0); press('반복 종료'); ok('뒷날 일정은 빠짐',at(3)==0 and at(8)==0 and at(0)!=0,(at(0),at(3))); ok('다시 반복을 고를 수 있음',lab('반복').count()==1); undo(); ok('되돌리기',at(3)!=0 and pg.evaluate("!!checklistRepeat(data,'c1')"))
+edit(0); lab('반복').select_option('none'); pg.wait_for_timeout(300); ok('뒷날 일정은 빠짐',at(3)==0 and at(8)==0 and at(0)!=0,(at(0),at(3))); ok('다시 반복을 고를 수 있음',lab('반복').input_value()=='none'); undo(); ok('되돌리기',at(3)!=0 and pg.evaluate("!!checklistRepeat(data,'c1')"))
+edit(0); d=pg.evaluate("()=>{for(let i=2;i<9;i++){const w=new Date(M.shift(M.today(),i)+'T12:00:00').getDay();if(w===0)return i}}"); see(d); ok('일요일에도 있음',at(d)!=0); edit(0); lab('반복').select_option('weekdays'); press('반복 바꾸기'); see(d); ok('평일로 바꾸면 일요일은 빠짐',at(d)==0 and at(0)!=0); see(1); ok('빼 둔 날은 계속 빠짐',at(1)==0); see(d+1)
 # moving the item to the weekly list keeps the repeat; deleting it takes the days ahead with it
 pg.evaluate("()=>run(()=>checklistArchiveItem('c1',M.today(),'daily'))"); pg.wait_for_timeout(300); ok('항목을 지우면 뒷날 일정도 빠짐',at(3)==0 and not pg.evaluate("!!checklistRepeat(data,'c1')"))
 # a repeat with the first assignment, from the checklist itself
