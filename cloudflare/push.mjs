@@ -54,16 +54,20 @@ async function deliver(env,key,device,message){
 }
 const devices=async env=>(await env.DB.prepare("SELECT id,endpoint,p256dh,auth,name,created_at,ok_at FROM push_device ORDER BY created_at").all()).results;
 const listed=a=>a.map(({id,name,created_at,ok_at})=>({id,name,created:created_at,ok:ok_at}));
+// A reminder that rings again is kept as rows of their own: "<id>#1/2", "<id>#2/2". All of them belong to the row without "#".
+const base=id=>id.replace(/#\d+\/\d+$/,"");
+const quiet=(env,id)=>id.startsWith("many:")?env.DB.prepare("UPDATE push_item SET sent=1 WHERE sent=0 AND instr(id,'#')>0 AND at<=?").bind(Date.now()+1800000).run():env.DB.prepare("UPDATE push_item SET sent=1 WHERE sent=0 AND substr(id,1,?)=?").bind(id.length+1,id+"#").run();
 // Runs every minute. A reminder is claimed before it is sent, so it can never ring twice.
 export async function tick(env,now=Date.now()){
   await ensure(env);
-  const due=(await env.DB.prepare("UPDATE push_item SET sent=1 WHERE sent=0 AND at<=? RETURNING id,at,title,body,open").bind(now).all()).results.filter(x=>x.at>now-LATE).sort((a,b)=>a.at-b.at);
-  if(!due.length)return 0;
+  const all=(await env.DB.prepare("UPDATE push_item SET sent=1 WHERE sent=0 AND at<=? RETURNING id,at,title,body,open").bind(now).all()).results.filter(x=>x.at>now-LATE).sort((a,b)=>a.at-b.at);
+  const due=[...new Map(all.map(x=>[base(x.id),x])).values()];if(!due.length)return 0;
   await env.DB.prepare("DELETE FROM push_item WHERE sent=1 AND at<?").bind(now-3*86400000).run();
   const list=await devices(env),key=await signing(env);if(!list.length||!key)return 0;
-  const shown=due.length>3?[{id:"many:"+due[0].at,title:"알림 "+due.length+"개",body:due.slice(0,6).map(x=>x.title).join(", ")+(due.length>6?" 외":""),open:"list"}]:due;
+  const shown=due.length>3?[{id:"many:"+due[0].at,title:"알림 "+due.length+"개",body:due.slice(0,6).map(x=>x.title).join(", ")+(due.length>6?" 외":""),open:"list",left:1}]:due;
   for(const x of shown){
-    const got=await Promise.all(list.map(d=>deliver(env,key,d,{id:x.id,title:x.title,body:x.body,open:x.open})));
+    x.left??=(await env.DB.prepare("SELECT COUNT(*) AS n FROM push_item WHERE sent=0 AND substr(id,1,?)=?").bind(base(x.id).length+1,base(x.id)+"#").first()).n;
+    const got=await Promise.all(list.map(d=>deliver(env,key,d,{id:base(x.id),title:x.title,body:x.body,open:x.open,left:x.left})));
     // Nothing got through and it is still fresh: the next minute tries again.
     if(got.every(r=>r==="fail")){const again=x.id.startsWith("many:")?due:[x];for(const y of again)if(y.at>now-600000)await env.DB.prepare("UPDATE push_item SET sent=0 WHERE id=?").bind(y.id).run()}
   }
@@ -100,9 +104,10 @@ async function route(request,env,url){
   }
   if(path==="/snooze"){
     const minutes=Number(input.minutes);if(!text(input.id,300)||!Number.isInteger(minutes)||minutes<1||minutes>1440||!text(input.title,200)||!text(input.body,300)||!text(input.open,300))return json({error:"다시 알림을 정할 수 없습니다."},400);
-    const at=Date.now()+minutes*60000;await q("INSERT INTO push_item(id,at,title,body,open) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,sent=0","snooze:"+input.id.replace(/^snooze:/,""),at,input.title,input.body,input.open).run();
+    await quiet(env,input.id);const at=Date.now()+minutes*60000;await q("INSERT INTO push_item(id,at,title,body,open) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,sent=0","snooze:"+input.id.replace(/^snooze:/,""),at,input.title,input.body,input.open).run();
     return json({at})
   }
+  if(path==="/quiet"){if(!text(input.id,300))return json({error:"알림을 찾을 수 없습니다."},400);await quiet(env,input.id);return json({ok:true})}
   if(path==="/items"){
     const {rev,items}=input;
     if(!Number.isSafeInteger(rev)||rev<0||!Array.isArray(items)||items.length>ITEMS||!items.every(x=>text(x?.id,300)&&!/^(snooze|many|test):/.test(x.id)&&Number.isSafeInteger(x.at)&&text(x.title,200)&&text(x.body,300)&&text(x.open,300))||new Set(items.map(x=>x.id)).size!==items.length)return json({error:"알림 목록이 올바르지 않습니다."},400);
@@ -111,7 +116,7 @@ async function route(request,env,url){
     const old=new Map((await q("SELECT id,at,title,body,open,sent FROM push_item WHERE id NOT LIKE 'snooze:%'").all()).results.map(x=>[x.id,x])),want=new Set(items.map(x=>x.id)),jobs=[];
     // A page that is open sends its list again every few seconds and leaves out what has just come due. Those belong to the minute run, not to the page.
     const now=Date.now();for(const [id,x] of old)if(!x.sent&&!want.has(id)&&x.at>now)jobs.push(q("DELETE FROM push_item WHERE id=? AND sent=0 AND at>?",id,now));
-    for(const x of items){const o=old.get(x.id);if(o?.sent||o&&o.at===x.at&&o.title===x.title&&o.body===x.body&&o.open===x.open)continue;jobs.push(q("INSERT INTO push_item(id,at,title,body,open) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,title=excluded.title,body=excluded.body,open=excluded.open WHERE push_item.sent=0",x.id,x.at,x.title,x.body,x.open))}
+    for(const x of items){const o=old.get(x.id),first=base(x.id);if(first!==x.id&&!want.has(first)&&!old.has(first))continue;if(o?.sent||o&&o.at===x.at&&o.title===x.title&&o.body===x.body&&o.open===x.open)continue;jobs.push(q("INSERT INTO push_item(id,at,title,body,open) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,title=excluded.title,body=excluded.body,open=excluded.open WHERE push_item.sent=0",x.id,x.at,x.title,x.body,x.open))}
     for(let i=0;i<jobs.length;i+=50)await env.DB.batch(jobs.slice(i,i+50));
     return json({count:items.length,changed:jobs.length})
   }
@@ -122,9 +127,13 @@ const SW=`const ICON="data:image/png;base64,${ICON}",BADGE="data:image/png;base6
 self.addEventListener("install",()=>self.skipWaiting());
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("push",e=>{let m={};try{m=e.data.json()}catch{}
- e.waitUntil(self.registration.showNotification(m.title||"로드맵 알림",{body:m.body||"",tag:m.id||"roadmap",renotify:true,requireInteraction:true,icon:ICON,badge:BADGE,lang:"ko",vibrate:[200,100,200],timestamp:Date.now(),data:m,actions:m.open==="list"?[]:[{action:"snooze",title:"10분 뒤 다시"}]}))});
+ e.waitUntil(self.registration.showNotification(m.title||"로드맵 알림",{body:m.body||"",tag:m.id||"roadmap",renotify:true,requireInteraction:true,icon:ICON,badge:BADGE,lang:"ko",vibrate:[200,100,200],timestamp:Date.now(),data:m,actions:[...(m.left?[{action:"quiet",title:"다시 알림 끄기"}]:[]),...(m.open==="list"?[]:[{action:"snooze",title:"10분 뒤 다시"}])]}))});
+const call=(path,body)=>fetch("/api/push"+path,{method:"POST",credentials:"same-origin",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>{if(!r.ok)throw 0});
+const sorry=(title,m)=>self.registration.showNotification(title,{body:"로드맵을 열어 로그인한 뒤 다시 해 주세요. · "+(m.title||""),icon:ICON,badge:BADGE,data:{open:m.open||"list"}});
 self.addEventListener("notificationclick",e=>{const m=e.notification.data||{};e.notification.close();
- if(e.action==="snooze"){e.waitUntil(fetch("/api/push/snooze",{method:"POST",credentials:"same-origin",redirect:"error",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:String(m.id||""),minutes:10,title:m.title||"",body:m.body||"",open:m.open||"list"})}).then(r=>{if(!r.ok)throw 0}).catch(()=>self.registration.showNotification("다시 알림을 정하지 못했습니다",{body:"로드맵을 열어 로그인한 뒤 다시 정해 주세요. · "+(m.title||""),icon:ICON,badge:BADGE,data:{open:m.open||"list"}})));return}
+ if(e.action==="snooze"){e.waitUntil(call("/snooze",{id:String(m.id||""),minutes:10,title:m.title||"",body:m.body||"",open:m.open||"list"}).catch(()=>sorry("다시 알림을 정하지 못했습니다",m)));return}
+ if(e.action==="quiet"){e.waitUntil(call("/quiet",{id:String(m.id||"")}).catch(()=>sorry("다시 알림을 끄지 못했습니다",m)));return}
+ if(m.left)e.waitUntil(call("/quiet",{id:String(m.id||"")}).catch(()=>{}));
  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(async all=>{const page=all.find(c=>new URL(c.url).pathname==="/");if(page){await page.focus();page.postMessage({remind:m.open||"list"});return}await self.clients.openWindow("/?remind="+encodeURIComponent(m.open||"list"))}))});`;
 const file=(body,type)=>new Response(body,{headers:{"Content-Type":type,"Cache-Control":"private, no-cache","X-Content-Type-Options":"nosniff"}});
 export async function push(request,env,url){

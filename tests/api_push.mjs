@@ -32,9 +32,15 @@ for(const [n,b] of [['너무 많음',{rev:7,items:Array.from({length:301},(_,i)=
 await call('/items',{rev:8,items:[item('now',-0.05,'막 시간이 된 알림'),item('later',30)]});await call('/items',{rev:8,items:[item('later',30)]});await set('minute=1');p=(await state()).pushes;ok('로드맵을 열어 두어도 정각의 알림이 지워지지 않음',p.length===6&&pc.open(p.slice(4).find(x=>x.url.endsWith('/pc')).body).title==='막 시간이 된 알림',p.length);
 await call('/items',{rev:9,items:[1,2,3,4,5].map(i=>item('m'+i,-1))});await set('minute=1');p=(await state()).pushes;ok('한꺼번에 많으면 하나로 묶음',p.length===8&&pc.open(p.slice(6).find(x=>x.url.endsWith('/pc')).body).title==='알림 5개',p.length);
 await call('/items',{rev:10,items:[item('old',-400)]});await set('minute=1');ok('오래 지난 알림은 보내지 않음',(await state()).pushes.length===8);
+// Repeats: "#1/2" and "#2/2" follow the reminder until they are turned off.
+{const n=(await state()).pushes.length,last=async()=>{const q=(await state()).pushes;return {n:q.length-n,m:q.length>n?pc.open(q.filter(x=>x.url.endsWith('/pc')).at(-1).body):null}},set2=[item('r',-0.02,'반복'),item('r#1/2',5,'반복'),item('r#2/2',10,'반복'),item('lost#1/1',5,'첫 알림 없음')];
+await call('/items',{rev:12,items:set2});ok('첫 알림 없이 다시 알림만 들어오면 버림',!(await state()).items.some(x=>x.id==='lost#1/1'));await set('minute=1');let q=await last();ok('첫 알림에 끄기 단추',q.n===2&&q.m.id==='r'&&q.m.left===2,q);
+await set('tick=5.5');q=await last();ok('5분 뒤 다시, 같은 알림 자리',q.n===4&&q.m.id==='r'&&q.m.left===1,q);[s]=await call('/quiet',{id:'r'});await call('/items',{rev:12,items:set2.slice(1,3)});await set('tick=11');q=await last();ok('끄면 더 울리지 않음',s===200&&q.n===4,q);
+await call('/items',{rev:13,items:[item('s',-0.02),item('s#1/1',5)]});await set('minute=1');await call('/snooze',{id:'s',minutes:10,title:'미룸',body:'',open:'event:s'});await set('tick=6');q=await last();ok('10분 뒤로 미루면 5분 알림은 멈춤',q.n===6,q);await set('tick=11');q=await last();ok('미룬 알림은 울림',q.n===8&&q.m.title==='미룸',q);
+await call('/items',{rev:14,items:[1,2,3,4].flatMap(i=>[item('g'+i,-0.02),item('g'+i+'#1/1',5)])});await set('minute=1');q=await last();ok('묶인 알림에도 끄기',q.n===10&&q.m.left===1&&q.m.id.startsWith('many:'),q);await call('/quiet',{id:q.m.id});await set('tick=6');ok('묶인 것 모두 멈춤',(await last()).n===10)}
 [s,j]=await call('/test',{});ok('시험 알림',j.results.length===2&&j.results.every(x=>x.result==='ok'));[s,j]=await call('/remove',{id:phoneId});ok('기기 지우기',j.devices.length===1);
 await call('/device',browser('gone').sub);[s,j]=await call('/test',{});ok('없어진 기기는 스스로 정리',j.results.some(x=>x.result==='gone')&&j.devices.length===1);
-await call('/remove',{id:j.devices[0].id});await call('/device',browser('fail').sub);await call('/items',{rev:11,items:[item('retry',-1)]});await set('minute=1');ok('못 보냈으면 다음 분에 다시',(await state()).items.find(x=>x.id==='retry').sent===0);
+await call('/remove',{id:j.devices[0].id});await call('/device',browser('fail').sub);await call('/items',{rev:20,items:[item('retry',-1)]});await set('minute=1');ok('못 보냈으면 다음 분에 다시',(await state()).items.find(x=>x.id==='retry').sent===0);
 {const before=(await state()).stmts;const t=performance.now();for(let i=0;i<20;i++)await set('tick=-60');ok('보낼 것이 없을 때는 아주 짧음',(performance.now()-t)/20<8,(performance.now()-t)/20)}
 ok('로드맵 기록은 건드리지 않음',(await (await fetch(U+'/api/state')).json()).revision===0);
 console.log(bad?'FAILED '+bad:'ALL PASS');process.exit(bad?1:0);
