@@ -1,0 +1,30 @@
+"""주간 시간표: 요일을 먼저 고르고, 비우기·복사·붙여넣기·템플릿을 단추 하나로."""
+from lib import *
+from lib import _route
+pg.goto(O+'/'); pg.wait_for_timeout(1200)
+pg.evaluate("""()=>{const rows=[];for(const day of [1,2,3,4,5])for(const [s,e,t] of [[510,560,'수업 준비하기'],[570,620,'수업'],[700,730,'운동'],[780,830,'글쓰기']])rows.push({key:'k'+day+'-'+s,day,start:s,end:e,title:t,actionType:'output'});
+run(()=>{M.ttReplace(data,rows,M.today(),M.today());M.ttTemplateSave(data,'쉬는 날',[{key:'x',day:0,start:600,end:660,title:'산책',actionType:'output'}],0)});timetableDialog()}"""); pg.wait_for_timeout(500)
+day=lambda d:pg.get_by_role('button',name=d+'요일 고르기',exact=True).first
+btn=lambda t:pg.locator('#dialog .tt-panel').get_by_role('button',name=t,exact=True)
+col=lambda d:pg.evaluate("d=>[...document.querySelectorAll('.tt-track[data-tt-day=\"'+d+'\"] .tt-block strong')].map(n=>n.textContent)",d)
+saved=lambda:pg.evaluate("M.ttRows(data,M.today()).length")
+guide=lambda:pg.locator('.tt-guide').inner_text()
+ok('아무것도 안 고르면 단추가 잠김',btn('비우기').is_disabled() and btn('복사').is_disabled() and btn('붙여넣기').is_disabled()); ok('먼저 할 일을 알려 줌','먼저 누르세요' in guide(),guide())
+pg.screenshot(path=S+'tt1.png')
+day('월').click(); ok('고른 요일이 표에도 보임',pg.locator('.tt-grid-head.is-on').inner_text()=='월'); btn('복사').click(); ok('복사한 뒤 다음 할 일 안내','붙여 넣을 요일' in guide(),guide())
+day('토').click(); day('일').click(); pg.screenshot(path=S+'tt2.png'); btn('월요일 붙여넣기').click(); pg.wait_for_timeout(200); ok('두 요일에 한 번에 붙여넣기',col(6)==col(1)==col(0) and len(col(6))==4,[col(6),col(0)]); ok('적용 전에는 저장된 시간표 그대로',saved()==20,saved())
+btn('비우기').click(); ok('두 요일 비우기',col(6)==[] and col(0)==[]); pg.get_by_role('button',name='↶ 되돌리기').click(); ok('되돌리기',len(col(6))==4 and len(col(0))==4)
+btn('쉬는 날 · 1교시').click(); ok('템플릿으로 채우기',col(6)==['산책'] and col(0)==['산책'] and len(col(1))==4,[col(6),col(0)])
+pg.locator('.tt-grid-head[data-tt-day="6"]').click(); pg.locator('.tt-grid-head[data-tt-day="0"]').click(); ok('표의 요일 이름으로도 고르고 풀기',pg.locator('.tt-grid-head.is-on').count()==0)
+btn('평일').click(); ok('평일 한 번에',pg.locator('.tt-grid-head.is-on').count()==5); btn('평일').click(); ok('다시 누르면 풀림',pg.locator('.tt-grid-head.is-on').count()==0)
+pg.evaluate("window.prompt=()=>'수업 날'"); day('화').click(); btn('+ 템플릿으로 저장').click(); pg.wait_for_timeout(200); ok('요일을 템플릿으로 저장',btn('수업 날 · 4교시').count()==1)
+btn('템플릿 관리').click(); pg.screenshot(path=S+'tt3.png'); ok('관리 줄',pg.locator('.tt-manage-row').count()==2); btn('관리 닫기').click()
+pg.locator('.tt-track[data-tt-day="3"] .tt-block').first.click(); ok('교시를 누르면 고치는 칸이 열림',pg.locator('.tt-editor textarea').input_value()=='수업 준비하기'); pg.screenshot(path=S+'tt4.png')
+ok('짧은 교시의 제목과 시간이 겹치지 않음',pg.evaluate("[...document.querySelectorAll('.tt-compact')].every(n=>n.querySelector('strong').getBoundingClientRect().right<=n.querySelector('small').getBoundingClientRect().left+1)"))
+pg.evaluate("window.confirm=()=>{window.asked=1;return false}"); pg.locator('.dialog-foot').get_by_role('button',name='닫기').click(); ok('안내는 누를 수 있는 것만',guide().startswith('화요일을 골랐습니다. 비우기, 복사, 붙여넣기'),guide()); ok('적용하지 않고 닫으면 물어봄',pg.evaluate("window.asked===1&&document.getElementById('dialog').open")); pg.evaluate("window.confirm=()=>true")
+pg.get_by_role('button',name='시간표 적용').click(); pg.wait_for_timeout(500); ok('적용하면 저장',saved()==22,saved()); ok('그대로인 교시는 같은 것으로 남음',pg.evaluate("data.routines.filter(r=>r.timetable&&r.timetableKey==='k1-510').length")==1)
+keep=pg.evaluate("Object.fromEntries(Object.entries(localStorage))")
+c2=b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,timezone_id='Asia/Seoul',locale='ko-KR'); c2.route('**/*',_route); p2=c2.new_page(); p2.on('pageerror',lambda e:errs.append(str(e)))
+p2.goto(O+'/robots.txt'); p2.evaluate("k=>{for(const [a,v] of Object.entries(k))localStorage.setItem(a,v)}",keep); p2.goto(O+'/'); p2.wait_for_timeout(1500)
+p2.evaluate("()=>{document.body.classList.remove('mobile-screen-locked');timetableDialog()}"); p2.wait_for_timeout(500); p2.screenshot(path=S+'tt5.png'); ok('휴대폰에서 옆으로 넘치지 않음',p2.evaluate("(()=>{const d=document.getElementById('dialog');return d.scrollWidth<=d.clientWidth+1})()"))
+finish()
