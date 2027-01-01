@@ -34,7 +34,13 @@ pg.evaluate("""()=>{$('dialog').open&&$('dialog').close();run(()=>{const t=M.tod
  for(const [i,n,d] of [['d1','수익화 핵심 작업','한국어 시험본'],['d2','언어 연습실','듣기 연습은 실전? 유튜브 대본을 가져와서 그거로 연습? 내 생각 말하기는? 내 일상 브이로그, 다른 사람이랑 대화, 특정 질문에 대한 답변 등 여러 말하기 상황'],['d3','정리','분배하기']]){checklistWriteRule(data,i,{...r,title:n,order:5+ +i[1]});checklistSetDetail(data,t,i,d,'daily')}
  weeklyWriteRule(data,'w1',{...r,days:undefined,title:'피아노',unit:'count',target:4,order:1});addUncategorizedToday(data,t,'결과물');scheduleChecklistCalendar(data,'d3',t,540,600,true);scheduleChecklistCalendar(data,'d1',t,960,1040)})}""")
 for k,n in (('1','홈'),('3','집중'),('w','주간 캘린더'),('e','월간 캘린더'),('q','하루 캘린더')): pg.keyboard.press(k); text(n); pg.screenshot(path=S+'al-'+k+'.png')
-f=pg.locator('#today-panel .checklist-row[data-checklist-id=d3] .checklist-detail'); ok('상세 업무 칸은 줄 높이만큼, 글자는 가운데',f.evaluate("n=>n.offsetHeight>=n.parentNode.clientHeight-8&&getComputedStyle(n).alignContent.includes('center')"))
+f=lambda i:pg.locator('#today-panel .checklist-row[data-checklist-id='+i+'] .checklist-detail')
+# V5.93: the chosen number of lines holds for the words on the right too
+lines=lambda i:f(i).evaluate("n=>Math.floor(n.clientHeight/15)"); cut=lambda i:'is-cut' in f(i).get_attribute('class'); pg.evaluate("selected=M.today();calView('day')"); pg.wait_for_timeout(300)
+for n in (1,2,3): pg.evaluate("n=>setChecklistLines('daily',n)",n); pg.wait_for_timeout(400); ok('상세 업무 %d줄'%n,lines('d2')==n and lines('d3')==1,(lines('d2'),lines('d3')))
+pg.evaluate("setChecklistLines('daily',2)"); pg.wait_for_timeout(400); ok('넘치는 글만 끝이 흐려짐',cut('d2') and not cut('d3')); ok('마우스를 올리면 전체 글',f('d2').get_attribute('title').startswith(f('d2').input_value())); pg.screenshot(path=S+'al-lines.png')
+f('d2').click(); pg.wait_for_timeout(300); ok('고칠 때는 모두 보임',lines('d2')>2 and not cut('d2') and f('d2').evaluate("n=>n.scrollHeight<=n.clientHeight+2"),lines('d2')); pg.evaluate("document.activeElement.blur()"); pg.wait_for_timeout(400); ok('나오면 다시 2줄, 처음부터',lines('d2')==2 and f('d2').evaluate("n=>n.scrollTop")==0)
+ok('가운데 선은 줄 높이만큼',pg.evaluate("()=>['d2','d3'].every(i=>{const r=document.querySelector('#today-panel .checklist-row[data-checklist-id='+i+']'),c=getComputedStyle(r,'::before');return c.width==='1px'&&parseFloat(c.height)>=r.clientHeight-5&&Math.abs(parseFloat(c.left)+1-(r.querySelector('.checklist-detail').getBoundingClientRect().left-r.getBoundingClientRect().left))<=2})"))
 pg.evaluate("openCalendarItem(data.calendarEvents.find(v=>v.checklistId==='d3').id)"); text('메모 창'); pg.evaluate("closeDetail()"); pg.evaluate("calDialog({start:960,end:990})"); text('새 일정 창'); pg.evaluate("$('dialog').close()")
 pg.set_viewport_size({'width':390,'height':844}); pg.reload(); pg.wait_for_timeout(2200); pg.evaluate("setPhoneTab('road')"); pg.wait_for_timeout(300); pg.click('#phone-seg [data-seg=ideal]'); pg.wait_for_timeout(500); check('휴대폰 1안과 2안','#road-ideal-day .ideal-tabs')
 finish()
