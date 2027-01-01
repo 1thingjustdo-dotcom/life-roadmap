@@ -1,4 +1,4 @@
-const U='http://127.0.0.1:8799',O='https://life-roadmap.test.workers.dev';let bad=0;const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':x);if(!c)bad++};
+const U='http://127.0.0.1:'+(process.env.PORT||8799),O='https://life-roadmap.test.workers.dev';let bad=0;const ok=(n,c,x='')=>{console.log(c?'PASS':'FAIL',n,c?'':x);if(!c)bad++};
 const call=async(m,b,h={})=>{const r=await fetch(U+'/api/market',{method:m,headers:{origin:O,'content-type':'application/json',...h},...(b?{body:JSON.stringify(b)}:{})});return [r.status,await r.json()]};
 const st=async(q='')=>(await fetch(U+'/__set'+q)).json();let s,j;
 [s]=await call('GET',null,{'x-who':'none'});ok('로그인 없으면 거부',s===403);[s]=await call('GET',null,{'x-who':'other@x.com'});ok('다른 사람 거부',s===403);
