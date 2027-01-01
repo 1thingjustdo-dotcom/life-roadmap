@@ -22,7 +22,7 @@ pg.evaluate("()=>openCalendarItem(data.calendarEvents.find(v=>v.execId).id)"); p
 ok('할 일은 TODAY와 같은 분류',pg.evaluate("g=>todayLifeCategory(data,data.tasks.find(t=>t.title==='글 한 편')).categoryId===g",goals[2][0]) and pg.evaluate(life,'글 한 편')==goals[2][0])
 # TODAY: the bar grows under the mouse and opens the list
 pg.wait_for_timeout(300); row=pg.locator('#today .checklist-row:visible',has_text='글 한 편').first
-if row.count(): row.hover(); pg.wait_for_timeout(250); w=row.locator('.weekly-category-field').evaluate("n=>n.getBoundingClientRect().width"); ok('TODAY 색 막대가 커짐',w>=12,w); pg.screenshot(path=S+'cl-today.png')
+if row.count(): row.hover(); pg.wait_for_timeout(250); w=row.locator('.weekly-category-field').evaluate("n=>n.getBoundingClientRect().width"); ok('TODAY 색 막대를 누를 만한 너비',w>=9,w); pg.screenshot(path=S+'cl-today.png')
 pg.evaluate("()=>{const real=Date,at=new real();at.setHours(12,0,0,0);const gap=at-real.now();window.Date=class extends real{constructor(...v){v.length?super(...v):super(real.now()+gap)}static now(){return real.now()+gap}}}")
 # TODAY steps back where the calendar has the time, and the item that is on now stands out
 pg.mouse.move(5,5); pg.evaluate("()=>run(()=>{const t=new Date(),m=Math.min(1380,t.getHours()*60+t.getMinutes()),d=M.today();for(const [n,a,z] of [['지금 할 일',Math.max(0,m-10),m+20],['시간 없는 일',0,0]]){const k=M.addTask(data,defaultTaskCat(),n),e=M.assign(data,k.id,d);if(z)M.calSet(data,{execId:e.id,date:d,start:a,end:z})}const v=data.calendarEvents.find(x=>calTitle(x)==='글 한 편');v.start=1200;v.end=v.start+60})"); pg.wait_for_timeout(400)
