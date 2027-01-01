@@ -109,7 +109,8 @@ async function route(request,env,url){
     // A device that has not yet fetched the newest record must not replace the newer list.
     if(!await q("INSERT INTO push_rev(id,rev) VALUES(1,?1) ON CONFLICT(id) DO UPDATE SET rev=?1 WHERE push_rev.rev<=?1 RETURNING rev",rev).first())return json({error:"더 새로운 알림 목록이 있습니다."},409);
     const old=new Map((await q("SELECT id,at,title,body,open,sent FROM push_item WHERE id NOT LIKE 'snooze:%'").all()).results.map(x=>[x.id,x])),want=new Set(items.map(x=>x.id)),jobs=[];
-    for(const [id,x] of old)if(!x.sent&&!want.has(id))jobs.push(q("DELETE FROM push_item WHERE id=? AND sent=0",id));
+    // A page that is open sends its list again every few seconds and leaves out what has just come due. Those belong to the minute run, not to the page.
+    const now=Date.now();for(const [id,x] of old)if(!x.sent&&!want.has(id)&&x.at>now)jobs.push(q("DELETE FROM push_item WHERE id=? AND sent=0 AND at>?",id,now));
     for(const x of items){const o=old.get(x.id);if(o?.sent||o&&o.at===x.at&&o.title===x.title&&o.body===x.body&&o.open===x.open)continue;jobs.push(q("INSERT INTO push_item(id,at,title,body,open) VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET at=excluded.at,title=excluded.title,body=excluded.body,open=excluded.open WHERE push_item.sent=0",x.id,x.at,x.title,x.body,x.open))}
     for(let i=0;i<jobs.length;i+=50)await env.DB.batch(jobs.slice(i,i+50));
     return json({count:items.length,changed:jobs.length})
