@@ -23,7 +23,10 @@ ok('시간과 알림이 따로',pg.locator(T).count()==1 and pg.locator(R).count
 pg.screenshot(path=S+'rm0.png')
 chip('10분 전').click(); pg.wait_for_timeout(300); chip('하루 전').click(); pg.wait_for_timeout(300)
 p=plan(); ok('10분 전',[x for x in p if x[2]==tomo+' 13:50' and x[0]=='치과' and '10분 뒤 시작' in x[1]],p); ok('지난 시각은 빼고, 남은 것만',all(x[2]>pg.evaluate("new Date().toLocaleString('sv').slice(0,16)") for x in p),p)
+sat=pg.evaluate("new Date(M.today()+'T12:00').getDay()===6") # on a Saturday tomorrow is on the next week's page
+if sat: pg.evaluate("calNav(1)"); pg.wait_for_timeout(300)
 ok('캘린더에 종 표시',pg.locator('#calendar .cal-event .cal-bell').count()==1)
+if sat: pg.evaluate("calNav(-1)"); pg.wait_for_timeout(300)
 pg.locator(T+'[aria-label="시작 시간"]').select_option('960'); pg.wait_for_timeout(400); ok('일정을 옮기면 알림도',[x for x in plan() if x[2]==tomo+' 15:50'],plan())
 chip('직접 정하기').click(); pg.locator(R+'[aria-label="알림 날짜"]').fill(day2); pg.locator(R+'[aria-label="알림 시각"]').fill('08:30'); pg.screenshot(path=S+'rm1.png'); pg.locator(R+'.remind-custom .primary').click(); pg.wait_for_timeout(300)
 ok('직접 정한 날짜와 시각',[x for x in plan() if x[2]==day2+' 08:30'],plan()); ok('정한 것이 보임',pg.locator(R+'.remind-pill',has_text='08:30').count()==1)
