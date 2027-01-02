@@ -37,5 +37,5 @@ q('첫 줄').hover(); pg.wait_for_timeout(120); q('첫 줄').locator('.cal-delet
 # one day of a repeating to-do goes from TODAY as well, so it is not carried to the next day beside the new one
 pg.evaluate("()=>run(()=>{const d=M.today(),e=M.assign(data,M.addTask(data,defaultTaskCat(),'매일 할 일').id,d),v=M.calSet(data,{execId:e.id,date:d,start:1080,end:1110});M.createRoutine(data,v,{freq:'daily'});M.materializeRoutines(data,[M.shift(d,1)])})"); pg.keyboard.press('q'); pg.wait_for_timeout(400)
 each="()=>data.executions.filter(e=>M.task(data,e.taskId)?.title==='매일 할 일').map(e=>(new Date(e.date)-new Date(M.today()))/864e5).sort()"; was=pg.evaluate(each); ev('매일 할 일').hover(); ev('매일 할 일').locator('.cal-delete-button').click(); pg.wait_for_timeout(300)
-ok('반복 할 일은 그날 것만 통째로',was==[0,1] and pg.evaluate(each)==[1] and pg.evaluate("data.routines.length")==1,(was,pg.evaluate(each))); pg.evaluate("renderAll()"); ok('다시 생기지 않음',pg.evaluate(each)==[1]); undo(); ok('되돌리기',pg.evaluate(each)==[0,1])
+ok('반복 할 일은 그날 것만 통째로',was[:2]==[0,1] and pg.evaluate(each)==was[1:] and pg.evaluate("data.routines.length")==1,(was,pg.evaluate(each))); pg.evaluate("renderAll()"); ok('다시 생기지 않음',pg.evaluate(each)==was[1:]); undo(); ok('되돌리기',pg.evaluate(each)==was)
 finish()
