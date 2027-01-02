@@ -17,6 +17,9 @@ let c=g.log.length;[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-27'
 await st('?mode=401');[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'x'}]});ok('만료된 열쇠 안내',s===502&&/만료/.test(j.error),JSON.stringify(j));
 await st('?mode=down');[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'x'}]});ok('GitHub 장애 안내',s===502&&/연결/.test(j.error));await st('?mode=ok');
 [s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'새날'}]});ok('장애 뒤 다시 전송',j.sent===true&&!j.error);
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'새날'}],memo:'## 본업\n생각 a@b.com 02 1234 5678 01012345678 비번: q1 https://x.com/p/01012345678'});g=await st();const m=g.files['memo.md']||'';ok('메모는 따로 된 파일로',j.sent&&m.includes('생각')&&!g.files['2026-12-28.md'].includes('생각')&&g.files['README.md'].includes('memo.md'),JSON.stringify(g.files));ok('메모의 연락처와 비밀번호 가림',!/a@b|1234 5678|비번: q1|생각.* 01012345678 /.test(m)&&m.includes('/p/01012345678'),m);
+[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'새날'}],memo:''});g=await st();ok('메모를 지우면 파일도 사라짐',j.sent&&!g.files['memo.md']&&!g.files['README.md'].includes('memo.md'));
+[s]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'a'}],memo:5});ok('잘못된 메모 거부',s===400);
 [s,j]=await call('PUT',{enabled:false});c=(await st()).log.length;[s,j]=await call('POST',{revision:1,files:[{date:'2026-12-28',text:'y'}]});ok('끄면 전송 안 함',j.sent===false&&(await st()).log.length===c);
 for(const b of [{revision:1,files:[]},{revision:1,files:[{date:'../x',text:'a'}]},{revision:'1',files:[{date:'2026-12-28',text:'a'}]},{revision:1,files:[{date:'2026-12-28',text:'a'.repeat(200001)}]}]){[s]=await call('POST',b);ok('잘못된 형식 거부',s===400,s)}
 [s]=await call('DELETE',{});ok('다른 방식 거부',s===405);const r=await fetch(U+'/api/state');ok('기존 기록 읽기 정상',r.status===200);console.log(bad?'FAILED '+bad:'ALL PASS');

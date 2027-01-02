@@ -30,4 +30,11 @@ pg.evaluate("""()=>run(()=>{const c=data.categories[0].id;for(const t of data.ta
 box=lambda:[x for x in pg.evaluate(B).split('## TASK BANK')[1].split('##')[0].strip().split('\n')[1:] if x]
 v=box(); ok('창고: 지금, 다음, 언젠가, 미지정 순서',[x[2:x.index(')')+1] for x in v[1:]]==['(지금)','(다음)','(언젠가)','(미지정)'],v); ok('창고: 단계마다 몇 개인지',v[0]=='- 모두 4개: 지금 1개, 다음 1개, 언젠가 1개, 미지정 1개',v[0])
 pg.evaluate("()=>run(()=>{const t=data.tasks.find(t=>t.title==='지금 일'),e=M.assign(data,t.id,M.today());M.setExecutionOutcome(data,e.id,'success')})"); t=pg.evaluate(B); ok('창고에서 꺼내 끝낸 일 표시',re.search('성공 · .*지금 일 \\(창고에서 꺼낸 일\\)',t) and len(box())==4,t.split('평가한 할 일')[1][:200])
+# notes: only those of the owner's work, in a file of their own, and a later edit follows by itself
+pg.evaluate("""()=>{const t=M.today(),c=categoryAll(data);run(()=>{const g=c.find(g=>/본업|수익/.test(g.title))||c[0];g.title='본업 · 수익화';const h=c.find(x=>x!==g);h.title='건강';
+ checklistWriteRule(data,'mw',{title:'핵심 한가지',categoryId:g.id,source:'manual',unit:'check',target:1,days:[0,1,2,3,4,5,6],order:90,archived:false});checklistWriteRule(data,'mh',{title:'운동',categoryId:h.id,source:'manual',unit:'check',target:1,days:[0,1,2,3,4,5,6],order:91,archived:false});
+ M.setDetail(data,M.cellNoteKey('checklist:mw'),[{id:'a1',type:'heading',text:'첫 묶음',checked:false,bold:false},{id:'a2',type:'text',text:'영상 공통 질문',checked:false,bold:false}]);M.setDetail(data,M.cellNoteKey('checklist:mh'),[{id:'b1',type:'text',text:'병원 이야기',checked:false,bold:false}])})}""")
+g=wait(lambda:(lambda s:s if '영상 공통 질문' in s['files'].get('memo.md','') else None)(st()),40); m=g and g['files']['memo.md'] or ''
+ok('본업 메모만 따로 전송','### 첫 묶음' in m and '핵심 한가지 (일간 체크리스트)' in m and '병원' not in json.dumps(g['files'],ensure_ascii=False),m); ok('하루 파일에는 메모가 없음',g and '영상 공통 질문' not in g['files'][today+'.md'])
+pg.evaluate("run(()=>M.setDetail(data,M.cellNoteKey('checklist:mw'),[{id:'a2',type:'text',text:'고친 메모',checked:false,bold:false}]))"); ok('메모를 고치면 저절로 다시 전송',bool(wait(lambda:(lambda s:s if '고친 메모' in s['files'].get('memo.md','') else None)(st()),40)))
 finish()
