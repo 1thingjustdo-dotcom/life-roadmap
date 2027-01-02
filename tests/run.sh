@@ -8,7 +8,7 @@ down(){ kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null; }
 python3 -c 'import playwright' 2>/dev/null || pip install -q playwright --break-system-packages || exit 1
 if [ "$1" = shot ]; then shift; o=$1; shift; case $o in /*) ;; *) o=$from/$o;; esac; up && python3 shot.py "$o" "$@"; r=$?; down; exit $r; fi
 python3 syntax.py || exit 1
-all="ui_rollover ui_page4 ui_edit_size ui_sync ui_reminder ui_conflict ui_steady ui_when api_briefing api_market api_independence api_found api_push ui_domino ui_ideal ui_bucket ui_align ui_independence ui_prompts ui_found ui_donelog ui_criterion ui_timetable ui_calwidth ui_phone_filter ui_calendar ui_memo_scroll ui_drag ui_caltools ui_repeat ui_phone_rows ui_lines"
+all="ui_rollover ui_page4 ui_edit_size ui_sync ui_reminder ui_conflict ui_steady ui_when api_briefing api_market api_independence api_found api_push ui_domino ui_ideal ui_bucket ui_align ui_independence ui_prompts ui_found ui_donelog ui_criterion ui_timetable ui_calwidth ui_phone_filter ui_calendar ui_memo_scroll ui_drag ui_caltools ui_repeat ui_weekday ui_phone_rows ui_lines"
 # Each test has a server and a port of its own, so several run side by side. JOBS=1 runs them one after another.
 JOBS=${JOBS:-$(( $(nproc)*3 ))}; out=$(mktemp -d); base=$PORT
 one(){ local t=$1 began=$SECONDS r=1 try; export PORT=$2
