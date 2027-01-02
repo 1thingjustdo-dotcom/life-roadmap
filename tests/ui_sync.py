@@ -24,4 +24,10 @@ pg.click('.ai-brief-sync input'); g=wait(lambda:(lambda s:s if '열쇠 만료 �
 print('  표시:',pg.inner_text('.ai-brief-sync')); pg.screenshot(path=S+'ok.png')
 ok('복사용 브리핑은 기존 그대로','사업별 채팅에 붙여넣을' in pg.input_value('.ai-brief-preview'))
 pg.set_viewport_size({'width':390,'height':844}); pg.wait_for_timeout(500); pg.screenshot(path=S+'m.png')
+# the bank: its steps go along, in the order they are worked off, and something finished from it is marked
+B="aiBriefBuild(data,{scope:'all',intent:'priority',includeNotes:false,includeLifeNotes:false,lifeDays:7})"
+pg.evaluate("""()=>run(()=>{const c=data.categories[0].id;for(const t of data.tasks)if(M.bankState(data,t)==='waiting')M.removeBank(data,t.id);for(const [n,l] of [['그냥 생각',''],['언젠가 일','later'],['다음 일','next'],['지금 일','now']])bankLaneSet(data,M.addTask(data,c,n),l)})""")
+box=lambda:[x for x in pg.evaluate(B).split('## TASK BANK')[1].split('##')[0].strip().split('\n')[1:] if x]
+v=box(); ok('창고: 지금, 다음, 언젠가, 미지정 순서',[x[2:x.index(')')+1] for x in v[1:]]==['(지금)','(다음)','(언젠가)','(미지정)'],v); ok('창고: 단계마다 몇 개인지',v[0]=='- 모두 4개: 지금 1개, 다음 1개, 언젠가 1개, 미지정 1개',v[0])
+pg.evaluate("()=>run(()=>{const t=data.tasks.find(t=>t.title==='지금 일'),e=M.assign(data,t.id,M.today());M.setExecutionOutcome(data,e.id,'success')})"); t=pg.evaluate(B); ok('창고에서 꺼내 끝낸 일 표시',re.search('성공 · .*지금 일 \\(창고에서 꺼낸 일\\)',t) and len(box())==4,t.split('평가한 할 일')[1][:200])
 finish()
