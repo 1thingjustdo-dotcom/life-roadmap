@@ -96,13 +96,20 @@ async function done(env){
   }
   for(const l of Object.values(days))l.sort((a,b)=>a.at.localeCompare(b.at));return {days}
 }
+// Step plans an AI wrote for the roadmap. The roadmap takes each one once; nothing is written back here.
+async function steps(env){
+  const r=await github(env,"GET","/contents/steps.json?ref="+encodeURIComponent(BRANCH),null,[404]);if(r.status===404)return {plans:[]};
+  let data;try{data=JSON.parse(text(r.data.content))}catch{return {plans:[]}}
+  return {plans:(Array.isArray(data?.plans)?data.plans:[]).slice(-20)}
+}
 async function route(request,env,url){
   const method=request.method;
   if(url.pathname==="/market"){if(!["GET","HEAD"].includes(method))throw fail(405,"허용되지 않은 요청입니다.");return new Response(page,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Frame-Options":"SAMEORIGIN"}})}
-  if(url.pathname!=="/api/market"&&url.pathname!=="/api/team")throw fail(404,"없는 주소입니다.");
+  if(url.pathname!=="/api/market"&&url.pathname!=="/api/team"&&url.pathname!=="/api/steps")throw fail(404,"없는 주소입니다.");
   if(method!=="GET"&&(request.headers.get("Origin")!==url.origin||!request.headers.get("Content-Type")?.startsWith("application/json")))throw fail(403,"허용되지 않은 요청입니다.");
   if(!env.BRIEFING_TOKEN)throw fail(503,"GitHub 열쇠가 등록되어 있지 않습니다.");
   if(url.pathname==="/api/team"){if(method!=="GET")throw fail(405,"허용되지 않은 요청입니다.");return json(url.searchParams.get("done")==="1"?await done(env):await team(env))}
+  if(url.pathname==="/api/steps"){if(method!=="GET")throw fail(405,"허용되지 않은 요청입니다.");return json(await steps(env))}
   if(method==="GET")return json(await read(env));
   if(method!=="POST")throw fail(405,"허용되지 않은 요청입니다.");
   const raw=await request.arrayBuffer();if(raw.byteLength>MAX)throw fail(413,"내용이 너무 큽니다.");

@@ -41,7 +41,7 @@ export default {async fetch(request,env){
   if(/^\/(api\/)?ideas(\/|$)/.test(path))return ideas(request,env,url);
   if(/^\/(api\/)?independence(\/|$)/.test(path))return independence(request,env,url);
   if(path==="/api/briefing")return briefing(request,env,url);
-  if(path==="/market"||path==="/api/market"||path==="/api/team")return market(request,env,url);
+  if(path==="/market"||path==="/api/market"||path==="/api/team"||path==="/api/steps")return market(request,env,url);
   if(path==="/api/found")return finder(request,env,url);
   if(/^\/api\/push(\/|$)/.test(path)||["/sw.js","/manifest.webmanifest","/icon-192.png"].includes(path))return push(request,env,url);
   if(!path.startsWith("/api/")){
